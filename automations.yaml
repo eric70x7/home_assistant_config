@@ -6,94 +6,28 @@
     input:
       zooz_switch: 07246240d9419e3d49565c2c0a75d8ef
       scene_1:
-      - service: switch.toggle
-        data: {}
+      - data: {}
         target:
           entity_id:
           - switch.string_lights
+        action: switch.toggle
       scene_2:
-      - service: light.toggle
-        data: {}
+      - data: {}
         target:
           entity_id: light.pentair_fb_bb_80_pool_light
+        action: light.toggle
       scene_3:
-      - service: switch.toggle
-        data: {}
+      - data: {}
         target:
           entity_id: switch.pentair_fb_bb_80_water_feature
-      scene_4:
-      - service: switch.toggle
-        data: {}
-        target:
-          entity_id: switch.kitchen_lights
+        action: switch.toggle
+      scene_4: []
       scene_32: []
       scene_42: []
       scene_43: []
       scene_44: []
       scene_12: []
       scene_22: []
-- id: '1714247307062'
-  alias: 'Switch: Turn on family room ceiling fan when switch turns on'
-  description: ''
-  trigger:
-  - platform: state
-    entity_id:
-    - switch.ceiling_fan_wall
-    from: 'off'
-  condition: []
-  action:
-  - service: switch.turn_on
-    metadata: {}
-    data: {}
-    target:
-      entity_id: switch.family_room_ceiling_fan
-  mode: single
-- id: '1714247668584'
-  alias: 'Switch: Turn off family room ceiling fan when switch turns off'
-  description: ''
-  trigger:
-  - platform: state
-    entity_id:
-    - switch.ceiling_fan_wall
-    from: 'on'
-  condition: []
-  action:
-  - service: switch.turn_off
-    target:
-      entity_id:
-      - switch.family_room_ceiling_fan
-    data: {}
-  mode: single
-- id: '1714248744883'
-  alias: 'Switch: Turn off family room ceiling light when switch turns off'
-  description: ''
-  trigger:
-  - platform: state
-    entity_id:
-    - light.dimmer_dry_contact_relay
-    from: 'on'
-  condition: []
-  action:
-  - service: switch.turn_off
-    data: {}
-    target:
-      entity_id: switch.family_room_ceiling_light
-  mode: single
-- id: '1714248955585'
-  alias: 'Switch: Turn on family room ceiling light when switch turns on'
-  description: ''
-  trigger:
-  - platform: state
-    entity_id:
-    - light.dimmer_dry_contact_relay
-    from: 'off'
-  condition: []
-  action:
-  - service: switch.turn_on
-    data: {}
-    target:
-      entity_id: switch.family_room_ceiling_light
-  mode: single
 - id: '1717880805166'
   alias: DS Bathroom Light On
   description: ''
@@ -126,50 +60,6 @@
     target:
       device_id: 984c38439b259b91d4e2e830df6ec337
     data: {}
-  mode: single
-- id: '1734192737016'
-  alias: 'Keyfob: TV Volume Up'
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - event.keyfob_scene_006
-  conditions: []
-  actions:
-  - choose:
-    - conditions:
-      - condition: state
-        entity_id: event.keyfob_scene_006
-        attribute: event_type
-        state: KeyPressed
-      sequence:
-      - action: input_boolean.turn_on
-        metadata: {}
-        data: {}
-        target:
-          entity_id: input_boolean.family_room_tv_volume_up
-  mode: single
-- id: '1734192859778'
-  alias: 'Keyfob: TV Volume Down'
-  description: ''
-  triggers:
-  - trigger: state
-    entity_id:
-    - event.keyfob_scene_005
-  conditions: []
-  actions:
-  - choose:
-    - conditions:
-      - condition: state
-        entity_id: event.keyfob_scene_005
-        attribute: event_type
-        state: KeyPressed
-      sequence:
-      - action: input_boolean.turn_on
-        metadata: {}
-        data: {}
-        target:
-          entity_id: input_boolean.family_room_tv_volume_down
   mode: single
 - id: '1742593937472'
   alias: 'Alert:  Doorbell'
