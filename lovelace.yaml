@@ -365,9 +365,21 @@ views:
         cards:
           - type: media-control
             entity: media_player.ma_all_sonos
+          # Up Next display styled to match the section headings.
           - type: markdown
             content: >-
               **Up next:** {{ states('input_text.up_next_track') }}
+            card_mod:
+              style: |
+                ha-card {
+                  border: none;
+                  box-shadow: none;
+                  background: transparent;
+                }
+                ha-card h1 {
+                  font-size: 1.2em !important;
+                  font-weight: 500;
+                }
             title: Up Next
           # droans "Music Assistant Queue Card" (repo mass_card):
           # queue-only view of the group player - play/move/remove
@@ -492,34 +504,6 @@ views:
             card_type: select
             entity: input_select.playlists
             show_state: true
-          - type: horizontal-stack
-            cards:
-              - type: custom:bubble-card
-                card_type: button
-                button_type: switch
-                entity: automation.music_play_selected_playlist
-                icon: mdi:play
-                name: Play
-                tap_action:
-                  action: perform-action
-                  perform_action: automation.trigger
-                  target:
-                    entity_id: automation.music_play_selected_playlist
-                  data:
-                    skip_condition: true
-              - type: custom:bubble-card
-                card_type: button
-                button_type: switch
-                entity: automation.music_stop_playing
-                icon: mdi:stop
-                name: Stop
-                tap_action:
-                  action: perform-action
-                  perform_action: automation.trigger
-                  target:
-                    entity_id: automation.music_stop_playing
-                  data:
-                    skip_condition: true
 
       - type: grid
         cards:
