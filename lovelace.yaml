@@ -365,41 +365,10 @@ views:
         cards:
           - type: media-control
             entity: media_player.ma_all_sonos
-          - type: heading
-            heading: Playlists
-            heading_style: title
-          - type: custom:bubble-card
-            card_type: select
-            entity: input_select.playlists
-            show_state: true
-          - type: horizontal-stack
-            cards:
-              - type: custom:bubble-card
-                card_type: button
-                button_type: switch
-                entity: automation.music_play_selected_playlist
-                icon: mdi:play
-                name: Play
-                tap_action:
-                  action: perform-action
-                  perform_action: automation.trigger
-                  target:
-                    entity_id: automation.music_play_selected_playlist
-                  data:
-                    skip_condition: true
-              - type: custom:bubble-card
-                card_type: button
-                button_type: switch
-                entity: automation.music_stop_playing
-                icon: mdi:stop
-                name: Stop
-                tap_action:
-                  action: perform-action
-                  perform_action: automation.trigger
-                  target:
-                    entity_id: automation.music_stop_playing
-                  data:
-                    skip_condition: true
+          - type: markdown
+            content: >-
+              **Up next:** {{ states('input_text.up_next_track') }}
+            title: Up Next
           # droans "Music Assistant Queue Card" (repo mass_card):
           # queue-only view of the group player - play/move/remove
           # upcoming items without opening Music Assistant. Requires
@@ -415,10 +384,6 @@ views:
             title: Upcoming
             expanded: true
             limit_before: -1
-          - type: markdown
-            content: >-
-              **Up next:** {{ states('input_text.up_next_track') }}
-            title: Up Next
         visibility:
           - condition: state
             entity: input_select.media_mode
@@ -466,7 +431,7 @@ views:
           - type: heading
             icon: mdi:volume-low
             heading_style: title
-            heading: Xantech Zone Volumes
+            heading: Volumes
           - type: vertical-stack
             cards:
               - type: horizontal-stack
@@ -516,6 +481,45 @@ views:
               - condition: state
                 entity: input_select.media_mode
                 state: Airplay
+
+      # ---------------- Playlist selector (always visible) ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Playlists
+            heading_style: title
+          - type: custom:bubble-card
+            card_type: select
+            entity: input_select.playlists
+            show_state: true
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: automation.music_play_selected_playlist
+                icon: mdi:play
+                name: Play
+                tap_action:
+                  action: perform-action
+                  perform_action: automation.trigger
+                  target:
+                    entity_id: automation.music_play_selected_playlist
+                  data:
+                    skip_condition: true
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: automation.music_stop_playing
+                icon: mdi:stop
+                name: Stop
+                tap_action:
+                  action: perform-action
+                  perform_action: automation.trigger
+                  target:
+                    entity_id: automation.music_stop_playing
+                  data:
+                    skip_condition: true
 
       - type: grid
         cards:
