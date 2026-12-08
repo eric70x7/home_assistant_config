@@ -461,6 +461,8 @@ views:
                     slider_fill_orientation: left
                     slider_value_position: right
                     name: Ceiling
+              - type: horizontal-stack
+                cards:
                   - type: custom:bubble-card
                     card_type: button
                     button_type: slider
@@ -478,6 +480,8 @@ views:
                     entity: media_player.thing_1
                     slider_fill_orientation: left
                     slider_value_position: right
+              - type: horizontal-stack
+                cards:
                   - type: custom:bubble-card
                     card_type: button
                     button_type: slider
