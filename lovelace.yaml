@@ -145,9 +145,6 @@ views:
                 name: Hot Tub Rest Temp
               - entity: sensor.pool_temp
                 name: Pool Temp
-          - type: thermostat
-            entity: climate.pentair_fb_bb_80_pool_heat
-            name: Pool Heater
 
       - type: grid
         cards:
@@ -253,12 +250,20 @@ views:
           - type: heading
             heading: Meters
           - type: stat
-            entity: sensor.daily_energy
-            name: Daily Usage
+            entity: sensor.daily_energy_peak
+            name: Daily Usage (Peak)
             stat_type: sum
           - type: stat
-            entity: sensor.monthly_energy
-            name: Monthly Usage
+            entity: sensor.daily_energy_offpeak
+            name: Daily Usage (Off-Peak)
+            stat_type: sum
+          - type: stat
+            entity: sensor.monthly_energy_peak
+            name: Monthly Usage (Peak)
+            stat_type: sum
+          - type: stat
+            entity: sensor.monthly_energy_offpeak
+            name: Monthly Usage (Off-Peak)
             stat_type: sum
           - type: entities
             entities:
