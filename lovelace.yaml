@@ -282,12 +282,10 @@ views:
             period:
               calendar:
                 period: month
-          - type: entities
-            entities:
-              - entity: select.daily_energy
-                name: Daily Tariff
-              - entity: select.monthly_energy
-                name: Monthly Tariff
+          # Note: tariff switching (select.daily_energy /
+          # select.monthly_energy) is fully automated by the
+          # toggle_power_meter_tariff automation on weekdays
+          # (peak 16:00-19:00), so no manual tariff selectors here.
           - type: history-graph
             title: Raw Usage (24h)
             hours_to_show: 24
