@@ -405,9 +405,31 @@ views:
           # not music-assistant-player-card. Config takes an
           # entities list; requires the Music Assistant Queue
           # Actions integration.
+          # Compacted per README: expressive theme off, media
+          # browser tab disabled (playlists are selected above),
+          # selector/favorite/mute buttons hidden. All keys verified
+          # against the card README.
           - type: custom:mass-player-card
+            expressive: false
+            default_section: music_player
             entities:
               - media_player.ma_all_sonos
+            media_browser:
+              enabled: false
+            player:
+              hide:
+                player_selector: true
+                group_selector: true
+                player_name: true
+                favorite_button: true
+                mute_button: true
+            queue:
+              hide:
+                artist_names: false
+                album_covers: false
+                move_down_button: true
+                move_up_button: false
+                remove_button: false
           - type: markdown
             content: >-
               **Up next:** {{ states('input_text.up_next_track') }}
