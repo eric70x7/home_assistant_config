@@ -65,8 +65,6 @@ lovelace:
       show_in_sidebar: true
       filename: lovelace.yaml
 
-
-
 # ios actions for Apple Watch
 ios:
   actions:
