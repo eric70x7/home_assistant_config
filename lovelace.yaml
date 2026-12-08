@@ -365,32 +365,12 @@ views:
         cards:
           - type: media-control
             entity: media_player.ma_all_sonos
-          # Up Next display styled to match the section headings.
+          # Up Next display: title comes from the section heading, so
+          # the markdown card itself is text-only (no card chrome).
           - type: markdown
             content: >-
               **Up next:** {{ states('input_text.up_next_track') }}
-            card_mod:
-              style: |
-                ha-card {
-                  border: none;
-                  box-shadow: none;
-                  background: transparent;
-                }
-                ha-card h1 {
-                  font-size: 1.2em !important;
-                  font-weight: 500;
-                }
-            title: Up Next
-          # droans "Music Assistant Queue Card" (repo mass_card):
-          # queue-only view of the group player - play/move/remove
-          # upcoming items without opening Music Assistant. Requires
-          # the Music Assistant Queue Actions integration.
-          # limit_before: -1 empirically starts the list at the NEXT
-          # track (0 is treated as falsy by the card and reverts to
-          # the default 5, which mixes played tracks in).
-          # (The full mass-player-card was tried and rejected: bulky,
-          # and placeholder artwork when provider covers aren't
-          # remotely accessible.)
+            text_only: true
           - type: custom:mass-card
             entity: media_player.ma_all_sonos
             title: Upcoming
