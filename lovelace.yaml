@@ -254,28 +254,28 @@ views:
           # internal running sum, not consumption. The documented way
           # to display consumption over a period for a metered sensor
           # is stat_type: change over a calendar period.
-          - type: stat
+          - type: statistic
             entity: sensor.daily_energy_peak
             name: Daily Usage (Peak)
             stat_type: change
             period:
               calendar:
                 period: day
-          - type: stat
+          - type: statistic
             entity: sensor.daily_energy_offpeak
             name: Daily Usage (Off-Peak)
             stat_type: change
             period:
               calendar:
                 period: day
-          - type: stat
+          - type: statistic
             entity: sensor.monthly_energy_peak
             name: Monthly Usage (Peak)
             stat_type: change
             period:
               calendar:
                 period: month
-          - type: stat
+          - type: statistic
             entity: sensor.monthly_energy_offpeak
             name: Monthly Usage (Off-Peak)
             stat_type: change
