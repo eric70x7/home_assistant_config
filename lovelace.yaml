@@ -404,6 +404,8 @@ views:
           # queue-only view of the group player - play/move/remove
           # upcoming items without opening Music Assistant. Requires
           # the Music Assistant Queue Actions integration.
+          # limit_before: 0 shows only upcoming items; the default 5
+          # crams previously-played tracks into the first entries.
           # (The full mass-player-card was tried and rejected: bulky,
           # and placeholder artwork when provider covers aren't
           # remotely accessible.)
@@ -411,6 +413,7 @@ views:
             entity: media_player.ma_all_sonos
             title: Upcoming
             expanded: true
+            limit_before: 0
           - type: markdown
             content: >-
               **Up next:** {{ states('input_text.up_next_track') }}
