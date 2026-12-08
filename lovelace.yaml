@@ -377,7 +377,7 @@ views:
           - type: custom:mass-card
             entity: media_player.ma_all_sonos
             title: Upcoming
-            expanded: true
+            expanded: false
             limit_before: -1
         visibility:
           - condition: state
@@ -399,22 +399,64 @@ views:
         cards:
           - type: media-control
             entity: media_player.fire_tv_192_168_0_11
-          - type: heading
-            heading: TV Audio
-            heading_style: title
-          - type: custom:bubble-card
-            card_type: select
-            entity: input_select.tv_audio_mode
-            grid_options:
-              columns: full
-            show_state: true
-          - type: custom:bubble-card
-            card_type: button
-            button_type: switch
-            entity: script.fire_tv_decoder_audio_handshake_reset
-            grid_options:
-              columns: full
-            name: Reset Audio (decoder handshake)
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: media_player.xantech_dax88_front
+                tap_action:
+                  action: toggle
+                slider_fill_orientation: left
+                slider_value_position: right
+                name: Front
+                sub_button:
+                  main:
+                    - select_attribute: source_list
+                      sub_button_type: select
+                      entity: media_player.xantech_dax88_front
+                  bottom: []
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: media_player.xantech_dax88_center
+                tap_action:
+                  action: toggle
+                slider_fill_orientation: left
+                slider_value_position: right
+                name: Center
+                sub_button:
+                  main:
+                    - select_attribute: source_list
+                      sub_button_type: select
+                      entity: media_player.xantech_dax88_center
+                  bottom: []
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: media_player.xantech_dax88_rear
+                tap_action:
+                  action: toggle
+                slider_fill_orientation: left
+                slider_value_position: right
+                name: Rear
+                sub_button:
+                  main:
+                    - select_attribute: source_list
+                      sub_button_type: select
+                      entity: media_player.xantech_dax88_rear
+                  bottom: []
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: select
+                entity: input_select.tv_audio_mode
+                show_state: true
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: script.fire_tv_decoder_audio_handshake_reset
+                name: Reset Audio
         visibility:
           - condition: state
             entity: input_select.media_mode
@@ -554,8 +596,3 @@ views:
             entity: input_select.media_mode
             state: TV
     cards: []
-    header:
-      card:
-        type: markdown
-        text_only: true
-        content: '# Hello {{ user }}'
