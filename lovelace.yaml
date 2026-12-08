@@ -249,22 +249,27 @@ views:
         cards:
           - type: heading
             heading: Meters
+          # These utility_meter sensors are cumulative counters
+          # (state_class: total), so stat_type: sum would add every
+          # recorder snapshot of the same running total. Within a cycle
+          # the value only rises, so the period maximum IS the cycle
+          # total — hence stat_type: max.
           - type: stat
             entity: sensor.daily_energy_peak
             name: Daily Usage (Peak)
-            stat_type: sum
+            stat_type: max
           - type: stat
             entity: sensor.daily_energy_offpeak
             name: Daily Usage (Off-Peak)
-            stat_type: sum
+            stat_type: max
           - type: stat
             entity: sensor.monthly_energy_peak
             name: Monthly Usage (Peak)
-            stat_type: sum
+            stat_type: max
           - type: stat
             entity: sensor.monthly_energy_offpeak
             name: Monthly Usage (Off-Peak)
-            stat_type: sum
+            stat_type: max
           - type: entities
             entities:
               - entity: select.daily_energy
