@@ -440,6 +440,17 @@ views:
                     slider_fill_orientation: left
                     slider_value_position: right
                     name: Ceiling
+                    # Xantech entities carry no entity_picture (the amp
+                    # integration exposes volume/source only), so paint
+                    # the MA All Sonos artwork onto the icon slot, per
+                    # Bubble Card discussion #1007 workaround.
+                    styles: |-
+                      .bubble-icon {
+                        background-image: url(${hass.states['media_player.ma_all_sonos'].attributes.entity_picture ?? ''});
+                        background-size: cover;
+                        background-position: center;
+                        border-radius: 50%;
+                      }
               - type: horizontal-stack
                 cards:
                   - type: custom:bubble-card
@@ -451,6 +462,13 @@ views:
                     slider_fill_orientation: left
                     slider_value_position: right
                     name: Patio
+                    styles: |-
+                      .bubble-icon {
+                        background-image: url(${hass.states['media_player.ma_all_sonos'].attributes.entity_picture ?? ''});
+                        background-size: cover;
+                        background-position: center;
+                        border-radius: 50%;
+                      }
               - type: horizontal-stack
                 cards:
                   - type: custom:bubble-card
