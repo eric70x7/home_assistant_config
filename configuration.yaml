@@ -53,6 +53,19 @@ media_player:
       - media_player.xantech_dax88_front
       - media_player.xantech_dax88_rear
 
+# Additional YAML-mode dashboard (lovelace.yaml).
+# Top-level mode is intentionally omitted so the default storage-mode
+# Overview keeps working; only the "Jones House" dashboard is YAML.
+lovelace:
+  dashboards:
+    jones-yaml:
+      mode: yaml
+      title: Jones House
+      icon: mdi:home-assistant
+      show_in_sidebar: true
+      filename: lovelace.yaml
+
+
 
 # ios actions for Apple Watch
 ios:

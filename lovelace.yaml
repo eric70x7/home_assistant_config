@@ -6,17 +6,9 @@
 #   2. Climate    — heating/cooling, hot tub, temperatures & humidity
 #   3. Energy     — demand monitoring, peak-time control, energy meters
 #
-# To activate: add this to configuration.yaml (currently absent there):
-#
-#   lovelace:
-#     mode: yaml
-#     dashboards:
-#       jones-yaml:
-#         mode: yaml
-#         title: Jones House
-#         icon: mdi:home-assistant
-#         show_in_sidebar: true
-#         filename: lovelace.yaml
+# Activated by the `lovelace: dashboards: jones-yaml:` block in
+# configuration.yaml (top-level `mode:` omitted so the storage-mode
+# Overview keeps working). Requires a Home Assistant restart to register.
 #
 # Uses only built-in cards — no HACS dependencies. The dual-thermostat
 # custom card in /www/dual-thermostat can replace the two thermostat cards
