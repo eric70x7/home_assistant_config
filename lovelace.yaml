@@ -71,12 +71,18 @@ views:
                 name: Middle Screen
               - entity: cover.east_patio_screen
                 name: East Screen
-          - type: cover
+          # Note: there is no built-in "cover" card; garage doors and
+          # shades are controlled via tile cards with cover features.
+          - type: tile
             entity: cover.large_garage_door_controller
             name: Large Garage Door
-          - type: cover
+            features:
+              - type: cover-open-close
+          - type: tile
             entity: cover.small_garage_door_controller
             name: Small Garage Door
+            features:
+              - type: cover-open-close
 
       - type: grid
         cards:
