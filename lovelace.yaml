@@ -530,69 +530,8 @@ views:
             entity: input_select.playlists
             show_state: true
         visibility:
-          - condition: not
-            conditions:
-              - condition: state
-                entity: input_select.media_mode
-                state: Airplay
-
-      - type: grid
-        cards:
-          - type: heading
-            icon: mdi:volume-low
-            heading_style: title
-            heading: TV Volumes
-          - type: vertical-stack
-            cards:
-              - type: horizontal-stack
-                cards:
-                  - type: custom:bubble-card
-                    card_type: button
-                    button_type: slider
-                    entity: media_player.xantech_dax88_front
-                    tap_action:
-                      action: toggle
-                    slider_fill_orientation: left
-                    slider_value_position: right
-                    name: Front
-                    sub_button:
-                      main:
-                        - select_attribute: source_list
-                          sub_button_type: select
-                          entity: media_player.xantech_dax88_front
-                      bottom: []
-                  - type: custom:bubble-card
-                    card_type: button
-                    button_type: slider
-                    entity: media_player.xantech_dax88_center
-                    tap_action:
-                      action: toggle
-                    slider_fill_orientation: left
-                    slider_value_position: right
-                    name: Center
-                    sub_button:
-                      main:
-                        - select_attribute: source_list
-                          sub_button_type: select
-                          entity: media_player.xantech_dax88_center
-                      bottom: []
-                  - type: custom:bubble-card
-                    card_type: button
-                    button_type: slider
-                    entity: media_player.xantech_dax88_rear
-                    tap_action:
-                      action: toggle
-                    slider_fill_orientation: left
-                    slider_value_position: right
-                    name: Rear
-                    sub_button:
-                      main:
-                        - select_attribute: source_list
-                          sub_button_type: select
-                          entity: media_player.xantech_dax88_rear
-                      bottom: []
-        visibility:
           - condition: state
             entity: input_select.media_mode
-            state: TV
+            state: Music
+
     cards: []
