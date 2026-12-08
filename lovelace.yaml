@@ -329,3 +329,233 @@ views:
             entities:
               - entity: sensor.ambient_wind_speed
                 name: Wind Speed
+
+  # ==========================================================================
+  # VIEW 4 — MEDIA: media_mode-driven control of Sonos / Music Assistant,
+  # the Xantech amplifier zone sources, and Fire TV audio.
+  #
+  # Logic (owned by automations, not this dashboard):
+  #   input_select.media_mode: Off / Music / Airplay / TV
+  #     - Music/Airplay: 'Setup speakers for music' points Xantech front
+  #       + patio to the Sonos source
+  #     - TV: 'Handle media mode set to TV' pauses Sonos and points
+  #       center/front/rear to Family Room TV
+  #     - Off: 'Turn off speakers' kills all Xantech zones
+  #   input_select.tv_audio_mode: Stereo / Surround -> setup_tv_audio_*
+  #   automations; fire_tv_decoder_audio_handshake_reset forces PCM and
+  #   back via ADB to recover HDMI->5.1 decoder sync.
+  # ==========================================================================
+  - type: sections
+    title: Media
+    max_columns: 1
+    icon: mdi:speaker
+    path: media
+    sections:
+      - type: grid
+        cards:
+          - type: custom:bubble-card
+            card_type: select
+            entity: input_select.media_mode
+            grid_options:
+              columns: full
+            show_state: true
+
+      # ---------------- Music ----------------
+      - type: grid
+        cards:
+          - type: media-control
+            entity: media_player.ma_all_sonos
+          - type: heading
+            heading: Playlists
+            heading_style: title
+          - type: custom:bubble-card
+            card_type: select
+            entity: input_select.playlists
+            show_state: true
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: automation.music_play_selected_playlist
+                icon: mdi:play
+                name: Play
+                tap_action:
+                  action: perform-action
+                  perform_action: automation.trigger
+                  target:
+                    entity_id: automation.music_play_selected_playlist
+                  data:
+                    skip_condition: true
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: automation.music_stop_playing
+                icon: mdi:stop
+                name: Stop
+                tap_action:
+                  action: perform-action
+                  perform_action: automation.trigger
+                  target:
+                    entity_id: automation.music_stop_playing
+                  data:
+                    skip_condition: true
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: Music
+
+      # ---------------- Airplay ----------------
+      - type: grid
+        cards:
+          - type: media-control
+            entity: media_player.sonos
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: Airplay
+
+      # ---------------- TV ----------------
+      - type: grid
+        cards:
+          - type: media-control
+            entity: media_player.fire_tv_192_168_0_11
+          - type: heading
+            heading: TV Audio
+            heading_style: title
+          - type: custom:bubble-card
+            card_type: select
+            entity: input_select.tv_audio_mode
+            grid_options:
+              columns: full
+            show_state: true
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: script.fire_tv_decoder_audio_handshake_reset
+            grid_options:
+              columns: full
+            name: Reset Audio (decoder handshake)
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: TV
+
+      # ---------------- Volumes ----------------
+      - type: grid
+        cards:
+          - type: heading
+            icon: mdi:volume-low
+            heading_style: title
+            heading: Xantech Zone Volumes
+          - type: vertical-stack
+            cards:
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.xantech_dax88_front
+                    tap_action:
+                      action: toggle
+                    slider_fill_orientation: left
+                    slider_value_position: right
+                    name: Ceiling
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.xantech_dax88_patio
+                    tap_action:
+                      action: toggle
+                    slider_fill_orientation: left
+                    slider_value_position: right
+                    name: Patio
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.thing_1
+                    slider_fill_orientation: left
+                    slider_value_position: right
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.unnamed_room_2
+                    slider_fill_orientation: left
+                    slider_value_position: right
+        visibility:
+          - condition: or
+            conditions:
+              - condition: state
+                entity: input_select.media_mode
+                state: Music
+              - condition: state
+                entity: input_select.media_mode
+                state: Airplay
+
+      - type: grid
+        cards:
+          - type: heading
+            icon: mdi:volume-low
+            heading_style: title
+            heading: TV Volumes
+          - type: vertical-stack
+            cards:
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.xantech_dax88_front
+                    tap_action:
+                      action: toggle
+                    slider_fill_orientation: left
+                    slider_value_position: right
+                    name: Front
+                    sub_button:
+                      main:
+                        - select_attribute: source_list
+                          sub_button_type: select
+                          entity: media_player.xantech_dax88_front
+                      bottom: []
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.xantech_dax88_center
+                    tap_action:
+                      action: toggle
+                    slider_fill_orientation: left
+                    slider_value_position: right
+                    name: Center
+                    sub_button:
+                      main:
+                        - select_attribute: source_list
+                          sub_button_type: select
+                          entity: media_player.xantech_dax88_center
+                      bottom: []
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.xantech_dax88_rear
+                    tap_action:
+                      action: toggle
+                    slider_fill_orientation: left
+                    slider_value_position: right
+                    name: Rear
+                    sub_button:
+                      main:
+                        - select_attribute: source_list
+                          sub_button_type: select
+                          entity: media_player.xantech_dax88_rear
+                      bottom: []
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: TV
+    cards: []
+    header:
+      card:
+        type: markdown
+        text_only: true
+        content: '# Hello {{ user }}'
