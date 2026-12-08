@@ -410,12 +410,6 @@ views:
                 slider_fill_orientation: left
                 slider_value_position: right
                 name: Front
-                sub_button:
-                  main:
-                    - select_attribute: source_list
-                      sub_button_type: select
-                      entity: media_player.xantech_dax88_front
-                  bottom: []
               - type: custom:bubble-card
                 card_type: button
                 button_type: slider
@@ -425,12 +419,6 @@ views:
                 slider_fill_orientation: left
                 slider_value_position: right
                 name: Center
-                sub_button:
-                  main:
-                    - select_attribute: source_list
-                      sub_button_type: select
-                      entity: media_player.xantech_dax88_center
-                  bottom: []
               - type: custom:bubble-card
                 card_type: button
                 button_type: slider
@@ -440,12 +428,6 @@ views:
                 slider_fill_orientation: left
                 slider_value_position: right
                 name: Rear
-                sub_button:
-                  main:
-                    - select_attribute: source_list
-                      sub_button_type: select
-                      entity: media_player.xantech_dax88_rear
-                  bottom: []
           - type: horizontal-stack
             cards:
               - type: custom:bubble-card
