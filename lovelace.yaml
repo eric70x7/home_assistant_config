@@ -1,0 +1,313 @@
+# ============================================================================
+# lovelace.yaml — Jones House dashboard (YAML mode)
+#
+# Three views only, per the "no more than three pages" rule:
+#   1. Home       — everything you touch day-to-day
+#   2. Climate    — heating/cooling, hot tub, temperatures & humidity
+#   3. Energy     — demand monitoring, peak-time control, energy meters
+#
+# To activate: add this to configuration.yaml (currently absent there):
+#
+#   lovelace:
+#     mode: yaml
+#     dashboards:
+#       jones-yaml:
+#         mode: yaml
+#         title: Jones House
+#         icon: mdi:home-assistant
+#         show_in_sidebar: true
+#         filename: lovelace.yaml
+#
+# Uses only built-in cards — no HACS dependencies. The dual-thermostat
+# custom card in /www/dual-thermostat can replace the two thermostat cards
+# on the Climate view if you prefer (see comment there).
+# ============================================================================
+
+title: Jones House
+
+views:
+  # ==========================================================================
+  # VIEW 1 — HOME: everyday control
+  # ==========================================================================
+  - title: Home
+    path: home
+    icon: mdi:home
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          # ---------------- Lights ----------------
+          - type: heading
+            heading: Lights
+          - type: light
+            entity: light.family_room
+            name: Family Room
+          - type: light
+            entity: light.kitchen
+            name: Kitchen
+          - type: light
+            entity: light.breakfast_area
+            name: Breakfast Area
+          - type: entities
+            entities:
+              - entity: group.all_the_lights
+                name: All The Lights
+              - entity: group.ambient_lights
+                name: Ambient Lights
+              - entity: switch.desk_lights
+              - entity: switch.master_light
+          - type: entities
+            title: Outside
+            entities:
+              - entity: group.front_lights
+                name: Front Yard
+              - entity: group.back_yard_lights
+                name: Back Yard
+              - entity: switch.christmas_lights
+                name: Christmas Lights
+
+      - type: grid
+        cards:
+          # ---------------- Screens & Doors ----------------
+          - type: heading
+            heading: Screens & Doors
+          - type: entities
+            entities:
+              - entity: cover.west_patio_screen
+                name: West Screen
+              - entity: cover.middle_patio_screen
+                name: Middle Screen
+              - entity: cover.east_patio_screen
+                name: East Screen
+          - type: cover
+            entity: cover.large_garage_door_controller
+            name: Large Garage Door
+          - type: cover
+            entity: cover.small_garage_door_controller
+            name: Small Garage Door
+
+      - type: grid
+        cards:
+          # ---------------- Pool & Hot Tub quick access ----------------
+          - type: heading
+            heading: Pool & Hot Tub
+          - type: entities
+            entities:
+              - entity: switch.pentair_fb_bb_80_pool
+                name: Pool Pump
+              - entity: switch.pentair_fb_bb_80_high_speed
+                name: High Speed Pump
+              - entity: switch.pentair_fb_bb_80_water_feature
+                name: Waterfalls
+              - entity: switch.pentair_fb_bb_80_floor_cleaner
+                name: Floor Cleaner
+          - type: light
+            entity: light.pentair_fb_bb_80_pool_light
+            name: Pool Light
+
+  # ==========================================================================
+  # VIEW 2 — CLIMATE: thermostats, hot tub, temperature & humidity
+  # ==========================================================================
+  - title: Climate
+    path: climate
+    icon: mdi:thermometer
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Thermostats
+          # Swap these two thermostat cards for:
+          #   - type: custom:dual-thermostat
+          #     entity: climate.upstairs_trane_thermostat
+          #     ... if you want the combined card look
+          - type: thermostat
+            entity: climate.upstairs_trane_thermostat
+            name: Upstairs
+          - type: thermostat
+            entity: climate.downstairs_trane_thermostat
+            name: Downstairs
+          - type: entities
+            entities:
+              - entity: input_number.target_temp
+                name: House Target Temp
+              - entity: input_number.wake_temp
+                name: Wake Temp
+              - entity: input_number.sleep_temp
+                name: Sleep Temp
+              - entity: input_number.precool_temp
+                name: Precool Temp
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Hot Tub & Pool
+          - type: thermostat
+            entity: climate.hot_tub
+            name: Hot Tub
+          - type: entities
+            entities:
+              - entity: input_number.hot_tub_run_temp
+                name: Hot Tub Run Temp
+              - entity: input_number.hot_tub_rest_temp
+                name: Hot Tub Rest Temp
+              - entity: sensor.pool_temp
+                name: Pool Temp
+          - type: thermostat
+            entity: climate.pentair_fb_bb_80_pool_heat
+            name: Pool Heater
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Temperatures
+          - type: entities
+            entities:
+              - entity: sensor.upstairs_trane_temperature
+                name: Upstairs
+              - entity: sensor.downstairs_trane_temperature
+                name: Downstairs
+              - entity: sensor.ambient_temp_5
+                name: Master
+              - entity: sensor.ambient_temp_6
+                name: Becca
+              - entity: sensor.ambient_temp_7
+                name: Neil
+              - entity: sensor.ambient_temp_8
+                name: Victoria
+              - entity: sensor.ambient_temp_3
+                name: Hair Room
+              - entity: sensor.ambient_temp_4
+                name: Garage
+              - entity: sensor.ambient_temp
+                name: Backyard
+          - type: history-graph
+            title: 24h Indoor Temps
+            hours_to_show: 24
+            entities:
+              - entity: sensor.upstairs_trane_temperature
+                name: Upstairs
+              - entity: sensor.downstairs_trane_temperature
+                name: Downstairs
+              - entity: sensor.ambient_temp
+                name: Backyard
+
+          - type: heading
+            heading: Humidity
+          - type: entities
+            entities:
+              - entity: sensor.ambient_humidity_1
+                name: Upstairs
+              - entity: sensor.ambient_humidity_2
+                name: Downstairs
+              - entity: sensor.ambient_humidity
+                name: Backyard
+
+  # ==========================================================================
+  # VIEW 3 — ENERGY: demand monitoring & peak-time load control
+  # ==========================================================================
+  - title: Energy
+    path: energy
+    icon: mdi:flash
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Current Demand
+          - type: gauge
+            entity: sensor.1_hr_demand
+            name: 1 Hr Demand
+            unit: kWh
+            min: 0
+            max: 8
+            needle: true
+            severity:
+              green: 0
+              yellow: 3
+              red: 5
+          - type: gauge
+            entity: sensor.1_hr_peak_time_demand
+            name: Peak-Time 1 Hr Demand
+            unit: kWh
+            min: 0
+            max: 8
+            needle: true
+            severity:
+              green: 0
+              yellow: 3
+              red: 5
+          - type: entities
+            entities:
+              - entity: binary_sensor.is_peak_time
+                name: Is Peak Time
+              - entity: input_number.kwh_limit
+                name: Demand Limit
+              - entity: input_number.demand_warning_level
+                name: Demand Warning
+              - entity: input_number.daily_demand
+                name: Daily Demand Target
+          - type: history-graph
+            title: Demand (1hr & 50min)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.1_hr_demand
+                name: 1 Hr Demand
+              - entity: sensor.50_min_demand
+                name: 50 Min Demand
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Meters
+          - type: stat
+            entity: sensor.daily_energy
+            name: Daily Usage
+            stat_type: sum
+          - type: stat
+            entity: sensor.monthly_energy
+            name: Monthly Usage
+            stat_type: sum
+          - type: entities
+            entities:
+              - entity: select.daily_energy
+                name: Daily Tariff
+              - entity: select.monthly_energy
+                name: Monthly Tariff
+          - type: history-graph
+            title: Raw Usage (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.energy_usage
+                name: Energy Usage
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Summer Energy Control
+          - type: entities
+            entities:
+              - entity: input_boolean.summer_energy_mode
+                name: Summer Energy Mode
+              - entity: input_boolean.summer_screen_mode
+                name: Summer Screen Mode
+              - entity: input_number.hi_temp
+                name: High Limit
+          - type: heading
+            heading: Wind Monitor
+          - type: entities
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+              - entity: sensor.ambient_wind_gust
+                name: Wind Gust
+              - entity: input_number.wind_threshold
+                name: Wind Threshold
+              - entity: timer.wind_watchdog
+                name: Wind Watchdog
+          - type: history-graph
+            title: Backyard Wind (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
