@@ -365,11 +365,14 @@ views:
         cards:
           - type: media-control
             entity: media_player.ma_all_sonos
-          # Up Next display: title comes from the section heading, so
+          # Up Next display: the heading card is the section header;
           # the markdown card itself is text-only (no card chrome).
+          - type: heading
+            heading: Up Next
+            heading_style: title
           - type: markdown
             content: >-
-              **Up next:** {{ states('input_text.up_next_track') }}
+              {{ states('input_text.up_next_track') }}
             text_only: true
           - type: custom:mass-card
             entity: media_player.ma_all_sonos
