@@ -1,0 +1,28 @@
+# Music Assistant Up Next display for the Media view.
+# music_assistant.get_queue is read-only and returns data for use in
+# later steps; queue editing is handled by the MA Player Card queue
+# browser on the dashboard, this just keeps the display fresh.
+music_up_next_display:
+  alias: "Music: Update Up Next display"
+  description: >
+    Reads the next queued item from the MA All Sonos group queue and
+    publishes it to input_text.up_next_track for the Media view.
+  mode: queued
+  max: 2
+  sequence:
+    - action: music_assistant.get_queue
+      target:
+        entity_id: media_player.ma_all_sonos
+      data:
+        limit: 1
+      response_variable: queue_info
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.up_next_track
+      data:
+        value: >-
+          {{ queue_info['media_player.ma_all_sonos'].next_item.name
+             if queue_info['media_player.ma_all_sonos'].next_item is defined
+             and queue_info['media_player.ma_all_sonos'].next_item is not none
+             else 'Nothing queued' }}
+  icon: mdi:playlist-music

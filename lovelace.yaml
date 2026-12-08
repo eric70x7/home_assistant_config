@@ -400,6 +400,12 @@ views:
                     entity_id: automation.music_stop_playing
                   data:
                     skip_condition: true
+          - type: custom:music-assistant-player-card
+            entity: media_player.ma_all_sonos
+          - type: markdown
+            content: >-
+              **Up next:** {{ states('input_text.up_next_track') }}
+            title: Up Next
         visibility:
           - condition: state
             entity: input_select.media_mode
