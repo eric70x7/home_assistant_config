@@ -424,6 +424,29 @@ views:
             entity: input_select.media_mode
             state: Music
 
+      # ---------------- Wind ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Wind Monitor
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+              - entity: sensor.ambient_wind_gust
+                name: Wind Gust
+              - entity: input_number.wind_threshold
+                name: Wind Threshold
+              - entity: timer.wind_watchdog
+                name: Wind Watchdog
+          - type: history-graph
+            title: Backyard Wind (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+
     cards: []
 
   # ==========================================================================
@@ -556,5 +579,28 @@ views:
                 name: Hot Tub Rest Temp
               - entity: sensor.pool_temp
                 name: Pool Temp
+
+      # ---------------- Wind ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Wind Monitor
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+              - entity: sensor.ambient_wind_gust
+                name: Wind Gust
+              - entity: input_number.wind_threshold
+                name: Wind Threshold
+              - entity: timer.wind_watchdog
+                name: Wind Watchdog
+          - type: history-graph
+            title: Backyard Wind (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
 
     cards: []

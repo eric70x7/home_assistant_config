@@ -1,10 +1,11 @@
 # ============================================================================
 # lovelace-climate.yaml — Jones Climate dashboard (YAML mode)
 #
-# Companion to lovelace.yaml (Jones House). Three views:
+# Companion to lovelace.yaml (Jones House). Four views:
 #   1. Climate Control — thermostat tiles w/ pop-ups, ceiling fans, setpoints
 #   2. Climate Data    — weather, room temperatures, 24h history, humidity
-#   3. Energy          — demand monitoring, peak-time control, energy meters
+#   3. Energy Control  — adjustable demand/summer-mode parameters
+#   4. Energy Data     — demand monitoring, meters, floor & usage history
 #
 # Registered via the `lovelace: dashboards: jones-climate:` block in
 # configuration.yaml (added alongside jones-yaml). Requires a Home
@@ -458,10 +459,45 @@ views:
                 name: Backyard
 
   # ==========================================================================
-  # VIEW 3 — ENERGY: demand monitoring & peak-time load control
+  # VIEW 3 — ENERGY CONTROL: adjustable energy/load parameters
   # ==========================================================================
-  - title: Energy
-    path: energy
+  - type: sections
+    title: Energy Control
+    max_columns: 4
+    icon: mdi:tune-variant
+    path: energy-control
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Demand
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: input_number.kwh_limit
+                name: Demand Limit
+              - entity: input_number.demand_warning_level
+                name: Demand Warning
+              - entity: input_number.daily_demand
+                name: Daily Demand Target
+          - type: heading
+            heading: Summer Energy Control
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: input_boolean.summer_energy_mode
+                name: Summer Energy Mode
+              - entity: input_boolean.summer_screen_mode
+                name: Summer Screen Mode
+              - entity: input_number.hi_temp
+                name: High Limit
+    cards: []
+
+  # ==========================================================================
+  # VIEW 4 — ENERGY DATA: demand monitoring & peak-time load history
+  # ==========================================================================
+  - title: Energy Data
+    path: energy-data
     icon: mdi:flash
     type: sections
     sections:
@@ -495,12 +531,6 @@ views:
             entities:
               - entity: binary_sensor.is_peak_time
                 name: Is Peak Time
-              - entity: input_number.kwh_limit
-                name: Demand Limit
-              - entity: input_number.demand_warning_level
-                name: Demand Warning
-              - entity: input_number.daily_demand
-                name: Daily Demand Target
           - type: history-graph
             title: Demand (1hr & 50min)
             hours_to_show: 24
@@ -613,8 +643,11 @@ views:
             logarithmic_scale: true
             entities:
               - entity: sensor.flume_sensor_home_current
+      - type: grid
+        cards:
           - type: heading
             heading: Sensor Batteries
+            heading_style: title
           - type: entities
             entities:
               - entity: binary_sensor.ambient_battery_1
@@ -633,34 +666,3 @@ views:
                 name: Battery 7
               - entity: binary_sensor.ambient_battery_8
                 name: Battery 8
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Summer Energy Control
-          - type: entities
-            entities:
-              - entity: input_boolean.summer_energy_mode
-                name: Summer Energy Mode
-              - entity: input_boolean.summer_screen_mode
-                name: Summer Screen Mode
-              - entity: input_number.hi_temp
-                name: High Limit
-          - type: heading
-            heading: Wind Monitor
-          - type: entities
-            entities:
-              - entity: sensor.ambient_wind_speed
-                name: Wind Speed
-              - entity: sensor.ambient_wind_gust
-                name: Wind Gust
-              - entity: input_number.wind_threshold
-                name: Wind Threshold
-              - entity: timer.wind_watchdog
-                name: Wind Watchdog
-          - type: history-graph
-            title: Backyard Wind (24h)
-            hours_to_show: 24
-            entities:
-              - entity: sensor.ambient_wind_speed
-                name: Wind Speed
