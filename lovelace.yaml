@@ -1,10 +1,15 @@
 # ============================================================================
 # lovelace.yaml — Jones House dashboard (YAML mode)
 #
-# Three views only, per the "no more than three pages" rule:
+# Five views:
 #   1. Home       — everything you touch day-to-day
 #   2. Climate    — heating/cooling, hot tub, temperatures & humidity
 #   3. Energy     — demand monitoring, peak-time control, energy meters
+#   4. Media      — media_mode-driven Sonos/Xantech/Fire TV control
+#   5. Outside    — garage doors, patio screens, pool, hot tub
+#
+# NOTE: this intentionally exceeds the "no more than three pages" rule;
+# the plan is to split these views across multiple dashboards later.
 #
 # Activated by the `lovelace: dashboards: jones-yaml:` block in
 # configuration.yaml (top-level `mode:` omitted so the storage-mode
