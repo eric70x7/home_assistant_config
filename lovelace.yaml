@@ -19,90 +19,188 @@ title: Jones House
 
 views:
   # ==========================================================================
-  # VIEW 1 — HOME: everyday control
+  # ==========================================================================
+  # VIEW 1 — HOME: everyday control (matches Eric's default page)
   # ==========================================================================
   - title: Home
     path: home
+    type: masonry
     icon: mdi:home
-    type: sections
-    sections:
-      - type: grid
+    badges: []
+    cards:
+      - type: vertical-stack
         cards:
-          # ---------------- Lights ----------------
-          - type: heading
-            heading: Lights
-          - type: light
-            entity: light.family_room
-            name: Family Room
-          - type: light
-            entity: light.kitchen
-            name: Kitchen
-          - type: light
-            entity: light.breakfast_area
-            name: Breakfast Area
-          - type: entities
-            entities:
-              - entity: group.all_the_lights
-                name: All The Lights
-              - entity: group.ambient_lights
-                name: Ambient Lights
-              - entity: switch.desk_lights
-              - entity: switch.master_light
-          - type: entities
-            title: Outside
-            entities:
-              - entity: group.front_lights
-                name: Front Yard
-              - entity: group.back_yard_lights
-                name: Back Yard
-              - entity: switch.christmas_lights
-                name: Christmas Lights
-
-      - type: grid
-        cards:
-          # ---------------- Screens & Doors ----------------
-          - type: heading
-            heading: Screens & Doors
-          - type: entities
-            entities:
-              - entity: cover.west_patio_screen
-                name: West Screen
-              - entity: cover.middle_patio_screen
-                name: Middle Screen
-              - entity: cover.east_patio_screen
-                name: East Screen
-          # Note: there is no built-in "cover" card; garage doors and
-          # shades are controlled via tile cards with cover features.
-          - type: tile
-            entity: cover.large_garage_door_controller
-            name: Large Garage Door
-            features:
-              - type: cover-open-close
-          - type: tile
-            entity: cover.small_garage_door_controller
-            name: Small Garage Door
-            features:
-              - type: cover-open-close
-
-      - type: grid
-        cards:
-          # ---------------- Pool & Hot Tub quick access ----------------
-          - type: heading
-            heading: Pool & Hot Tub
-          - type: entities
-            entities:
-              - entity: switch.pentair_fb_bb_80_pool
-                name: Pool Pump
-              - entity: switch.pentair_fb_bb_80_high_speed
-                name: High Speed Pump
-              - entity: switch.pentair_fb_bb_80_water_feature
-                name: Waterfalls
-              - entity: switch.pentair_fb_bb_80_floor_cleaner
-                name: Floor Cleaner
-          - type: light
-            entity: light.pentair_fb_bb_80_pool_light
-            name: Pool Light
-
+          - type: vertical-stack
+            cards:
+              - type: vertical-stack
+                cards:
+                  - type: horizontal-stack
+                    cards:
+                      - show_name: true
+                        show_icon: true
+                        type: button
+                        tap_action:
+                          action: toggle
+                        entity: light.my_room_tv_room_ceiling_fan
+                        icon: mdi:ceiling-fan-light
+                        name: TV
+                      - show_name: true
+                        show_icon: true
+                        type: button
+                        tap_action:
+                          action: toggle
+                        entity: light.front_room_lamp
+                        name: Front
+              - type: horizontal-stack
+                cards:
+                  - show_name: true
+                    show_icon: true
+                    type: button
+                    tap_action:
+                      action: toggle
+                    entity: light.master_floor_lamp
+                    name: Master
+                  - show_name: true
+                    show_icon: true
+                    type: button
+                    tap_action:
+                      action: toggle
+                    entity: light.loft_floor_lamp
+                    name: Loft
+                  - show_name: true
+                    show_icon: true
+                    type: button
+                    tap_action:
+                      action: toggle
+                    entity: light.desk
+                    name: Desk
+                  - show_name: true
+                    show_icon: true
+                    type: button
+                    tap_action:
+                      action: toggle
+                    entity: light.stairs
+                    name: Stairs
+              - square: false
+                type: grid
+                cards:
+                  - show_name: true
+                    show_icon: true
+                    type: button
+                    tap_action:
+                      action: toggle
+                    entity: light.my_room_master_ceiling_fan
+                    icon: mdi:ceiling-fan-light
+                    name: Master
+                  - show_name: true
+                    show_icon: true
+                    type: button
+                    tap_action:
+                      action: toggle
+                    entity: light.my_room_neils_room_ceiling_fan
+                    icon: mdi:ceiling-fan-light
+                    name: Neil
+                  - show_name: true
+                    show_icon: true
+                    type: button
+                    tap_action:
+                      action: toggle
+                    entity: light.my_room_beccas_room_ceiling_fan
+                    icon: mdi:ceiling-fan-light
+                    name: Becca
+                columns: 3
+            title: Inside Lights
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.family_room_log_light
+                name: TV Room
+                use_accent_color: false
+                tap_action:
+                  action: toggle
+                double_tap_action:
+                  action: more-info
+                sub_button:
+                  main: []
+                  bottom: []
+                show_icon: true
+                state_content: state
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.breakfast_area_log_light
+                name: Table
+                show_state: true
+                use_accent_color: false
+                tap_action:
+                  action: toggle
+                double_tap_action:
+                  action: more-info
+                show_icon: true
+                sub_button: []
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.kitchen_log_light
+                name: Kitchen
+                show_state: true
+                use_accent_color: false
+                tap_action:
+                  action: toggle
+                double_tap_action:
+                  action: more-info
+                show_icon: true
+                sub_button: []
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: light.under_cabinets
+                name: Counter
+                show_state: true
+                use_accent_color: false
+                tap_action:
+                  action: toggle
+                double_tap_action:
+                  action: more-info
+                show_icon: true
+                sub_button: []
+            title: Dimmers
+          - type: horizontal-stack
+            cards:
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.front_outside
+                name: Front
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.back_patio
+                name: Patio
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.back_string
+                name: String
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.pentair_fb_bb_80_pool_light
+                name: Pool
+            title: Outside Lights
+      - type: entities
+        entities:
+          - scene.watch_tv
   # ==========================================================================
   # VIEW 2 — CLIMATE: thermostats, hot tub, temperature & humidity
   # ==========================================================================
