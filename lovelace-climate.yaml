@@ -448,9 +448,6 @@ views:
           - type: heading
             heading: Hot Tub & Pool
             heading_style: title
-          - type: thermostat
-            entity: climate.hot_tub
-            name: Hot Tub
           - type: entities
             entities:
               - entity: input_number.hot_tub_run_temp
