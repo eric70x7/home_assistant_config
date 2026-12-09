@@ -440,6 +440,10 @@ views:
                 name: Upstairs
               - entity: sensor.ambient_temp_2
                 name: Downstairs
+          - type: history-graph
+            title: 24h Backyard Temp
+            hours_to_show: 24
+            entities:
               - entity: sensor.ambient_temp
                 name: Backyard
           - type: heading
