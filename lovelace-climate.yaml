@@ -535,6 +535,8 @@ views:
                 name: Raw Usage
               - entity: sensor.1_hr_demand_w
                 name: 1 Hr Moving Average
+              - entity: sensor.1_hr_peak_time_demand_w
+                name: Peak-Time 1 Hr Demand
 
       # ---------------- Floor Status ----------------
       # From Eric's storage-mode "load_status" view: per-floor temp/state/

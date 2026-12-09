@@ -9,6 +9,13 @@
     state_class: measurement
     state: >-
       {{ (states('sensor.1_hr_demand') | float(0)) * 1000 }}
+  - name: 1 Hr Peak Time Demand W
+    unique_id: 1_hr_peak_time_demand_w
+    unit_of_measurement: 'W'
+    device_class: power
+    state_class: measurement
+    state: >-
+      {{ (states('sensor.1_hr_peak_time_demand') | float(0)) * 1000 }}
 # Upstairs climate
   - name: Upstairs Trane Temperature
     unit_of_measurement: '°F'
