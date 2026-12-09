@@ -510,7 +510,7 @@ views:
             name: Instantaneous Usage
             unit: W
             min: 0
-            max: 8
+            max: 10000
             needle: true
             severity:
               green: 0
