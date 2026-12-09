@@ -33,9 +33,11 @@ views:
         cards:
           - type: heading
             heading: Inside Lights
-          - type: horizontal-stack
+          - type: grid
             grid_options:
-              columns: 6
+              columns: 12
+            columns: 2
+            square: false
             cards:
               - show_name: true
                 show_icon: true
@@ -52,9 +54,11 @@ views:
                   action: toggle
                 entity: light.front_room_lamp
                 name: Front
-          - type: horizontal-stack
+          - type: grid
             grid_options:
               columns: 12
+            columns: 4
+            square: false
             cards:
               - show_name: true
                 show_icon: true
@@ -84,9 +88,11 @@ views:
                   action: toggle
                 entity: light.stairs
                 name: Stairs
-          - square: false
-            type: grid
+          - type: grid
+            grid_options:
+              columns: 12
             columns: 3
+            square: false
             cards:
               - show_name: true
                 show_icon: true
@@ -112,7 +118,6 @@ views:
                 entity: light.my_room_beccas_room_ceiling_fan
                 icon: mdi:ceiling-fan-light
                 name: Becca
-
       # ---------------- Dimmers ----------------
       - type: grid
         cards:
