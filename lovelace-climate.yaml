@@ -514,8 +514,8 @@ views:
             needle: true
             severity:
               green: 0
-              yellow: 6000
-              red: 8000
+              yellow: 3000
+              red: 3200
           - type: gauge
             entity: sensor.1_hr_demand
             name: 1 Hr Demand
