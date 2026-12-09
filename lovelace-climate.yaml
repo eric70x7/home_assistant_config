@@ -508,7 +508,7 @@ views:
           - type: gauge
             entity: sensor.energy_usage
             name: Instantaneous Usage
-            unit: kW
+            unit: W
             min: 0
             max: 8
             needle: true
@@ -535,54 +535,6 @@ views:
                 name: Raw Usage
               - entity: sensor.1_hr_demand
                 name: 1 Hr Moving Average
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Meters
-          # These utility_meter sensors are cumulative counters
-          # (state_class: total), so stat_type: sum would show the raw
-          # internal running sum, not consumption. The documented way
-          # to display consumption over a period for a metered sensor
-          # is stat_type: change over a calendar period.
-          - type: statistic
-            entity: sensor.daily_energy_peak
-            name: Daily Usage (Peak)
-            stat_type: change
-            period:
-              calendar:
-                period: day
-          - type: statistic
-            entity: sensor.daily_energy_offpeak
-            name: Daily Usage (Off-Peak)
-            stat_type: change
-            period:
-              calendar:
-                period: day
-          - type: statistic
-            entity: sensor.monthly_energy_peak
-            name: Monthly Usage (Peak)
-            stat_type: change
-            period:
-              calendar:
-                period: month
-          - type: statistic
-            entity: sensor.monthly_energy_offpeak
-            name: Monthly Usage (Off-Peak)
-            stat_type: change
-            period:
-              calendar:
-                period: month
-          # Note: tariff switching (select.daily_energy /
-          # select.monthly_energy) is fully automated by the
-          # toggle_power_meter_tariff automation on weekdays
-          # (peak 16:00-19:00), so no manual tariff selectors here.
-          - type: history-graph
-            title: Raw Usage (24h)
-            hours_to_show: 24
-            entities:
-              - entity: sensor.energy_usage
-                name: Energy Usage
 
       # ---------------- Floor Status ----------------
       # From Eric's storage-mode "load_status" view: per-floor temp/state/
