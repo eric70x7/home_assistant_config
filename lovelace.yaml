@@ -24,150 +24,171 @@ views:
   # ==========================================================================
   - title: Home
     path: home
-    type: masonry
+    type: sections
     icon: mdi:home
     badges: []
-    cards:
-      - type: vertical-stack
+    sections:
+      # ---------------- Inside Lights ----------------
+      - type: grid
         cards:
-          - type: vertical-stack
-            cards:
-              - type: vertical-stack
-                cards:
-                  - type: horizontal-stack
-                    cards:
-                      - show_name: true
-                        show_icon: true
-                        type: button
-                        tap_action:
-                          action: toggle
-                        entity: light.my_room_tv_room_ceiling_fan
-                        icon: mdi:ceiling-fan-light
-                        name: TV
-                      - show_name: true
-                        show_icon: true
-                        type: button
-                        tap_action:
-                          action: toggle
-                        entity: light.front_room_lamp
-                        name: Front
-              - type: horizontal-stack
-                cards:
-                  - show_name: true
-                    show_icon: true
-                    type: button
-                    tap_action:
-                      action: toggle
-                    entity: light.master_floor_lamp
-                    name: Master
-                  - show_name: true
-                    show_icon: true
-                    type: button
-                    tap_action:
-                      action: toggle
-                    entity: light.loft_floor_lamp
-                    name: Loft
-                  - show_name: true
-                    show_icon: true
-                    type: button
-                    tap_action:
-                      action: toggle
-                    entity: light.desk
-                    name: Desk
-                  - show_name: true
-                    show_icon: true
-                    type: button
-                    tap_action:
-                      action: toggle
-                    entity: light.stairs
-                    name: Stairs
-              - square: false
-                type: grid
-                cards:
-                  - show_name: true
-                    show_icon: true
-                    type: button
-                    tap_action:
-                      action: toggle
-                    entity: light.my_room_master_ceiling_fan
-                    icon: mdi:ceiling-fan-light
-                    name: Master
-                  - show_name: true
-                    show_icon: true
-                    type: button
-                    tap_action:
-                      action: toggle
-                    entity: light.my_room_neils_room_ceiling_fan
-                    icon: mdi:ceiling-fan-light
-                    name: Neil
-                  - show_name: true
-                    show_icon: true
-                    type: button
-                    tap_action:
-                      action: toggle
-                    entity: light.my_room_beccas_room_ceiling_fan
-                    icon: mdi:ceiling-fan-light
-                    name: Becca
-                columns: 3
-            title: Inside Lights
-          - type: vertical-stack
-            cards:
-              - type: custom:bubble-card
-                card_type: button
-                button_type: slider
-                entity: light.family_room_log_light
-                name: TV Room
-                use_accent_color: false
-                tap_action:
-                  action: toggle
-                double_tap_action:
-                  action: more-info
-                sub_button:
-                  main: []
-                  bottom: []
-                show_icon: true
-                state_content: state
-              - type: custom:bubble-card
-                card_type: button
-                button_type: slider
-                entity: light.breakfast_area_log_light
-                name: Table
-                show_state: true
-                use_accent_color: false
-                tap_action:
-                  action: toggle
-                double_tap_action:
-                  action: more-info
-                show_icon: true
-                sub_button: []
-              - type: custom:bubble-card
-                card_type: button
-                button_type: slider
-                entity: light.kitchen_log_light
-                name: Kitchen
-                show_state: true
-                use_accent_color: false
-                tap_action:
-                  action: toggle
-                double_tap_action:
-                  action: more-info
-                show_icon: true
-                sub_button: []
-              - type: custom:bubble-card
-                card_type: button
-                button_type: slider
-                entity: light.under_cabinets
-                name: Counter
-                show_state: true
-                use_accent_color: false
-                tap_action:
-                  action: toggle
-                double_tap_action:
-                  action: more-info
-                show_icon: true
-                sub_button: []
-            title: Dimmers
+          - type: heading
+            heading: Inside Lights
           - type: horizontal-stack
+            grid_options:
+              columns: 6
+            cards:
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.my_room_tv_room_ceiling_fan
+                icon: mdi:ceiling-fan-light
+                name: TV
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.front_room_lamp
+                name: Front
+          - type: horizontal-stack
+            grid_options:
+              columns: 12
+            cards:
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.master_floor_lamp
+                name: Master
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.loft_floor_lamp
+                name: Loft
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.desk
+                name: Desk
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.stairs
+                name: Stairs
+          - square: false
+            type: grid
+            columns: 3
+            cards:
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.my_room_master_ceiling_fan
+                icon: mdi:ceiling-fan-light
+                name: Master
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.my_room_neils_room_ceiling_fan
+                icon: mdi:ceiling-fan-light
+                name: Neil
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: light.my_room_beccas_room_ceiling_fan
+                icon: mdi:ceiling-fan-light
+                name: Becca
+
+      # ---------------- Dimmers ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Dimmers
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.family_room_log_light
+            name: TV Room
+            use_accent_color: false
+            tap_action:
+              action: toggle
+            double_tap_action:
+              action: more-info
+            sub_button:
+              main: []
+              bottom: []
+            show_icon: true
+            state_content: state
+            grid_options:
+              columns: full
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.breakfast_area_log_light
+            name: Table
+            show_state: true
+            use_accent_color: false
+            tap_action:
+              action: toggle
+            double_tap_action:
+              action: more-info
+            show_icon: true
+            sub_button: []
+            grid_options:
+              columns: full
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.kitchen_log_light
+            name: Kitchen
+            show_state: true
+            use_accent_color: false
+            tap_action:
+              action: toggle
+            double_tap_action:
+              action: more-info
+            show_icon: true
+            sub_button: []
+            grid_options:
+              columns: full
+          - type: custom:bubble-card
+            card_type: button
+            button_type: slider
+            entity: light.under_cabinets
+            name: Counter
+            show_state: true
+            use_accent_color: false
+            tap_action:
+              action: toggle
+            double_tap_action:
+              action: more-info
+            show_icon: true
+            sub_button: []
+            grid_options:
+              columns: full
+
+      # ---------------- Outside Lights ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Outside Lights
+          - type: horizontal-stack
+            grid_options:
+              columns: 12
             cards:
               - show_name: true
                 show_icon: true
@@ -197,10 +218,15 @@ views:
                   action: toggle
                 entity: light.pentair_fb_bb_80_pool_light
                 name: Pool
-            title: Outside Lights
-      - type: entities
-        entities:
-          - scene.watch_tv
+
+      # ---------------- Scene ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Scene
+          - type: entities
+            entities:
+              - scene.watch_tv
   # ==========================================================================
   # VIEW 2 — CLIMATE: thermostats, hot tub, temperature & humidity
   # ==========================================================================
