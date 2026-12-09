@@ -1,0 +1,519 @@
+# ============================================================================
+# lovelace.yaml — Jones House dashboard (YAML mode)
+#
+# Three views only, per the "no more than three pages" rule:
+#   1. Home       — everything you touch day-to-day
+#   2. Climate    — heating/cooling, hot tub, temperatures & humidity
+#   3. Energy     — demand monitoring, peak-time control, energy meters
+#
+# Activated by the `lovelace: dashboards: jones-yaml:` block in
+# configuration.yaml (top-level `mode:` omitted so the storage-mode
+# Overview keeps working). Requires a Home Assistant restart to register.
+#
+# Uses only built-in cards — no HACS dependencies. The dual-thermostat
+# custom card in /www/dual-thermostat can replace the two thermostat cards
+# on the Climate view if you prefer (see comment there).
+# ============================================================================
+
+title: Jones House
+
+views:
+  # ==========================================================================
+  # VIEW 1 — HOME: everyday control
+  # ==========================================================================
+  - title: Home
+    path: home
+    icon: mdi:home
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          # ---------------- Lights ----------------
+          - type: heading
+            heading: Lights
+          - type: light
+            entity: light.family_room
+            name: Family Room
+          - type: light
+            entity: light.kitchen
+            name: Kitchen
+          - type: light
+            entity: light.breakfast_area
+            name: Breakfast Area
+          - type: entities
+            entities:
+              - entity: group.all_the_lights
+                name: All The Lights
+              - entity: group.ambient_lights
+                name: Ambient Lights
+              - entity: switch.desk_lights
+              - entity: switch.master_light
+          - type: entities
+            title: Outside
+            entities:
+              - entity: group.front_lights
+                name: Front Yard
+              - entity: group.back_yard_lights
+                name: Back Yard
+              - entity: switch.christmas_lights
+                name: Christmas Lights
+
+      - type: grid
+        cards:
+          # ---------------- Screens & Doors ----------------
+          - type: heading
+            heading: Screens & Doors
+          - type: entities
+            entities:
+              - entity: cover.west_patio_screen
+                name: West Screen
+              - entity: cover.middle_patio_screen
+                name: Middle Screen
+              - entity: cover.east_patio_screen
+                name: East Screen
+          # Note: there is no built-in "cover" card; garage doors and
+          # shades are controlled via tile cards with cover features.
+          - type: tile
+            entity: cover.large_garage_door_controller
+            name: Large Garage Door
+            features:
+              - type: cover-open-close
+          - type: tile
+            entity: cover.small_garage_door_controller
+            name: Small Garage Door
+            features:
+              - type: cover-open-close
+
+      - type: grid
+        cards:
+          # ---------------- Pool & Hot Tub quick access ----------------
+          - type: heading
+            heading: Pool & Hot Tub
+          - type: entities
+            entities:
+              - entity: switch.pentair_fb_bb_80_pool
+                name: Pool Pump
+              - entity: switch.pentair_fb_bb_80_high_speed
+                name: High Speed Pump
+              - entity: switch.pentair_fb_bb_80_water_feature
+                name: Waterfalls
+              - entity: switch.pentair_fb_bb_80_floor_cleaner
+                name: Floor Cleaner
+          - type: light
+            entity: light.pentair_fb_bb_80_pool_light
+            name: Pool Light
+
+  # ==========================================================================
+  # VIEW 2 — CLIMATE: thermostats, hot tub, temperature & humidity
+  # ==========================================================================
+  - title: Climate
+    path: climate
+    icon: mdi:thermometer
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Thermostats
+          # Swap these two thermostat cards for:
+          #   - type: custom:dual-thermostat
+          #     entity: climate.upstairs_trane_thermostat
+          #     ... if you want the combined card look
+          - type: thermostat
+            entity: climate.upstairs_trane_thermostat
+            name: Upstairs
+          - type: thermostat
+            entity: climate.downstairs_trane_thermostat
+            name: Downstairs
+          - type: entities
+            entities:
+              - entity: input_number.target_temp
+                name: House Target Temp
+              - entity: input_number.wake_temp
+                name: Wake Temp
+              - entity: input_number.sleep_temp
+                name: Sleep Temp
+              - entity: input_number.precool_temp
+                name: Precool Temp
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Hot Tub & Pool
+          - type: thermostat
+            entity: climate.hot_tub
+            name: Hot Tub
+          - type: entities
+            entities:
+              - entity: input_number.hot_tub_run_temp
+                name: Hot Tub Run Temp
+              - entity: input_number.hot_tub_rest_temp
+                name: Hot Tub Rest Temp
+              - entity: sensor.pool_temp
+                name: Pool Temp
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Temperatures
+          - type: entities
+            entities:
+              - entity: sensor.upstairs_trane_temperature
+                name: Upstairs
+              - entity: sensor.downstairs_trane_temperature
+                name: Downstairs
+              - entity: sensor.ambient_temp_5
+                name: Master
+              - entity: sensor.ambient_temp_6
+                name: Becca
+              - entity: sensor.ambient_temp_7
+                name: Neil
+              - entity: sensor.ambient_temp_8
+                name: Victoria
+              - entity: sensor.ambient_temp_3
+                name: Hair Room
+              - entity: sensor.ambient_temp_4
+                name: Garage
+              - entity: sensor.ambient_temp
+                name: Backyard
+          - type: history-graph
+            title: 24h Indoor Temps
+            hours_to_show: 24
+            entities:
+              - entity: sensor.upstairs_trane_temperature
+                name: Upstairs
+              - entity: sensor.downstairs_trane_temperature
+                name: Downstairs
+              - entity: sensor.ambient_temp
+                name: Backyard
+
+          - type: heading
+            heading: Humidity
+          - type: entities
+            entities:
+              - entity: sensor.ambient_humidity_1
+                name: Upstairs
+              - entity: sensor.ambient_humidity_2
+                name: Downstairs
+              - entity: sensor.ambient_humidity
+                name: Backyard
+
+  # ==========================================================================
+  # VIEW 3 — ENERGY: demand monitoring & peak-time load control
+  # ==========================================================================
+  - title: Energy
+    path: energy
+    icon: mdi:flash
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Current Demand
+          - type: gauge
+            entity: sensor.1_hr_demand
+            name: 1 Hr Demand
+            unit: kWh
+            min: 0
+            max: 8
+            needle: true
+            severity:
+              green: 0
+              yellow: 3
+              red: 5
+          - type: gauge
+            entity: sensor.1_hr_peak_time_demand
+            name: Peak-Time 1 Hr Demand
+            unit: kWh
+            min: 0
+            max: 8
+            needle: true
+            severity:
+              green: 0
+              yellow: 3
+              red: 5
+          - type: entities
+            entities:
+              - entity: binary_sensor.is_peak_time
+                name: Is Peak Time
+              - entity: input_number.kwh_limit
+                name: Demand Limit
+              - entity: input_number.demand_warning_level
+                name: Demand Warning
+              - entity: input_number.daily_demand
+                name: Daily Demand Target
+          - type: history-graph
+            title: Demand (1hr & 50min)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.1_hr_demand
+                name: 1 Hr Demand
+              - entity: sensor.50_min_demand
+                name: 50 Min Demand
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Meters
+          # These utility_meter sensors are cumulative counters
+          # (state_class: total), so stat_type: sum would show the raw
+          # internal running sum, not consumption. The documented way
+          # to display consumption over a period for a metered sensor
+          # is stat_type: change over a calendar period.
+          - type: statistic
+            entity: sensor.daily_energy_peak
+            name: Daily Usage (Peak)
+            stat_type: change
+            period:
+              calendar:
+                period: day
+          - type: statistic
+            entity: sensor.daily_energy_offpeak
+            name: Daily Usage (Off-Peak)
+            stat_type: change
+            period:
+              calendar:
+                period: day
+          - type: statistic
+            entity: sensor.monthly_energy_peak
+            name: Monthly Usage (Peak)
+            stat_type: change
+            period:
+              calendar:
+                period: month
+          - type: statistic
+            entity: sensor.monthly_energy_offpeak
+            name: Monthly Usage (Off-Peak)
+            stat_type: change
+            period:
+              calendar:
+                period: month
+          # Note: tariff switching (select.daily_energy /
+          # select.monthly_energy) is fully automated by the
+          # toggle_power_meter_tariff automation on weekdays
+          # (peak 16:00-19:00), so no manual tariff selectors here.
+          - type: history-graph
+            title: Raw Usage (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.energy_usage
+                name: Energy Usage
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Summer Energy Control
+          - type: entities
+            entities:
+              - entity: input_boolean.summer_energy_mode
+                name: Summer Energy Mode
+              - entity: input_boolean.summer_screen_mode
+                name: Summer Screen Mode
+              - entity: input_number.hi_temp
+                name: High Limit
+          - type: heading
+            heading: Wind Monitor
+          - type: entities
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+              - entity: sensor.ambient_wind_gust
+                name: Wind Gust
+              - entity: input_number.wind_threshold
+                name: Wind Threshold
+              - entity: timer.wind_watchdog
+                name: Wind Watchdog
+          - type: history-graph
+            title: Backyard Wind (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+
+  # ==========================================================================
+  # VIEW 4 — MEDIA: media_mode-driven control of Sonos / Music Assistant,
+  # the Xantech amplifier zone sources, and Fire TV audio.
+  #
+  # Logic (owned by automations, not this dashboard):
+  #   input_select.media_mode: Off / Music / Airplay / TV
+  #     - Music/Airplay: 'Setup speakers for music' points Xantech front
+  #       + patio to the Sonos source
+  #     - TV: 'Handle media mode set to TV' pauses Sonos and points
+  #       center/front/rear to Family Room TV
+  #     - Off: 'Turn off speakers' kills all Xantech zones
+  #   input_select.tv_audio_mode: Stereo / Surround -> setup_tv_audio_*
+  #   automations; fire_tv_decoder_audio_handshake_reset forces PCM and
+  #   back via ADB to recover HDMI->5.1 decoder sync.
+  # ==========================================================================
+  - type: sections
+    title: Media
+    max_columns: 1
+    icon: mdi:speaker
+    path: media
+    sections:
+      - type: grid
+        cards:
+          - type: custom:bubble-card
+            card_type: select
+            entity: input_select.media_mode
+            grid_options:
+              columns: full
+            show_state: true
+
+      # ---------------- Music ----------------
+      - type: grid
+        cards:
+          - type: media-control
+            entity: media_player.ma_all_sonos
+          # Up Next display: the heading card is the section header;
+          # the markdown card itself is text-only (no card chrome).
+          - type: heading
+            heading: Up Next
+            heading_style: title
+          - type: markdown
+            content: >-
+              {{ states('input_text.up_next_track') }}
+            text_only: true
+          - type: custom:mass-card
+            entity: media_player.ma_all_sonos
+            title: Upcoming
+            expanded: false
+            limit_before: -1
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: Music
+
+      # ---------------- Airplay ----------------
+      - type: grid
+        cards:
+          - type: media-control
+            entity: media_player.sonos
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: Airplay
+
+      # ---------------- TV ----------------
+      - type: grid
+        cards:
+          - type: media-control
+            entity: media_player.fire_tv_192_168_0_11
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: media_player.xantech_dax88_front
+                tap_action:
+                  action: toggle
+                slider_fill_orientation: left
+                slider_value_position: right
+                name: Front
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: media_player.xantech_dax88_center
+                tap_action:
+                  action: toggle
+                slider_fill_orientation: left
+                slider_value_position: right
+                name: Center
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: media_player.xantech_dax88_rear
+                tap_action:
+                  action: toggle
+                slider_fill_orientation: left
+                slider_value_position: right
+                name: Rear
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: select
+                entity: input_select.tv_audio_mode
+                show_state: true
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: script.fire_tv_decoder_audio_handshake_reset
+                name: Reset Audio
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: TV
+
+      # ---------------- Volumes ----------------
+      - type: grid
+        cards:
+          - type: heading
+            icon: mdi:volume-low
+            heading_style: title
+            heading: Volumes
+          - type: vertical-stack
+            cards:
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.xantech_dax88_front
+                    tap_action:
+                      action: toggle
+                    slider_fill_orientation: left
+                    slider_value_position: right
+                    name: Ceiling
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.xantech_dax88_patio
+                    tap_action:
+                      action: toggle
+                    slider_fill_orientation: left
+                    slider_value_position: right
+                    name: Patio
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.thing_1
+                    slider_fill_orientation: left
+                    slider_value_position: right
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.unnamed_room_2
+                    slider_fill_orientation: left
+                    slider_value_position: right
+        visibility:
+          - condition: or
+            conditions:
+              - condition: state
+                entity: input_select.media_mode
+                state: Music
+              - condition: state
+                entity: input_select.media_mode
+                state: Airplay
+
+      # ---------------- Playlist selector (always visible except Airplay) ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Playlists
+            heading_style: title
+          - type: custom:bubble-card
+            card_type: select
+            entity: input_select.playlists
+            show_state: true
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: Music
+
+    cards: []
