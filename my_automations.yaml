@@ -506,3 +506,31 @@
   action:
     alias: "Create backup now"
     service: hassio.backup_full
+
+#######################################################################
+# Media: Up Next display
+- id: '1790000000001'
+  alias: "Music: Update Up Next display"
+  description: >
+    Keeps input_text.up_next_track fresh for the Media view by polling
+    the MA All Sonos queue. Editing/upcoming tracks are still managed
+    via the MA Player Card queue browser; this is the glanceable feed.
+  trigger:
+    - platform: state
+      entity_id: media_player.ma_all_sonos
+      to: playing
+    - platform: state
+      entity_id: media_player.ma_all_sonos
+      attribute: media_position_updated_at
+    - platform: time_pattern
+      minutes: /2
+  condition:
+    - condition: state
+      entity_id: media_player.ma_all_sonos
+      state: playing
+  action:
+    - service: script.turn_on
+      target:
+        entity_id: script.music_up_next_display
+  mode: queued
+  max: 2

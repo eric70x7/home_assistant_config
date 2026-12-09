@@ -375,3 +375,7 @@
       entity_only: true
     light.kitchen_log_light:
       entity_only: true
+- id: '1765000000001'
+  name: Goodnight
+  entities:
+    group.all_the_lights: off

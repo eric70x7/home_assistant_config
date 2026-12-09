@@ -1,0 +1,7 @@
+# Populated by the "Music: Update Up Next display" automation, which
+# queries music_assistant.get_queue for the MA All Sonos group player.
+# Glanceable read-only summary; queue editing lives in the MA Player
+# Card queue browser on the Media view.
+up_next_track:
+  name: Up Next Track
+  max: 255
