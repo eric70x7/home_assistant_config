@@ -581,3 +581,22 @@ views:
                 name: Wind Speed
 
     cards: []
+
+  # ==========================================================================
+  # VIEW 4 — CAMERAS: doorbell camera
+  # ==========================================================================
+  - type: sections
+    title: Cameras
+    max_columns: 4
+    icon: mdi:camera
+    path: cameras
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Cameras
+            heading_style: title
+          - type: picture-entity
+            entity: camera.front_door_main
+            camera_image: camera.front_door_main
+    cards: []
