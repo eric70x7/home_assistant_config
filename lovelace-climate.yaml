@@ -442,21 +442,6 @@ views:
               - entity: input_number.precool_temp
                 name: Precool Temp
 
-      # ---------------- Hot Tub & Pool ----------------
-      - type: grid
-        cards:
-          - type: heading
-            heading: Hot Tub & Pool
-            heading_style: title
-          - type: entities
-            entities:
-              - entity: input_number.hot_tub_run_temp
-                name: Hot Tub Run Temp
-              - entity: input_number.hot_tub_rest_temp
-                name: Hot Tub Rest Temp
-              - entity: sensor.pool_temp
-                name: Pool Temp
-
   # ==========================================================================
   # VIEW 2 — ENERGY: demand monitoring & peak-time load control
   # ==========================================================================
