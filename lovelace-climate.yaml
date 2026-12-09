@@ -1,0 +1,593 @@
+# ============================================================================
+# lovelace-climate.yaml — Jones Climate dashboard (YAML mode)
+#
+# Companion to lovelace.yaml (Jones House). Two views:
+#   1. Climate  — thermostat tiles w/ pop-ups, fans, weather, room temps,
+#                 humidity, setpoints, hot tub & pool
+#   2. Energy   — demand monitoring, peak-time control, energy meters
+#
+# Registered via the `lovelace: dashboards: jones-climate:` block in
+# configuration.yaml (added alongside jones-yaml). Requires a Home
+# Assistant restart to register.
+#
+# Custom cards used: custom:button-card, custom:bubble-card,
+# custom:weather-card (all already installed on this system).
+# ============================================================================
+
+title: Jones Climate
+
+views:
+  # ==========================================================================
+  # VIEW 1 — CLIMATE: merged from the storage-mode "temps" and "comfort"
+  # views. Thermostat tiles open pop-ups (via #anchors) on this dashboard
+  # (navigation paths rewritten from /dashboard-climate/temps to
+  # /jones-climate/temps).
+  # ==========================================================================
+  - type: sections
+    title: Climate
+    max_columns: 4
+    icon: mdi:thermometer
+    path: temps
+    sections:
+      # ---------------- Thermostats & Fans ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Thermostats
+            heading_style: title
+          - type: horizontal-stack
+            cards:
+              - type: custom:button-card
+                entity: climate.upstairs_trane_thermostat
+                name: Upstairs
+                show_name: false
+                show_icon: false
+                styles:
+                  card:
+                    - position: relative
+                    - height: 110px
+                    - width: 180px
+                    - border-radius: 25px
+                    - overflow: hidden
+                    - background: rgba(255, 255, 255, 0.2) !important;
+                    - backdrop-filter: blur(10px);
+                    - border-radius: px;
+                    - box-shadow: var(--ha-card-box-shadow);
+                    - background-size: cover
+                    - background-position: center
+                    - background-repeat: no-repeat
+                    - --mdc-ripple-color: var(--primary-text-color)
+                    - --mdc-ripple-press-opacity: 0.2
+                  custom_fields:
+                    status:
+                      - position: absolute
+                      - top: 35%
+                      - left: 50%
+                      - transform: translate(-50%, -150%)
+                      - font-size: 14px
+                      - font-family: Comfortaa
+                      - color: white
+                    temperature:
+                      - position: absolute
+                      - top: 50%
+                      - left: 50%
+                      - transform: translate(-50%, -50%)
+                      - font-size: 32px
+                      - font-family: Comfortaa
+                      - color: white
+                    set_temperatures:
+                      - position: absolute
+                      - top: 75%
+                      - left: 50%
+                      - transform: translate(-50%, 0)
+                      - font-size: 14px
+                      - font-family: Comfortaa
+                      - color: white
+                    circle_1:
+                      - position: absolute
+                      - bottom: -58px
+                      - left: 14px
+                      - transform: translate(0, 0)
+                      - font-size: 190px
+                      - font-family: Comfortaa
+                      - color: rgba(255, 255, 255, 0.3)
+                custom_fields:
+                  circle_1: |
+                    [[[
+                      return `<div>◯</div>`;
+                    ]]]
+                  status: |
+                    [[[
+                      return `<div>Upstairs - ${entity.attributes.hvac_action || 'idle'}</div>`;
+                    ]]]
+                  temperature: |
+                    [[[
+                      return `<div>${entity.attributes.current_temperature}°F</div>`;
+                    ]]]
+                  set_temperatures: |
+                    [[[
+                      const hvacMode = entity.state;
+                      const targetTemp = entity.attributes.temperature;
+                      const targetTempHigh = entity.attributes.target_temp_high;
+                      const targetTempLow = entity.attributes.target_temp_low;
+
+                      if (hvacMode === 'cool') {
+                        return `
+                          <div>
+                            <ha-icon icon="mdi:fan" style="color: dodgerblue; width: 16px; height: 16px;"></ha-icon> ${targetTemp}°F
+                          </div>
+                        `;
+                      } else if (hvacMode === 'heat') {
+                        return `
+                          <div>
+                            <ha-icon icon="mdi:radiator" style="color: tomato; width: 16px; height: 16px;"></ha-icon> ${targetTemp}°F
+                          </div>
+                        `;
+                      } else {
+                        return `
+                          <div>
+                            <ha-icon icon="mdi:fan" style="color: dodgerblue; width: 16px; height: 16px;"></ha-icon> ${targetTempHigh}°F &nbsp;&nbsp;&nbsp;
+                            <ha-icon icon="mdi:radiator" style="color: tomato; width: 16px; height: 16px;"></ha-icon> ${targetTempLow}°F
+                          </div>
+                        `;
+                      }
+                    ]]]
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-climate/temps#upstairs_thermostat
+              - type: custom:button-card
+                entity: climate.downstairs_trane_thermostat
+                name: Downstairs
+                show_name: false
+                show_icon: false
+                styles:
+                  card:
+                    - position: relative
+                    - height: 110px
+                    - width: 180px
+                    - border-radius: 25px
+                    - overflow: hidden
+                    - background: rgba(255, 255, 255, 0.2) !important;
+                    - backdrop-filter: blur(10px);
+                    - border-radius: px;
+                    - box-shadow: var(--ha-card-box-shadow);
+                    - background-size: cover
+                    - background-position: center
+                    - background-repeat: no-repeat
+                    - --mdc-ripple-color: var(--primary-text-color)
+                    - --mdc-ripple-press-opacity: 0.2
+                  custom_fields:
+                    status:
+                      - position: absolute
+                      - top: 35%
+                      - left: 50%
+                      - transform: translate(-50%, -150%)
+                      - font-size: 14px
+                      - font-family: Comfortaa
+                      - color: white
+                    temperature:
+                      - position: absolute
+                      - top: 50%
+                      - left: 50%
+                      - transform: translate(-50%, -50%)
+                      - font-size: 32px
+                      - font-family: Comfortaa
+                      - color: white
+                    set_temperatures:
+                      - position: absolute
+                      - top: 75%
+                      - left: 50%
+                      - transform: translate(-50%, 0)
+                      - font-size: 14px
+                      - font-family: Comfortaa
+                      - color: white
+                    circle_1:
+                      - position: absolute
+                      - bottom: -58px
+                      - left: 14px
+                      - transform: translate(0, 0)
+                      - font-size: 190px
+                      - font-family: Comfortaa
+                      - color: rgba(255, 255, 255, 0.3)
+                custom_fields:
+                  circle_1: |
+                    [[[
+                      return `<div>◯</div>`;
+                    ]]]
+                  status: |
+                    [[[
+                      return `<div>Downstairs - ${entity.attributes.hvac_action || 'idle'}</div>`;
+                    ]]]
+                  temperature: |
+                    [[[
+                      return `<div>${entity.attributes.current_temperature}°F</div>`;
+                    ]]]
+                  set_temperatures: |
+                    [[[
+                      const hvacMode = entity.state;
+                      const targetTemp = entity.attributes.temperature;
+                      const targetTempHigh = entity.attributes.target_temp_high;
+                      const targetTempLow = entity.attributes.target_temp_low;
+
+                      if (hvacMode === 'cool') {
+                        return `
+                          <div>
+                            <ha-icon icon="mdi:fan" style="color: dodgerblue; width: 16px; height: 16px;"></ha-icon> ${targetTemp}°F
+                          </div>
+                        `;
+                      } else if (hvacMode === 'heat') {
+                        return `
+                          <div>
+                            <ha-icon icon="mdi:radiator" style="color: tomato; width: 16px; height: 16px;"></ha-icon> ${targetTemp}°F
+                          </div>
+                        `;
+                      } else {
+                        return `
+                          <div>
+                            <ha-icon icon="mdi:fan" style="color: dodgerblue; width: 16px; height: 16px;"></ha-icon> ${targetTempHigh}°F &nbsp;&nbsp;&nbsp;
+                            <ha-icon icon="mdi:radiator" style="color: tomato; width: 16px; height: 16px;"></ha-icon> ${targetTempLow}°F
+                          </div>
+                        `;
+                      }
+                    ]]]
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-climate/temps#downstairs_thermostat
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#upstairs_thermostat'
+                button_type: name
+                name: Upstairs Thermostat
+                icon: mdi:thermostat
+                sub_button:
+                  main:
+                    - entity: climate.upstairs_trane_thermostat
+                      show_attribute: false
+                      show_icon: false
+                      show_background: false
+                      show_state: true
+                  bottom: []
+                cards:
+                  - type: thermostat
+                    entity: climate.upstairs_trane_thermostat
+                    show_current_as_primary: true
+                    features:
+                      - style: icons
+                        type: climate-hvac-modes
+                      - style: dropdown
+                        type: climate-fan-modes
+                    grid_options:
+                      columns: 12
+                      rows: auto
+                  - type: custom:weather-card
+                    entity: weather.pirateweather
+                    current: true
+                    hourly_forecast: true
+                    grid_options:
+                      columns: 12
+                      rows: auto
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#downstairs_thermostat'
+                button_type: name
+                name: Downstairs Thermostat
+                icon: mdi:thermostat
+                sub_button:
+                  main:
+                    - entity: climate.downstairs_trane_thermostat
+                      show_attribute: false
+                      show_icon: false
+                      show_background: false
+                      show_state: true
+                  bottom: []
+                cards:
+                  - type: thermostat
+                    entity: climate.downstairs_trane_thermostat
+                    show_current_as_primary: true
+                    features:
+                      - style: icons
+                        type: climate-hvac-modes
+                      - style: dropdown
+                        type: climate-fan-modes
+                    grid_options:
+                      columns: 12
+                      rows: auto
+                  - type: custom:weather-card
+                    entity: weather.pirateweather
+                    current: true
+                    hourly_forecast: true
+                    grid_options:
+                      columns: 12
+                      rows: auto
+          - type: heading
+            heading: Fans
+            heading_style: title
+          - square: false
+            type: grid
+            columns: 1
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                sub_button:
+                  main: []
+                  bottom: []
+                entity: fan.my_room_tv_room_ceiling_fan
+                tap_action:
+                  action: toggle
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                sub_button:
+                  main: []
+                  bottom: []
+                entity: fan.my_room_master_ceiling_fan
+                tap_action:
+                  action: toggle
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                sub_button:
+                  main: []
+                  bottom: []
+                entity: fan.my_room_neils_room_ceiling_fan
+                tap_action:
+                  action: toggle
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                sub_button:
+                  main: []
+                  bottom: []
+                entity: fan.my_room_beccas_room_ceiling_fan
+                tap_action:
+                  action: toggle
+
+      # ---------------- Weather ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Weather
+            heading_style: title
+          - type: weather-forecast
+            entity: weather.pirateweather
+            forecast_type: daily
+
+      # ---------------- Temperatures & Humidity ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Temperatures
+            heading_style: title
+            icon: mdi:home-thermometer-outline
+          - type: vertical-stack
+            cards:
+              - type: horizontal-stack
+                cards:
+                  - type: entity
+                    entity: sensor.ambient_temp_1
+                    name: Upstairs
+                  - type: entity
+                    entity: sensor.ambient_temp_2
+                    name: Downstairs
+              - type: horizontal-stack
+                cards:
+                  - type: entity
+                    entity: sensor.ambient_temp_5
+                    name: Master
+                  - type: entity
+                    entity: sensor.ambient_temp_8
+                    name: Victoria
+              - type: horizontal-stack
+                cards:
+                  - type: entity
+                    entity: sensor.ambient_temp_6
+                    name: Becca
+                  - type: entity
+                    entity: sensor.ambient_temp_7
+                    name: Neil
+              - type: horizontal-stack
+                cards:
+                  - type: entity
+                    entity: sensor.ambient_temp_4
+                    name: Garage
+                  - type: entity
+                    entity: sensor.ambient_temp_3
+                    name: Hair Room
+              - type: horizontal-stack
+                cards:
+                  - type: entity
+                    entity: sensor.ambient_temp
+                    name: Backyard
+                  - type: entity
+                    entity: sensor.pool_temp
+                    name: Pool
+          - type: history-graph
+            title: 24h Indoor Temps
+            hours_to_show: 24
+            entities:
+              - entity: sensor.ambient_temp_1
+                name: Upstairs
+              - entity: sensor.ambient_temp_2
+                name: Downstairs
+              - entity: sensor.ambient_temp
+                name: Backyard
+          - type: heading
+            heading: Humidity
+          - type: entities
+            entities:
+              - entity: sensor.ambient_humidity_1
+                name: Upstairs
+              - entity: sensor.ambient_humidity_2
+                name: Downstairs
+              - entity: sensor.ambient_humidity
+                name: Backyard
+
+      # ---------------- Setpoints ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Setpoints
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: input_number.target_temp
+                name: House Target Temp
+              - entity: input_number.wake_temp
+                name: Wake Temp
+              - entity: input_number.sleep_temp
+                name: Sleep Temp
+              - entity: input_number.precool_temp
+                name: Precool Temp
+
+      # ---------------- Hot Tub & Pool ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Hot Tub & Pool
+            heading_style: title
+          - type: thermostat
+            entity: climate.hot_tub
+            name: Hot Tub
+          - type: entities
+            entities:
+              - entity: input_number.hot_tub_run_temp
+                name: Hot Tub Run Temp
+              - entity: input_number.hot_tub_rest_temp
+                name: Hot Tub Rest Temp
+              - entity: sensor.pool_temp
+                name: Pool Temp
+
+  # ==========================================================================
+  # VIEW 2 — ENERGY: demand monitoring & peak-time load control
+  # ==========================================================================
+  - title: Energy
+    path: energy
+    icon: mdi:flash
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Current Demand
+          - type: gauge
+            entity: sensor.1_hr_demand
+            name: 1 Hr Demand
+            unit: kWh
+            min: 0
+            max: 8
+            needle: true
+            severity:
+              green: 0
+              yellow: 3
+              red: 5
+          - type: gauge
+            entity: sensor.1_hr_peak_time_demand
+            name: Peak-Time 1 Hr Demand
+            unit: kWh
+            min: 0
+            max: 8
+            needle: true
+            severity:
+              green: 0
+              yellow: 3
+              red: 5
+          - type: entities
+            entities:
+              - entity: binary_sensor.is_peak_time
+                name: Is Peak Time
+              - entity: input_number.kwh_limit
+                name: Demand Limit
+              - entity: input_number.demand_warning_level
+                name: Demand Warning
+              - entity: input_number.daily_demand
+                name: Daily Demand Target
+          - type: history-graph
+            title: Demand (1hr & 50min)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.1_hr_demand
+                name: 1 Hr Demand
+              - entity: sensor.50_min_demand
+                name: 50 Min Demand
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Meters
+          # These utility_meter sensors are cumulative counters
+          # (state_class: total), so stat_type: sum would show the raw
+          # internal running sum, not consumption. The documented way
+          # to display consumption over a period for a metered sensor
+          # is stat_type: change over a calendar period.
+          - type: statistic
+            entity: sensor.daily_energy_peak
+            name: Daily Usage (Peak)
+            stat_type: change
+            period:
+              calendar:
+                period: day
+          - type: statistic
+            entity: sensor.daily_energy_offpeak
+            name: Daily Usage (Off-Peak)
+            stat_type: change
+            period:
+              calendar:
+                period: day
+          - type: statistic
+            entity: sensor.monthly_energy_peak
+            name: Monthly Usage (Peak)
+            stat_type: change
+            period:
+              calendar:
+                period: month
+          - type: statistic
+            entity: sensor.monthly_energy_offpeak
+            name: Monthly Usage (Off-Peak)
+            stat_type: change
+            period:
+              calendar:
+                period: month
+          # Note: tariff switching (select.daily_energy /
+          # select.monthly_energy) is fully automated by the
+          # toggle_power_meter_tariff automation on weekdays
+          # (peak 16:00-19:00), so no manual tariff selectors here.
+          - type: history-graph
+            title: Raw Usage (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.energy_usage
+                name: Energy Usage
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Summer Energy Control
+          - type: entities
+            entities:
+              - entity: input_boolean.summer_energy_mode
+                name: Summer Energy Mode
+              - entity: input_boolean.summer_screen_mode
+                name: Summer Screen Mode
+              - entity: input_number.hi_temp
+                name: High Limit
+          - type: heading
+            heading: Wind Monitor
+          - type: entities
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+              - entity: sensor.ambient_wind_gust
+                name: Wind Gust
+              - entity: input_number.wind_threshold
+                name: Wind Threshold
+              - entity: timer.wind_watchdog
+                name: Wind Watchdog
+          - type: history-graph
+            title: Backyard Wind (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
