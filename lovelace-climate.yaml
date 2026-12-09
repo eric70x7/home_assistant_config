@@ -506,6 +506,17 @@ views:
           - type: heading
             heading: Current Demand
           - type: gauge
+            entity: sensor.energy_usage
+            name: Instantaneous Usage
+            unit: kW
+            min: 0
+            max: 8
+            needle: true
+            severity:
+              green: 0
+              yellow: 3
+              red: 5
+          - type: gauge
             entity: sensor.1_hr_demand
             name: 1 Hr Demand
             unit: kWh
@@ -516,29 +527,14 @@ views:
               green: 0
               yellow: 3
               red: 5
-          - type: gauge
-            entity: sensor.1_hr_peak_time_demand
-            name: Peak-Time 1 Hr Demand
-            unit: kWh
-            min: 0
-            max: 8
-            needle: true
-            severity:
-              green: 0
-              yellow: 3
-              red: 5
-          - type: entities
-            entities:
-              - entity: binary_sensor.is_peak_time
-                name: Is Peak Time
           - type: history-graph
-            title: Demand (1hr & 50min)
+            title: Demand (Raw & 1hr Avg)
             hours_to_show: 24
             entities:
+              - entity: sensor.energy_usage
+                name: Raw Usage
               - entity: sensor.1_hr_demand
-                name: 1 Hr Demand
-              - entity: sensor.50_min_demand
-                name: 50 Min Demand
+                name: 1 Hr Moving Average
 
       - type: grid
         cards:
@@ -643,26 +639,3 @@ views:
             logarithmic_scale: true
             entities:
               - entity: sensor.flume_sensor_home_current
-      - type: grid
-        cards:
-          - type: heading
-            heading: Sensor Batteries
-            heading_style: title
-          - type: entities
-            entities:
-              - entity: binary_sensor.ambient_battery_1
-                name: Battery 1
-              - entity: binary_sensor.ambient_battery_2
-                name: Battery 2
-              - entity: binary_sensor.ambient_battery_3
-                name: Battery 3
-              - entity: binary_sensor.ambient_battery_4
-                name: Battery 4
-              - entity: binary_sensor.ambient_battery_5
-                name: Battery 5
-              - entity: binary_sensor.ambient_battery_6
-                name: Battery 6
-              - entity: binary_sensor.ambient_battery_7
-                name: Battery 7
-              - entity: binary_sensor.ambient_battery_8
-                name: Battery 8
