@@ -558,6 +558,82 @@ views:
               - entity: sensor.energy_usage
                 name: Energy Usage
 
+      # ---------------- Floor Status ----------------
+      # From Eric's storage-mode "load_status" view: per-floor temp/state/
+      # setpoint history alongside demand. Names were empty in the paste,
+      # so they inherit the entity's friendly name.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Floor Status
+            heading_style: title
+          - type: history-graph
+            title: Upstairs
+            hours_to_show: 24
+            refresh_interval: 60
+            entities:
+              - entity: sensor.ambient_temp_1
+                name: Upstairs
+              - entity: sensor.upstairs_state
+              - entity: sensor.ambient_temp_5
+                name: Master
+              - entity: sensor.ambient_temp_6
+                name: Becca
+              - entity: sensor.ambient_temp_8
+                name: Victoria
+              - entity: sensor.ambient_temp_7
+                name: Neil
+              - entity: sensor.upstairs_cool_setpoint
+          - type: history-graph
+            title: Downstairs
+            hours_to_show: 24
+            refresh_interval: 60
+            entities:
+              - entity: sensor.ambient_temp_2
+                name: Downstairs
+              - entity: sensor.downstairs_state
+              - entity: sensor.ambient_temp_3
+                name: Hair Room
+              - entity: sensor.downstairs_cool_setpoint
+
+      # ---------------- More ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: More
+            heading_style: title
+          - type: history-graph
+            title: Hot Tub
+            hours_to_show: 24
+            entities:
+              - entity: climate.hot_tub
+          - type: history-graph
+            title: Water Usage
+            hours_to_show: 24
+            logarithmic_scale: true
+            entities:
+              - entity: sensor.flume_sensor_home_current
+          - type: heading
+            heading: Sensor Batteries
+          - type: entities
+            entities:
+              - entity: binary_sensor.ambient_battery_1
+                name: Battery 1
+              - entity: binary_sensor.ambient_battery_2
+                name: Battery 2
+              - entity: binary_sensor.ambient_battery_3
+                name: Battery 3
+              - entity: binary_sensor.ambient_battery_4
+                name: Battery 4
+              - entity: binary_sensor.ambient_battery_5
+                name: Battery 5
+              - entity: binary_sensor.ambient_battery_6
+                name: Battery 6
+              - entity: binary_sensor.ambient_battery_7
+                name: Battery 7
+              - entity: binary_sensor.ambient_battery_8
+                name: Battery 8
+
       - type: grid
         cards:
           - type: heading
