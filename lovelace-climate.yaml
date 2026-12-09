@@ -1,10 +1,10 @@
 # ============================================================================
 # lovelace-climate.yaml — Jones Climate dashboard (YAML mode)
 #
-# Companion to lovelace.yaml (Jones House). Two views:
-#   1. Climate  — thermostat tiles w/ pop-ups, fans, weather, room temps,
-#                 humidity, setpoints, hot tub & pool
-#   2. Energy   — demand monitoring, peak-time control, energy meters
+# Companion to lovelace.yaml (Jones House). Three views:
+#   1. Climate Control — thermostat tiles w/ pop-ups, ceiling fans, setpoints
+#   2. Climate Data    — weather, room temperatures, 24h history, humidity
+#   3. Energy          — demand monitoring, peak-time control, energy meters
 #
 # Registered via the `lovelace: dashboards: jones-climate:` block in
 # configuration.yaml (added alongside jones-yaml). Requires a Home
@@ -18,16 +18,16 @@ title: Jones Climate
 
 views:
   # ==========================================================================
-  # VIEW 1 — CLIMATE: merged from the storage-mode "temps" and "comfort"
-  # views. Thermostat tiles open pop-ups (via #anchors) on this dashboard
+  # VIEW 1 — CLIMATE CONTROL: thermostat tiles w/ pop-ups, ceiling fans, setpoints
+  # Thermostat tiles open pop-ups (via #anchors) on this dashboard
   # (navigation paths rewritten from /dashboard-climate/temps to
-  # /jones-climate/temps).
+  # /jones-climate/control).
   # ==========================================================================
   - type: sections
-    title: Climate
+    title: Climate Control
     max_columns: 4
     icon: mdi:thermometer
-    path: temps
+    path: control
     sections:
       # ---------------- Thermostats & Fans ----------------
       - type: grid
@@ -345,6 +345,33 @@ views:
                 tap_action:
                   action: toggle
 
+      # ---------------- Setpoints ----------------
+      # ---------------- Setpoints ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Setpoints
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: input_number.target_temp
+                name: House Target Temp
+              - entity: input_number.wake_temp
+                name: Wake Temp
+              - entity: input_number.sleep_temp
+                name: Sleep Temp
+              - entity: input_number.precool_temp
+                name: Precool Temp
+
+  # ==========================================================================
+  # VIEW 2 — CLIMATE DATA: weather, room temperatures, 24h history, humidity
+  # ==========================================================================
+  - type: sections
+    title: Climate Data
+    max_columns: 4
+    icon: mdi:home-thermometer-outline
+    path: data
+    sections:
       # ---------------- Weather ----------------
       - type: grid
         cards:
@@ -355,6 +382,7 @@ views:
             entity: weather.pirateweather
             forecast_type: daily
 
+      # ---------------- Temperatures & Humidity ----------------
       # ---------------- Temperatures & Humidity ----------------
       - type: grid
         cards:
@@ -425,25 +453,8 @@ views:
               - entity: sensor.ambient_humidity
                 name: Backyard
 
-      # ---------------- Setpoints ----------------
-      - type: grid
-        cards:
-          - type: heading
-            heading: Setpoints
-            heading_style: title
-          - type: entities
-            entities:
-              - entity: input_number.target_temp
-                name: House Target Temp
-              - entity: input_number.wake_temp
-                name: Wake Temp
-              - entity: input_number.sleep_temp
-                name: Sleep Temp
-              - entity: input_number.precool_temp
-                name: Precool Temp
-
   # ==========================================================================
-  # VIEW 2 — ENERGY: demand monitoring & peak-time load control
+  # VIEW 3 — ENERGY: demand monitoring & peak-time load control
   # ==========================================================================
   - title: Energy
     path: energy
