@@ -533,7 +533,7 @@ views:
             entities:
               - entity: sensor.energy_usage
                 name: Raw Usage
-              - entity: sensor.1_hr_demand
+              - entity: sensor.1_hr_demand_w
                 name: 1 Hr Moving Average
 
       # ---------------- Floor Status ----------------
