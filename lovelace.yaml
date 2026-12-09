@@ -28,11 +28,12 @@ views:
     icon: mdi:home
     badges: []
     sections:
-      # ---------------- Inside Lights ----------------
+      # ---------------- Lights ----------------
       - type: grid
         cards:
           - type: heading
-            heading: Inside Lights
+            heading: Lights
+            heading_style: title
           - type: grid
             grid_options:
               columns: 12
@@ -123,6 +124,7 @@ views:
         cards:
           - type: heading
             heading: Dimmers
+            heading_style: title
           - type: custom:bubble-card
             card_type: button
             button_type: slider
@@ -186,52 +188,20 @@ views:
             grid_options:
               columns: full
 
-      # ---------------- Outside Lights ----------------
-      - type: grid
-        cards:
-          - type: heading
-            heading: Outside Lights
-          - type: horizontal-stack
-            grid_options:
-              columns: 12
-            cards:
-              - show_name: true
-                show_icon: true
-                type: button
-                tap_action:
-                  action: toggle
-                entity: light.front_outside
-                name: Front
-              - show_name: true
-                show_icon: true
-                type: button
-                tap_action:
-                  action: toggle
-                entity: light.back_patio
-                name: Patio
-              - show_name: true
-                show_icon: true
-                type: button
-                tap_action:
-                  action: toggle
-                entity: light.back_string
-                name: String
-              - show_name: true
-                show_icon: true
-                type: button
-                tap_action:
-                  action: toggle
-                entity: light.pentair_fb_bb_80_pool_light
-                name: Pool
-
       # ---------------- Scene ----------------
       - type: grid
         cards:
           - type: heading
             heading: Scene
+            heading_style: title
           - type: entities
             entities:
-              - scene.watch_tv
+              - entity: scene.goodnight
+                name: Goodnight
+              - entity: group.ambient_lights
+                name: Ambient Lights
+              - entity: scene.watch_tv
+                name: Watch TV
   # ==========================================================================
   # VIEW 2 — CLIMATE: thermostats, hot tub, temperature & humidity
   # ==========================================================================
