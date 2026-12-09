@@ -1,10 +1,15 @@
 # ============================================================================
 # lovelace.yaml — Jones House dashboard (YAML mode)
 #
-# Three views only, per the "no more than three pages" rule:
+# Five views:
 #   1. Home       — everything you touch day-to-day
 #   2. Climate    — heating/cooling, hot tub, temperatures & humidity
 #   3. Energy     — demand monitoring, peak-time control, energy meters
+#   4. Media      — media_mode-driven Sonos/Xantech/Fire TV control
+#   5. Outside    — garage doors, patio screens, pool, hot tub
+#
+# NOTE: this intentionally exceeds the "no more than three pages" rule;
+# the plan is to split these views across multiple dashboards later.
 #
 # Activated by the `lovelace: dashboards: jones-yaml:` block in
 # configuration.yaml (top-level `mode:` omitted so the storage-mode
@@ -648,5 +653,130 @@ views:
           - condition: state
             entity: input_select.media_mode
             state: Music
+
+    cards: []
+
+  # ==========================================================================
+  # VIEW 5 — OUTSIDE: garage doors, patio screens, pool, hot tub
+  #
+  # (Formerly the storage-mode "Covers" view — it's really all outdoor
+  # stuff, so it's named Outside here.)
+  # ==========================================================================
+  - type: sections
+    title: Outside
+    max_columns: 4
+    icon: mdi:garage
+    path: outside
+    sections:
+      # ---------------- Garage Doors ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Garage Doors
+            heading_style: title
+          - type: horizontal-stack
+            cards:
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.large_garage_door_controller
+                name: Large
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.small_garage_door_controller
+                name: Small
+
+      # ---------------- Patio Screens ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Patio Screens
+            heading_style: title
+          - type: horizontal-stack
+            cards:
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.back_patio_screens
+                name: All
+                color: none
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.west_patio_screen
+                color: none
+                name: West
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.middle_patio_screen
+                color: none
+                name: Middle
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.east_patio_screen
+                color: none
+                name: East
+
+      # ---------------- Pool ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Pool
+            heading_style: title
+          - type: horizontal-stack
+            cards:
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: switch.pentair_fb_bb_80_pool
+                name: Pool
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: switch.pentair_fb_bb_80_water_feature
+                name: Waterfalls
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: switch.pentair_fb_bb_80_floor_cleaner
+                name: Floor
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: switch.pentair_fb_bb_80_high_speed
+                name: High Speed
+
+      # ---------------- Hot Tub ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Hot Tub
+            heading_style: title
+            icon: mdi:hot-tub
+          - type: thermostat
+            entity: climate.hot_tub
 
     cards: []
