@@ -20,8 +20,6 @@
 # on the Climate view if you prefer (see comment there).
 # ============================================================================
 
-title: Jones House
-
 views:
   # ==========================================================================
   # ==========================================================================
@@ -241,235 +239,7 @@ views:
                 name: Ambient Lights
               - entity: scene.watch_tv
                 name: Watch TV
-  # ==========================================================================
-  # VIEW 2 — CLIMATE: thermostats, hot tub, temperature & humidity
-  # ==========================================================================
-  - title: Climate
-    path: climate
-    icon: mdi:thermometer
-    type: sections
-    sections:
-      - type: grid
-        cards:
-          - type: heading
-            heading: Thermostats
-          # Swap these two thermostat cards for:
-          #   - type: custom:dual-thermostat
-          #     entity: climate.upstairs_trane_thermostat
-          #     ... if you want the combined card look
-          - type: thermostat
-            entity: climate.upstairs_trane_thermostat
-            name: Upstairs
-          - type: thermostat
-            entity: climate.downstairs_trane_thermostat
-            name: Downstairs
-          - type: entities
-            entities:
-              - entity: input_number.target_temp
-                name: House Target Temp
-              - entity: input_number.wake_temp
-                name: Wake Temp
-              - entity: input_number.sleep_temp
-                name: Sleep Temp
-              - entity: input_number.precool_temp
-                name: Precool Temp
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Hot Tub & Pool
-          - type: thermostat
-            entity: climate.hot_tub
-            name: Hot Tub
-          - type: entities
-            entities:
-              - entity: input_number.hot_tub_run_temp
-                name: Hot Tub Run Temp
-              - entity: input_number.hot_tub_rest_temp
-                name: Hot Tub Rest Temp
-              - entity: sensor.pool_temp
-                name: Pool Temp
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Temperatures
-          - type: entities
-            entities:
-              - entity: sensor.upstairs_trane_temperature
-                name: Upstairs
-              - entity: sensor.downstairs_trane_temperature
-                name: Downstairs
-              - entity: sensor.ambient_temp_5
-                name: Master
-              - entity: sensor.ambient_temp_6
-                name: Becca
-              - entity: sensor.ambient_temp_7
-                name: Neil
-              - entity: sensor.ambient_temp_8
-                name: Victoria
-              - entity: sensor.ambient_temp_3
-                name: Hair Room
-              - entity: sensor.ambient_temp_4
-                name: Garage
-              - entity: sensor.ambient_temp
-                name: Backyard
-          - type: history-graph
-            title: 24h Indoor Temps
-            hours_to_show: 24
-            entities:
-              - entity: sensor.upstairs_trane_temperature
-                name: Upstairs
-              - entity: sensor.downstairs_trane_temperature
-                name: Downstairs
-              - entity: sensor.ambient_temp
-                name: Backyard
-
-          - type: heading
-            heading: Humidity
-          - type: entities
-            entities:
-              - entity: sensor.ambient_humidity_1
-                name: Upstairs
-              - entity: sensor.ambient_humidity_2
-                name: Downstairs
-              - entity: sensor.ambient_humidity
-                name: Backyard
-
-  # ==========================================================================
-  # VIEW 3 — ENERGY: demand monitoring & peak-time load control
-  # ==========================================================================
-  - title: Energy
-    path: energy
-    icon: mdi:flash
-    type: sections
-    sections:
-      - type: grid
-        cards:
-          - type: heading
-            heading: Current Demand
-          - type: gauge
-            entity: sensor.1_hr_demand
-            name: 1 Hr Demand
-            unit: kWh
-            min: 0
-            max: 8
-            needle: true
-            severity:
-              green: 0
-              yellow: 3
-              red: 5
-          - type: gauge
-            entity: sensor.1_hr_peak_time_demand
-            name: Peak-Time 1 Hr Demand
-            unit: kWh
-            min: 0
-            max: 8
-            needle: true
-            severity:
-              green: 0
-              yellow: 3
-              red: 5
-          - type: entities
-            entities:
-              - entity: binary_sensor.is_peak_time
-                name: Is Peak Time
-              - entity: input_number.kwh_limit
-                name: Demand Limit
-              - entity: input_number.demand_warning_level
-                name: Demand Warning
-              - entity: input_number.daily_demand
-                name: Daily Demand Target
-          - type: history-graph
-            title: Demand (1hr & 50min)
-            hours_to_show: 24
-            entities:
-              - entity: sensor.1_hr_demand
-                name: 1 Hr Demand
-              - entity: sensor.50_min_demand
-                name: 50 Min Demand
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Meters
-          # These utility_meter sensors are cumulative counters
-          # (state_class: total), so stat_type: sum would show the raw
-          # internal running sum, not consumption. The documented way
-          # to display consumption over a period for a metered sensor
-          # is stat_type: change over a calendar period.
-          - type: statistic
-            entity: sensor.daily_energy_peak
-            name: Daily Usage (Peak)
-            stat_type: change
-            period:
-              calendar:
-                period: day
-          - type: statistic
-            entity: sensor.daily_energy_offpeak
-            name: Daily Usage (Off-Peak)
-            stat_type: change
-            period:
-              calendar:
-                period: day
-          - type: statistic
-            entity: sensor.monthly_energy_peak
-            name: Monthly Usage (Peak)
-            stat_type: change
-            period:
-              calendar:
-                period: month
-          - type: statistic
-            entity: sensor.monthly_energy_offpeak
-            name: Monthly Usage (Off-Peak)
-            stat_type: change
-            period:
-              calendar:
-                period: month
-          # Note: tariff switching (select.daily_energy /
-          # select.monthly_energy) is fully automated by the
-          # toggle_power_meter_tariff automation on weekdays
-          # (peak 16:00-19:00), so no manual tariff selectors here.
-          - type: history-graph
-            title: Raw Usage (24h)
-            hours_to_show: 24
-            entities:
-              - entity: sensor.energy_usage
-                name: Energy Usage
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Summer Energy Control
-          - type: entities
-            entities:
-              - entity: input_boolean.summer_energy_mode
-                name: Summer Energy Mode
-              - entity: input_boolean.summer_screen_mode
-                name: Summer Screen Mode
-              - entity: input_number.hi_temp
-                name: High Limit
-          - type: heading
-            heading: Wind Monitor
-          - type: entities
-            entities:
-              - entity: sensor.ambient_wind_speed
-                name: Wind Speed
-              - entity: sensor.ambient_wind_gust
-                name: Wind Gust
-              - entity: input_number.wind_threshold
-                name: Wind Threshold
-              - entity: timer.wind_watchdog
-                name: Wind Watchdog
-          - type: history-graph
-            title: Backyard Wind (24h)
-            hours_to_show: 24
-            entities:
-              - entity: sensor.ambient_wind_speed
-                name: Wind Speed
-
-  # ==========================================================================
-  # VIEW 4 — MEDIA: media_mode-driven control of Sonos / Music Assistant,
+  # VIEW 2 — MEDIA: media_mode-driven control of Sonos / Music Assistant,
   # the Xantech amplifier zone sources, and Fire TV audio.
   #
   # Logic (owned by automations, not this dashboard):
@@ -657,7 +427,7 @@ views:
     cards: []
 
   # ==========================================================================
-  # VIEW 5 — OUTSIDE: garage doors, patio screens, pool, hot tub
+  # VIEW 3 — OUTSIDE: garage doors, patio screens, pool, hot tub
   #
   # (Formerly the storage-mode "Covers" view — it's really all outdoor
   # stuff, so it's named Outside here.)
@@ -778,5 +548,55 @@ views:
             icon: mdi:hot-tub
           - type: thermostat
             entity: climate.hot_tub
+          - type: entities
+            entities:
+              - entity: input_number.hot_tub_run_temp
+                name: Hot Tub Run Temp
+              - entity: input_number.hot_tub_rest_temp
+                name: Hot Tub Rest Temp
+              - entity: sensor.pool_temp
+                name: Pool Temp
 
+      # ---------------- Wind ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Wind Monitor
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+              - entity: sensor.ambient_wind_gust
+                name: Wind Gust
+              - entity: input_number.wind_threshold
+                name: Wind Threshold
+              - entity: timer.wind_watchdog
+                name: Wind Watchdog
+          - type: history-graph
+            title: Backyard Wind (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+
+    cards: []
+
+  # ==========================================================================
+  # VIEW 4 — CAMERAS: doorbell camera
+  # ==========================================================================
+  - type: sections
+    title: Cameras
+    max_columns: 4
+    icon: mdi:camera
+    path: cameras
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Cameras
+            heading_style: title
+          - type: picture-entity
+            entity: camera.front_door_main
+            camera_image: camera.front_door_main
     cards: []
