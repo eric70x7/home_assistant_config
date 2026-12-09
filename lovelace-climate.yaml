@@ -525,8 +525,8 @@ views:
             needle: true
             severity:
               green: 0
-              yellow: 3
-              red: 5
+              yellow: 3.0
+              red: 3.2
           - type: history-graph
             title: Demand (Raw & 1hr Avg)
             hours_to_show: 24
