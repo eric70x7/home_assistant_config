@@ -98,13 +98,13 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: '▶️'
+                name: '⚡'
                 show_icon: false
                 show_name: true
                 button_action:
                   tap_action:
                     action: navigate
-                    navigation_path: /jones-media/media
+                    navigation_path: /jones-energy/energy-data
                 styles: |-
                   .bubble-icon-container, .bubble-state-container {
                     display: none;
@@ -131,13 +131,13 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: '⚡'
+                name: '▶️'
                 show_icon: false
                 show_name: true
                 button_action:
                   tap_action:
                     action: navigate
-                    navigation_path: /jones-energy/energy-data
+                    navigation_path: /jones-media/media
                 styles: |-
                   .bubble-icon-container, .bubble-state-container {
                     display: none;
@@ -452,13 +452,13 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: '▶️'
+                name: '⚡'
                 show_icon: false
                 show_name: true
                 button_action:
                   tap_action:
                     action: navigate
-                    navigation_path: /jones-media/media
+                    navigation_path: /jones-energy/energy-data
                 styles: |-
                   .bubble-icon-container, .bubble-state-container {
                     display: none;
@@ -485,13 +485,13 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: '⚡'
+                name: '▶️'
                 show_icon: false
                 show_name: true
                 button_action:
                   tap_action:
                     action: navigate
-                    navigation_path: /jones-energy/energy-data
+                    navigation_path: /jones-media/media
                 styles: |-
                   .bubble-icon-container, .bubble-state-container {
                     display: none;
@@ -932,13 +932,13 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: '▶️'
+                name: '⚡'
                 show_icon: false
                 show_name: true
                 button_action:
                   tap_action:
                     action: navigate
-                    navigation_path: /jones-media/media
+                    navigation_path: /jones-energy/energy-data
                 styles: |-
                   .bubble-icon-container, .bubble-state-container {
                     display: none;
@@ -965,13 +965,13 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: '⚡'
+                name: '▶️'
                 show_icon: false
                 show_name: true
                 button_action:
                   tap_action:
                     action: navigate
-                    navigation_path: /jones-energy/energy-data
+                    navigation_path: /jones-media/media
                 styles: |-
                   .bubble-icon-container, .bubble-state-container {
                     display: none;
