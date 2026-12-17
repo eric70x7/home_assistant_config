@@ -55,6 +55,9 @@ views:
                     align-items: center;
                     justify-content: center;
                     font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -84,6 +87,9 @@ views:
                     display: flex !important;
                     align-items: center;
                     justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
                     font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
@@ -115,6 +121,9 @@ views:
                     align-items: center;
                     justify-content: center;
                     font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -144,6 +153,9 @@ views:
                     display: flex !important;
                     align-items: center;
                     justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
                     font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
@@ -330,6 +342,9 @@ views:
                     align-items: center;
                     justify-content: center;
                     font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -359,6 +374,9 @@ views:
                     display: flex !important;
                     align-items: center;
                     justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
                     font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
@@ -390,6 +408,9 @@ views:
                     align-items: center;
                     justify-content: center;
                     font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -419,6 +440,9 @@ views:
                     display: flex !important;
                     align-items: center;
                     justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
                     font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
