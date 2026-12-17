@@ -22,42 +22,46 @@ views:
     type: sections
     icon: mdi:home
     badges: []
-    cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Jones Home
-            icon: mdi:home-assistant
-            tap_action:
-              action: navigate
-              navigation_path: /jones-home/home
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Energy
-            icon: mdi:flash
-            tap_action:
-              action: navigate
-              navigation_path: /jones-energy/energy-data
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Outside
-            icon: mdi:tree
-            tap_action:
-              action: navigate
-              navigation_path: /jones-outside/outside
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Media
-            icon: mdi:play-circle
-            tap_action:
-              action: navigate
-              navigation_path: /jones-media/media
     sections:
+      - type: grid
+        cards:
+          - type: horizontal-stack
+            grid_options:
+              columns: full
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Jones Home
+                icon: mdi:home-assistant
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-home/home
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Energy
+                icon: mdi:flash
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-energy/energy-data
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Outside
+                icon: mdi:tree
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-outside/outside
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Media
+                icon: mdi:play-circle
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-media/media
+
       # ---------------- Lights ----------------
       - type: grid
         cards:
@@ -272,42 +276,46 @@ views:
     max_columns: 4
     icon: mdi:thermometer
     path: control
-    cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Jones Home
-            icon: mdi:home-assistant
-            tap_action:
-              action: navigate
-              navigation_path: /jones-home/home
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Energy
-            icon: mdi:flash
-            tap_action:
-              action: navigate
-              navigation_path: /jones-energy/energy-data
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Outside
-            icon: mdi:tree
-            tap_action:
-              action: navigate
-              navigation_path: /jones-outside/outside
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Media
-            icon: mdi:play-circle
-            tap_action:
-              action: navigate
-              navigation_path: /jones-media/media
     sections:
+      - type: grid
+        cards:
+          - type: horizontal-stack
+            grid_options:
+              columns: full
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Jones Home
+                icon: mdi:home-assistant
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-home/home
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Energy
+                icon: mdi:flash
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-energy/energy-data
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Outside
+                icon: mdi:tree
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-outside/outside
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Media
+                icon: mdi:play-circle
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-media/media
+
       # ---------------- Thermostats & Fans ----------------
       - type: grid
         cards:
@@ -648,42 +656,46 @@ views:
     max_columns: 4
     icon: mdi:home-thermometer-outline
     path: data
-    cards:
-      - type: horizontal-stack
-        cards:
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Jones Home
-            icon: mdi:home-assistant
-            tap_action:
-              action: navigate
-              navigation_path: /jones-home/home
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Energy
-            icon: mdi:flash
-            tap_action:
-              action: navigate
-              navigation_path: /jones-energy/energy-data
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Outside
-            icon: mdi:tree
-            tap_action:
-              action: navigate
-              navigation_path: /jones-outside/outside
-          - type: custom:bubble-card
-            card_type: button
-            button_type: name
-            name: Media
-            icon: mdi:play-circle
-            tap_action:
-              action: navigate
-              navigation_path: /jones-media/media
     sections:
+      - type: grid
+        cards:
+          - type: horizontal-stack
+            grid_options:
+              columns: full
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Jones Home
+                icon: mdi:home-assistant
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-home/home
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Energy
+                icon: mdi:flash
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-energy/energy-data
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Outside
+                icon: mdi:tree
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-outside/outside
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: Media
+                icon: mdi:play-circle
+                tap_action:
+                  action: navigate
+                  navigation_path: /jones-media/media
+
       # ---------------- Weather ----------------
       - type: grid
         cards:
