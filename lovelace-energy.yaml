@@ -20,6 +20,41 @@ views:
     path: energy-data
     icon: mdi:flash
     type: sections
+    cards:
+      - type: horizontal-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Jones Home
+            icon: mdi:home-assistant
+            tap_action:
+              action: navigate
+              navigation_path: /jones-home/home
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Energy
+            icon: mdi:flash
+            tap_action:
+              action: navigate
+              navigation_path: /jones-energy/energy-data
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Outside
+            icon: mdi:tree
+            tap_action:
+              action: navigate
+              navigation_path: /jones-outside/outside
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Media
+            icon: mdi:play-circle
+            tap_action:
+              action: navigate
+              navigation_path: /jones-media/media
     sections:
       - type: grid
         cards:
@@ -119,6 +154,41 @@ views:
     max_columns: 4
     icon: mdi:tune-variant
     path: energy-control
+    cards:
+      - type: horizontal-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Jones Home
+            icon: mdi:home-assistant
+            tap_action:
+              action: navigate
+              navigation_path: /jones-home/home
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Energy
+            icon: mdi:flash
+            tap_action:
+              action: navigate
+              navigation_path: /jones-energy/energy-data
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Outside
+            icon: mdi:tree
+            tap_action:
+              action: navigate
+              navigation_path: /jones-outside/outside
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Media
+            icon: mdi:play-circle
+            tap_action:
+              action: navigate
+              navigation_path: /jones-media/media
     sections:
       - type: grid
         cards:
@@ -144,4 +214,3 @@ views:
                 name: Summer Screen Mode
               - entity: input_number.hi_temp
                 name: High Limit
-    cards: []

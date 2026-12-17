@@ -21,6 +21,41 @@ views:
     max_columns: 4
     icon: mdi:garage
     path: outside
+    cards:
+      - type: horizontal-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Jones Home
+            icon: mdi:home-assistant
+            tap_action:
+              action: navigate
+              navigation_path: /jones-home/home
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Energy
+            icon: mdi:flash
+            tap_action:
+              action: navigate
+              navigation_path: /jones-energy/energy-data
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Outside
+            icon: mdi:tree
+            tap_action:
+              action: navigate
+              navigation_path: /jones-outside/outside
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Media
+            icon: mdi:play-circle
+            tap_action:
+              action: navigate
+              navigation_path: /jones-media/media
     sections:
       # ---------------- Garage Doors ----------------
       - type: grid
@@ -164,14 +199,46 @@ views:
               - entity: sensor.ambient_wind_speed
                 name: Wind Speed
 
-    cards: []
-
-
   - type: sections
     title: Cameras
     max_columns: 4
     icon: mdi:camera
     path: cameras
+    cards:
+      - type: horizontal-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Jones Home
+            icon: mdi:home-assistant
+            tap_action:
+              action: navigate
+              navigation_path: /jones-home/home
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Energy
+            icon: mdi:flash
+            tap_action:
+              action: navigate
+              navigation_path: /jones-energy/energy-data
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Outside
+            icon: mdi:tree
+            tap_action:
+              action: navigate
+              navigation_path: /jones-outside/outside
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            name: Media
+            icon: mdi:play-circle
+            tap_action:
+              action: navigate
+              navigation_path: /jones-media/media
     sections:
       - type: grid
         cards:
@@ -181,4 +248,3 @@ views:
           - type: picture-entity
             entity: camera.front_door_main
             camera_image: camera.front_door_main
-    cards: []
