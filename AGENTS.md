@@ -14,4 +14,8 @@
 - Repo: `git@github.com:eric70x7/home_assistant_config.git`
 - Never commit to `master` directly; use the feature-branch + PR flow above.
 - Before pushing YAML changes, run `yamllint .` — the CI pipeline enforces it on every PR.
-- Dashboard edits: dashboards other than "Jones House" are storage-mode (UI-managed); only `lovelace.yaml` (Jones House) is YAML-mode, registered via the `lovelace: dashboards: jones-yaml:` stanza in `configuration.yaml`.
+- Dashboard files: the Jones Home, Energy, Outside and Media dashboards are
+  YAML-mode (`lovelace-home.yaml`, `lovelace-energy.yaml`,
+  `lovelace-outside.yaml`, `lovelace-media.yaml`), each registered via its
+  own stanza under `lovelace: dashboards:` in `configuration.yaml`. The
+  default Overview dashboard remains storage-mode (UI-managed).

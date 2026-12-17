@@ -1,0 +1,184 @@
+# ============================================================================
+# lovelace-outside.yaml — Outside dashboard (YAML mode)
+#
+# Two views:
+#   1. Outside - garage doors, patio screens, pool, hot tub
+#   2. Cameras - doorbell camera
+#
+# Registered via the `lovelace: dashboards: jones-outside:` block in
+# configuration.yaml. Requires a Home Assistant restart to register.
+#
+# NOTE: nearly all custom cards on this system (custom:button-card,
+# custom:bubble-card, custom:weather-card) are already installed; only
+# dashboards that use them need them listed here.
+# ============================================================================
+title: Outside
+
+views:
+
+  - type: sections
+    title: Outside
+    max_columns: 4
+    icon: mdi:garage
+    path: outside
+    sections:
+      # ---------------- Garage Doors ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Garage Doors
+            heading_style: title
+          - type: horizontal-stack
+            cards:
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.large_garage_door_controller
+                name: Large
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.small_garage_door_controller
+                name: Small
+
+      # ---------------- Patio Screens ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Patio Screens
+            heading_style: title
+          - type: horizontal-stack
+            cards:
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.back_patio_screens
+                name: All
+                color: none
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.west_patio_screen
+                color: none
+                name: West
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.middle_patio_screen
+                color: none
+                name: Middle
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: cover.east_patio_screen
+                color: none
+                name: East
+
+      # ---------------- Pool ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Pool
+            heading_style: title
+          - type: horizontal-stack
+            cards:
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: switch.pentair_fb_bb_80_pool
+                name: Pool
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: switch.pentair_fb_bb_80_water_feature
+                name: Waterfalls
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: switch.pentair_fb_bb_80_floor_cleaner
+                name: Floor
+              - show_name: true
+                show_icon: true
+                type: button
+                tap_action:
+                  action: toggle
+                entity: switch.pentair_fb_bb_80_high_speed
+                name: High Speed
+
+      # ---------------- Hot Tub ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Hot Tub
+            heading_style: title
+            icon: mdi:hot-tub
+          - type: thermostat
+            entity: climate.hot_tub
+          - type: entities
+            entities:
+              - entity: input_number.hot_tub_run_temp
+                name: Hot Tub Run Temp
+              - entity: input_number.hot_tub_rest_temp
+                name: Hot Tub Rest Temp
+              - entity: sensor.pool_temp
+                name: Pool Temp
+
+      # ---------------- Wind ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Wind Monitor
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+              - entity: sensor.ambient_wind_gust
+                name: Wind Gust
+              - entity: input_number.wind_threshold
+                name: Wind Threshold
+              - entity: timer.wind_watchdog
+                name: Wind Watchdog
+          - type: history-graph
+            title: Backyard Wind (24h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.ambient_wind_speed
+                name: Wind Speed
+
+    cards: []
+
+
+  - type: sections
+    title: Cameras
+    max_columns: 4
+    icon: mdi:camera
+    path: cameras
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Cameras
+            heading_style: title
+          - type: picture-entity
+            entity: camera.front_door_main
+            camera_image: camera.front_door_main
+    cards: []
