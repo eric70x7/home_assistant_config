@@ -34,9 +34,14 @@ views:
                 icon: mdi:home-assistant
                 show_icon: true
                 show_name: false
-                tap_action:
-                  action: navigate
-                  navigation_path: /jones-home/home
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-home/home
+                styles: |
+                  .bubble-button-container {
+                    justify-content: center;
+                  }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
@@ -44,9 +49,14 @@ views:
                 icon: mdi:flash
                 show_icon: true
                 show_name: false
-                tap_action:
-                  action: navigate
-                  navigation_path: /jones-energy/energy-data
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-energy/energy-data
+                styles: |
+                  .bubble-button-container {
+                    justify-content: center;
+                  }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
@@ -54,9 +64,14 @@ views:
                 icon: mdi:tree
                 show_icon: true
                 show_name: false
-                tap_action:
-                  action: navigate
-                  navigation_path: /jones-outside/outside
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-outside/outside
+                styles: |
+                  .bubble-button-container {
+                    justify-content: center;
+                  }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
@@ -64,9 +79,14 @@ views:
                 icon: mdi:play-circle
                 show_icon: true
                 show_name: false
-                tap_action:
-                  action: navigate
-                  navigation_path: /jones-media/media
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-media/media
+                styles: |
+                  .bubble-button-container {
+                    justify-content: center;
+                  }
 
       - type: grid
         cards:
@@ -180,9 +200,14 @@ views:
                 icon: mdi:home-assistant
                 show_icon: true
                 show_name: false
-                tap_action:
-                  action: navigate
-                  navigation_path: /jones-home/home
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-home/home
+                styles: |
+                  .bubble-button-container {
+                    justify-content: center;
+                  }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
@@ -190,9 +215,14 @@ views:
                 icon: mdi:flash
                 show_icon: true
                 show_name: false
-                tap_action:
-                  action: navigate
-                  navigation_path: /jones-energy/energy-data
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-energy/energy-data
+                styles: |
+                  .bubble-button-container {
+                    justify-content: center;
+                  }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
@@ -200,9 +230,14 @@ views:
                 icon: mdi:tree
                 show_icon: true
                 show_name: false
-                tap_action:
-                  action: navigate
-                  navigation_path: /jones-outside/outside
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-outside/outside
+                styles: |
+                  .bubble-button-container {
+                    justify-content: center;
+                  }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
@@ -210,9 +245,14 @@ views:
                 icon: mdi:play-circle
                 show_icon: true
                 show_name: false
-                tap_action:
-                  action: navigate
-                  navigation_path: /jones-media/media
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-media/media
+                styles: |
+                  .bubble-button-container {
+                    justify-content: center;
+                  }
 
       - type: grid
         cards:
