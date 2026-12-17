@@ -2,8 +2,8 @@
 # lovelace-energy.yaml — Energy dashboard (YAML mode)
 #
 # Two views:
-#   1. Energy Control - adjustable demand/summer-mode parameters
-#   2. Energy Data    - demand monitoring, meters, floor & usage history
+#   1. Energy Data    - demand monitoring, meters, floor & usage history
+#   2. Energy Control - adjustable demand/summer-mode parameters
 #
 # Registered via the `lovelace: dashboards: jones-energy:` block in
 # configuration.yaml. Requires a Home Assistant restart to register.
@@ -15,39 +15,6 @@
 title: Energy
 
 views:
-
-  - type: sections
-    title: Energy Control
-    max_columns: 4
-    icon: mdi:tune-variant
-    path: energy-control
-    sections:
-      - type: grid
-        cards:
-          - type: heading
-            heading: Demand
-            heading_style: title
-          - type: entities
-            entities:
-              - entity: input_number.kwh_limit
-                name: Demand Limit
-              - entity: input_number.demand_warning_level
-                name: Demand Warning
-              - entity: input_number.daily_demand
-                name: Daily Demand Target
-          - type: heading
-            heading: Summer Energy Control
-            heading_style: title
-          - type: entities
-            entities:
-              - entity: input_boolean.summer_energy_mode
-                name: Summer Energy Mode
-              - entity: input_boolean.summer_screen_mode
-                name: Summer Screen Mode
-              - entity: input_number.hi_temp
-                name: High Limit
-    cards: []
-
 
   - title: Energy Data
     path: energy-data
@@ -146,3 +113,35 @@ views:
             logarithmic_scale: true
             entities:
               - entity: sensor.flume_sensor_home_current
+
+  - type: sections
+    title: Energy Control
+    max_columns: 4
+    icon: mdi:tune-variant
+    path: energy-control
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Demand
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: input_number.kwh_limit
+                name: Demand Limit
+              - entity: input_number.demand_warning_level
+                name: Demand Warning
+              - entity: input_number.daily_demand
+                name: Daily Demand Target
+          - type: heading
+            heading: Summer Energy Control
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: input_boolean.summer_energy_mode
+                name: Summer Energy Mode
+              - entity: input_boolean.summer_screen_mode
+                name: Summer Screen Mode
+              - entity: input_number.hi_temp
+                name: High Limit
+    cards: []
