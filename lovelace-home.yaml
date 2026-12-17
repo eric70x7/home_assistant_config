@@ -47,7 +47,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -80,7 +80,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -113,7 +113,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -146,7 +146,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -401,7 +401,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -434,7 +434,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -467,7 +467,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -500,7 +500,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -881,7 +881,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -914,7 +914,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -947,7 +947,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
@@ -980,7 +980,7 @@ views:
                     position: absolute;
                     left: 0 !important;
                     right: 0 !important;
-                    top: 50% !important;
+                    top: 0 !important;
                     bottom: 0 !important;
                     width: 100% !important;
                     transform: none !important;
