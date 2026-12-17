@@ -40,8 +40,14 @@ views:
                     action: navigate
                     navigation_path: /jones-home/home
                 styles: |-
-                  .bubble-button-card-container {
-                    justify-content: center;
+                  .bubble-icon-container {
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    margin: 0 !important;
+                  }
+                  .bubble-name-container, .bubble-state-container {
+                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
@@ -55,8 +61,14 @@ views:
                     action: navigate
                     navigation_path: /jones-energy/energy-data
                 styles: |-
-                  .bubble-button-card-container {
-                    justify-content: center;
+                  .bubble-icon-container {
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    margin: 0 !important;
+                  }
+                  .bubble-name-container, .bubble-state-container {
+                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
@@ -70,8 +82,14 @@ views:
                     action: navigate
                     navigation_path: /jones-outside/outside
                 styles: |-
-                  .bubble-button-card-container {
-                    justify-content: center;
+                  .bubble-icon-container {
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    margin: 0 !important;
+                  }
+                  .bubble-name-container, .bubble-state-container {
+                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
@@ -85,8 +103,14 @@ views:
                     action: navigate
                     navigation_path: /jones-media/media
                 styles: |-
-                  .bubble-button-card-container {
-                    justify-content: center;
+                  .bubble-icon-container {
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    margin: 0 !important;
+                  }
+                  .bubble-name-container, .bubble-state-container {
+                    display: none;
                   }
 
       # ---------------- Garage Doors ----------------
@@ -255,8 +279,14 @@ views:
                     action: navigate
                     navigation_path: /jones-home/home
                 styles: |-
-                  .bubble-button-card-container {
-                    justify-content: center;
+                  .bubble-icon-container {
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    margin: 0 !important;
+                  }
+                  .bubble-name-container, .bubble-state-container {
+                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
@@ -270,8 +300,14 @@ views:
                     action: navigate
                     navigation_path: /jones-energy/energy-data
                 styles: |-
-                  .bubble-button-card-container {
-                    justify-content: center;
+                  .bubble-icon-container {
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    margin: 0 !important;
+                  }
+                  .bubble-name-container, .bubble-state-container {
+                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
@@ -285,8 +321,14 @@ views:
                     action: navigate
                     navigation_path: /jones-outside/outside
                 styles: |-
-                  .bubble-button-card-container {
-                    justify-content: center;
+                  .bubble-icon-container {
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    margin: 0 !important;
+                  }
+                  .bubble-name-container, .bubble-state-container {
+                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
@@ -300,8 +342,14 @@ views:
                     action: navigate
                     navigation_path: /jones-media/media
                 styles: |-
-                  .bubble-button-card-container {
-                    justify-content: center;
+                  .bubble-icon-container {
+                    position: absolute;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    margin: 0 !important;
+                  }
+                  .bubble-name-container, .bubble-state-container {
+                    display: none;
                   }
 
       - type: grid
