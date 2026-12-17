@@ -32,90 +32,94 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Jones Home
-                icon: mdi:home-assistant
-                show_icon: true
-                show_name: false
+                name: '🏠'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-home/home
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Energy
-                icon: mdi:flash
-                show_icon: true
-                show_name: false
+                name: '⚡'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-energy/energy-data
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Outside
-                icon: mdi:tree
-                show_icon: true
-                show_name: false
+                name: '🌳'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-outside/outside
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Media
-                icon: mdi:play-circle
-                show_icon: true
-                show_name: false
+                name: '▶️'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-media/media
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
 
       # ---------------- Lights ----------------
@@ -342,90 +346,94 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Jones Home
-                icon: mdi:home-assistant
-                show_icon: true
-                show_name: false
+                name: '🏠'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-home/home
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Energy
-                icon: mdi:flash
-                show_icon: true
-                show_name: false
+                name: '⚡'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-energy/energy-data
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Outside
-                icon: mdi:tree
-                show_icon: true
-                show_name: false
+                name: '🌳'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-outside/outside
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Media
-                icon: mdi:play-circle
-                show_icon: true
-                show_name: false
+                name: '▶️'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-media/media
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
 
       # ---------------- Thermostats & Fans ----------------
@@ -778,90 +786,94 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Jones Home
-                icon: mdi:home-assistant
-                show_icon: true
-                show_name: false
+                name: '🏠'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-home/home
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Energy
-                icon: mdi:flash
-                show_icon: true
-                show_name: false
+                name: '⚡'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-energy/energy-data
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Outside
-                icon: mdi:tree
-                show_icon: true
-                show_name: false
+                name: '🌳'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-outside/outside
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: Media
-                icon: mdi:play-circle
-                show_icon: true
-                show_name: false
+                name: '▶️'
+                show_icon: false
+                show_name: true
                 button_action:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-media/media
                 styles: |-
-                  .bubble-icon-container {
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
                     position: absolute;
                     left: 50%;
-                    transform: translateX(-50%);
-                    margin: 0 !important;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 30px;
+                    line-height: 1;
                     pointer-events: none;
-                  }
-                  .bubble-name-container, .bubble-state-container {
-                    display: none;
                   }
 
       # ---------------- Weather ----------------
