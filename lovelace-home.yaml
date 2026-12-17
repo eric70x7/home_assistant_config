@@ -34,6 +34,8 @@ views:
                 button_type: name
                 name: Jones Home
                 icon: mdi:home-assistant
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-home/home
@@ -42,6 +44,8 @@ views:
                 button_type: name
                 name: Energy
                 icon: mdi:flash
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-energy/energy-data
@@ -50,6 +54,8 @@ views:
                 button_type: name
                 name: Outside
                 icon: mdi:tree
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-outside/outside
@@ -58,6 +64,8 @@ views:
                 button_type: name
                 name: Media
                 icon: mdi:play-circle
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-media/media
@@ -288,6 +296,8 @@ views:
                 button_type: name
                 name: Jones Home
                 icon: mdi:home-assistant
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-home/home
@@ -296,6 +306,8 @@ views:
                 button_type: name
                 name: Energy
                 icon: mdi:flash
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-energy/energy-data
@@ -304,6 +316,8 @@ views:
                 button_type: name
                 name: Outside
                 icon: mdi:tree
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-outside/outside
@@ -312,6 +326,8 @@ views:
                 button_type: name
                 name: Media
                 icon: mdi:play-circle
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-media/media
@@ -668,6 +684,8 @@ views:
                 button_type: name
                 name: Jones Home
                 icon: mdi:home-assistant
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-home/home
@@ -676,6 +694,8 @@ views:
                 button_type: name
                 name: Energy
                 icon: mdi:flash
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-energy/energy-data
@@ -684,6 +704,8 @@ views:
                 button_type: name
                 name: Outside
                 icon: mdi:tree
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-outside/outside
@@ -692,6 +714,8 @@ views:
                 button_type: name
                 name: Media
                 icon: mdi:play-circle
+                show_icon: true
+                show_name: false
                 tap_action:
                   action: navigate
                   navigation_path: /jones-media/media
