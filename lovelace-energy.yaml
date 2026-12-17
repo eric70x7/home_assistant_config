@@ -43,10 +43,17 @@ views:
                   }
                   .bubble-name-container {
                     position: absolute;
-                    left: 50%;
-                    top: 50%;
-                    transform: translate(-50%, -50%);
-                    font-size: 30px;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 50% !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -66,10 +73,17 @@ views:
                   }
                   .bubble-name-container {
                     position: absolute;
-                    left: 50%;
-                    top: 50%;
-                    transform: translate(-50%, -50%);
-                    font-size: 30px;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 50% !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -89,10 +103,17 @@ views:
                   }
                   .bubble-name-container {
                     position: absolute;
-                    left: 50%;
-                    top: 50%;
-                    transform: translate(-50%, -50%);
-                    font-size: 30px;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 50% !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -112,10 +133,17 @@ views:
                   }
                   .bubble-name-container {
                     position: absolute;
-                    left: 50%;
-                    top: 50%;
-                    transform: translate(-50%, -50%);
-                    font-size: 30px;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 50% !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -241,10 +269,17 @@ views:
                   }
                   .bubble-name-container {
                     position: absolute;
-                    left: 50%;
-                    top: 50%;
-                    transform: translate(-50%, -50%);
-                    font-size: 30px;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 50% !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -264,10 +299,17 @@ views:
                   }
                   .bubble-name-container {
                     position: absolute;
-                    left: 50%;
-                    top: 50%;
-                    transform: translate(-50%, -50%);
-                    font-size: 30px;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 50% !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -287,10 +329,17 @@ views:
                   }
                   .bubble-name-container {
                     position: absolute;
-                    left: 50%;
-                    top: 50%;
-                    transform: translate(-50%, -50%);
-                    font-size: 30px;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 50% !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
@@ -310,10 +359,17 @@ views:
                   }
                   .bubble-name-container {
                     position: absolute;
-                    left: 50%;
-                    top: 50%;
-                    transform: translate(-50%, -50%);
-                    font-size: 30px;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 50% !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
                     line-height: 1;
                     pointer-events: none;
                   }
