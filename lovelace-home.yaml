@@ -46,6 +46,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -67,6 +68,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -88,6 +90,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -109,6 +112,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -352,6 +356,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -373,6 +378,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -394,6 +400,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -415,6 +422,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -784,6 +792,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -805,6 +814,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -826,6 +836,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
@@ -847,6 +858,7 @@ views:
                     left: 50%;
                     transform: translateX(-50%);
                     margin: 0 !important;
+                    pointer-events: none;
                   }
                   .bubble-name-container, .bubble-state-container {
                     display: none;
