@@ -38,8 +38,8 @@ views:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-home/home
-                styles: |
-                  .bubble-button-container {
+                styles: |-
+                  .bubble-button-card-container {
                     justify-content: center;
                   }
               - type: custom:bubble-card
@@ -53,8 +53,8 @@ views:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-energy/energy-data
-                styles: |
-                  .bubble-button-container {
+                styles: |-
+                  .bubble-button-card-container {
                     justify-content: center;
                   }
               - type: custom:bubble-card
@@ -68,8 +68,8 @@ views:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-outside/outside
-                styles: |
-                  .bubble-button-container {
+                styles: |-
+                  .bubble-button-card-container {
                     justify-content: center;
                   }
               - type: custom:bubble-card
@@ -83,8 +83,8 @@ views:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-media/media
-                styles: |
-                  .bubble-button-container {
+                styles: |-
+                  .bubble-button-card-container {
                     justify-content: center;
                   }
 
@@ -204,8 +204,8 @@ views:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-home/home
-                styles: |
-                  .bubble-button-container {
+                styles: |-
+                  .bubble-button-card-container {
                     justify-content: center;
                   }
               - type: custom:bubble-card
@@ -219,8 +219,8 @@ views:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-energy/energy-data
-                styles: |
-                  .bubble-button-container {
+                styles: |-
+                  .bubble-button-card-container {
                     justify-content: center;
                   }
               - type: custom:bubble-card
@@ -234,8 +234,8 @@ views:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-outside/outside
-                styles: |
-                  .bubble-button-container {
+                styles: |-
+                  .bubble-button-card-container {
                     justify-content: center;
                   }
               - type: custom:bubble-card
@@ -249,8 +249,8 @@ views:
                   tap_action:
                     action: navigate
                     navigation_path: /jones-media/media
-                styles: |
-                  .bubble-button-container {
+                styles: |-
+                  .bubble-button-card-container {
                     justify-content: center;
                   }
 
