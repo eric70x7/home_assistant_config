@@ -1,0 +1,190 @@
+# ============================================================================
+# lovelace-media.yaml — Media dashboard (YAML mode)
+#
+# One view:
+#   Media - media_mode-driven control of Sonos / Music Assistant,
+#   Xantech zones, Fire TV audio.
+#
+# Registered via the `lovelace: dashboards: jones-media:` block in
+# configuration.yaml. Requires a Home Assistant restart to register.
+#
+# NOTE: nearly all custom cards on this system (custom:button-card,
+# custom:bubble-card, custom:weather-card) are already installed; only
+# dashboards that use them need them listed here.
+# ============================================================================
+title: Media
+
+views:
+
+  - type: sections
+    title: Media
+    max_columns: 1
+    icon: mdi:speaker
+    path: media
+    sections:
+      - type: grid
+        cards:
+          - type: custom:bubble-card
+            card_type: select
+            entity: input_select.media_mode
+            grid_options:
+              columns: full
+            show_state: true
+
+      # ---------------- Music ----------------
+      - type: grid
+        cards:
+          - type: media-control
+            entity: media_player.ma_all_sonos
+          # Up Next display: the heading card is the section header;
+          # the markdown card itself is text-only (no card chrome).
+          - type: heading
+            heading: Up Next
+            heading_style: title
+          - type: markdown
+            content: >-
+              {{ states('input_text.up_next_track') }}
+            text_only: true
+          - type: custom:mass-card
+            entity: media_player.ma_all_sonos
+            title: Upcoming
+            expanded: false
+            limit_before: -1
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: Music
+
+      # ---------------- Airplay ----------------
+      - type: grid
+        cards:
+          - type: media-control
+            entity: media_player.sonos
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: Airplay
+
+      # ---------------- TV ----------------
+      - type: grid
+        cards:
+          - type: media-control
+            entity: media_player.fire_tv_192_168_0_11
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: media_player.xantech_dax88_front
+                tap_action:
+                  action: toggle
+                slider_fill_orientation: left
+                slider_value_position: right
+                name: Front
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: media_player.xantech_dax88_center
+                tap_action:
+                  action: toggle
+                slider_fill_orientation: left
+                slider_value_position: right
+                name: Center
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: media_player.xantech_dax88_rear
+                tap_action:
+                  action: toggle
+                slider_fill_orientation: left
+                slider_value_position: right
+                name: Rear
+          - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: select
+                entity: input_select.tv_audio_mode
+                show_state: true
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: script.fire_tv_decoder_audio_handshake_reset
+                name: Reset Audio
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: TV
+
+      # ---------------- Volumes ----------------
+      - type: grid
+        cards:
+          - type: heading
+            icon: mdi:volume-low
+            heading_style: title
+            heading: Volumes
+          - type: vertical-stack
+            cards:
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.xantech_dax88_front
+                    tap_action:
+                      action: toggle
+                    slider_fill_orientation: left
+                    slider_value_position: right
+                    name: Ceiling
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.xantech_dax88_patio
+                    tap_action:
+                      action: toggle
+                    slider_fill_orientation: left
+                    slider_value_position: right
+                    name: Patio
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.thing_1
+                    slider_fill_orientation: left
+                    slider_value_position: right
+              - type: horizontal-stack
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: slider
+                    entity: media_player.unnamed_room_2
+                    slider_fill_orientation: left
+                    slider_value_position: right
+        visibility:
+          - condition: or
+            conditions:
+              - condition: state
+                entity: input_select.media_mode
+                state: Music
+              - condition: state
+                entity: input_select.media_mode
+                state: Airplay
+
+      # ---------------- Playlist selector (always visible except Airplay) ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Playlists
+            heading_style: title
+          - type: custom:bubble-card
+            card_type: select
+            entity: input_select.playlists
+            show_state: true
+        visibility:
+          - condition: state
+            entity: input_select.media_mode
+            state: Music
+
+    cards: []

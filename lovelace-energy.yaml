@@ -1,0 +1,147 @@
+# ============================================================================
+# lovelace-energy.yaml — Energy dashboard (YAML mode)
+#
+# Two views:
+#   1. Energy Data    - demand monitoring, meters, floor & usage history
+#   2. Energy Control - adjustable demand/summer-mode parameters
+#
+# Registered via the `lovelace: dashboards: jones-energy:` block in
+# configuration.yaml. Requires a Home Assistant restart to register.
+#
+# NOTE: nearly all custom cards on this system (custom:button-card,
+# custom:bubble-card, custom:weather-card) are already installed; only
+# dashboards that use them need them listed here.
+# ============================================================================
+title: Energy
+
+views:
+
+  - title: Energy Data
+    path: energy-data
+    icon: mdi:flash
+    type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Current Demand
+          - type: gauge
+            entity: sensor.energy_usage
+            name: Instantaneous Usage
+            unit: W
+            min: 0
+            max: 10000
+            needle: true
+            severity:
+              green: 0
+              yellow: 3000
+              red: 3200
+          - type: gauge
+            entity: sensor.1_hr_demand_w
+            name: 1 Hr Demand
+            unit: W
+            min: 0
+            max: 10000
+            needle: true
+            severity:
+              green: 0
+              yellow: 3000
+              red: 3200
+          - type: history-graph
+            title: Demand (Raw & 1hr Avg)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.energy_usage
+                name: Raw Usage
+              - entity: sensor.1_hr_demand_w
+                name: 1 Hr Moving Average
+              - entity: sensor.1_hr_peak_time_demand_w
+                name: Peak-Time 1 Hr Demand
+
+      # ---------------- Floor Status ----------------
+      # From Eric's storage-mode "load_status" view: per-floor temp/state/
+      # setpoint history alongside demand. Names were empty in the paste,
+      # so they inherit the entity's friendly name.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Floor Status
+            heading_style: title
+          - type: history-graph
+            title: Upstairs
+            hours_to_show: 24
+            refresh_interval: 60
+            entities:
+              - entity: sensor.ambient_temp_1
+                name: Upstairs
+              - entity: sensor.upstairs_state
+              - entity: sensor.ambient_temp_5
+                name: Master
+              - entity: sensor.ambient_temp_6
+                name: Becca
+              - entity: sensor.ambient_temp_8
+                name: Victoria
+              - entity: sensor.ambient_temp_7
+                name: Neil
+              - entity: sensor.upstairs_cool_setpoint
+          - type: history-graph
+            title: Downstairs
+            hours_to_show: 24
+            refresh_interval: 60
+            entities:
+              - entity: sensor.ambient_temp_2
+                name: Downstairs
+              - entity: sensor.downstairs_state
+              - entity: sensor.ambient_temp_3
+                name: Hair Room
+              - entity: sensor.downstairs_cool_setpoint
+
+      # ---------------- More ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: More
+            heading_style: title
+          - type: history-graph
+            title: Hot Tub
+            hours_to_show: 24
+            entities:
+              - entity: climate.hot_tub
+          - type: history-graph
+            title: Water Usage
+            hours_to_show: 24
+            logarithmic_scale: true
+            entities:
+              - entity: sensor.flume_sensor_home_current
+
+  - type: sections
+    title: Energy Control
+    max_columns: 4
+    icon: mdi:tune-variant
+    path: energy-control
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Demand
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: input_number.kwh_limit
+                name: Demand Limit
+              - entity: input_number.demand_warning_level
+                name: Demand Warning
+              - entity: input_number.daily_demand
+                name: Daily Demand Target
+          - type: heading
+            heading: Summer Energy Control
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: input_boolean.summer_energy_mode
+                name: Summer Energy Mode
+              - entity: input_boolean.summer_screen_mode
+                name: Summer Screen Mode
+              - entity: input_number.hi_temp
+                name: High Limit
+    cards: []
