@@ -607,6 +607,35 @@ views:
                     pointer-events: none;
                   }
 
+      # ---------------- Current Temps ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Current Temps
+            heading_style: title
+          - type: horizontal-stack
+            cards:
+              - type: gauge
+                entity: sensor.joeker_grill_temperature
+                name: Grill Temp
+                min: 165
+                max: 500
+                needle: true
+                severity:
+                  green: 60
+                  yellow: 30
+                  red: 0
+              - type: gauge
+                entity: sensor.joeker_probe_p0_temperature
+                name: Probe P0
+                min: 80
+                max: 215
+                needle: true
+                severity:
+                  green: 60
+                  yellow: 30
+                  red: 0
+
       # ---------------- History ----------------
       - type: grid
         cards:
@@ -639,22 +668,10 @@ views:
                 name: Grill State
               - entity: sensor.backyard_traeger_682719a447b6_heating_state
                 name: Heating State
-              - entity: sensor.backyard_traeger_682719a447b6_ambient_temperature
-                name: Outside Temp
-
-      # ---------------- Food Probes ----------------
-      - type: grid
-        cards:
-          - type: heading
-            heading: Food Probes
-            heading_style: title
-          - type: thermostat
-            entity: climate.682719a447b6_probe_p0
-            name: Probe P0
-          - type: entities
-            entities:
               - entity: sensor.682719a447b6_probe_state_p0
                 name: Probe P0 State
+              - entity: sensor.backyard_traeger_682719a447b6_ambient_temperature
+                name: Outside Temp
 
       # ---------------- Pellets & Timer ----------------
       - type: grid
