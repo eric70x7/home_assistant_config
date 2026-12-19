@@ -662,13 +662,3 @@ views:
           - type: thermostat
             entity: climate.backyard_traeger_682719a447b6_climate
             name: Grill Temperature
-          - type: entities
-            entities:
-              - entity: sensor.backyard_traeger_682719a447b6_grill_state
-                name: Grill State
-              - entity: sensor.backyard_traeger_682719a447b6_heating_state
-                name: Heating State
-              - entity: sensor.682719a447b6_probe_state_p0
-                name: Probe P0 State
-              - entity: sensor.backyard_traeger_682719a447b6_ambient_temperature
-                name: Outside Temp
