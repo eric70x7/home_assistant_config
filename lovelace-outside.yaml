@@ -662,3 +662,13 @@ views:
           - type: thermostat
             entity: climate.backyard_traeger_682719a447b6_climate
             name: Grill Temperature
+
+      # ---------------- Probe Target ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Probe Target Temp
+            heading_style: title
+          - type: thermostat
+            entity: climate.682719a447b6_probe_p0
+            name: Probe P0 Target
