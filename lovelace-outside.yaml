@@ -607,6 +607,23 @@ views:
                     pointer-events: none;
                   }
 
+      # ---------------- History ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Cooking History (4h)
+            heading_style: title
+          - type: history-graph
+            title: Grill & Probe Temps
+            hours_to_show: 4
+            entities:
+              - entity: climate.backyard_traeger_682719a447b6_climate
+                name: Grill Temp
+              - entity: climate.682719a447b6_probe_p0
+                name: Probe P0 Temp
+              - entity: sensor.backyard_traeger_682719a447b6_ambient_temperature
+                name: Outside Temp
+
       # ---------------- Grill Status ----------------
       - type: grid
         cards:
@@ -661,20 +678,3 @@ views:
                 name: Timer Start
               - entity: sensor.backyard_traeger_682719a447b6_cook_timer_end
                 name: Timer End
-
-      # ---------------- History ----------------
-      - type: grid
-        cards:
-          - type: heading
-            heading: Cooking History (4h)
-            heading_style: title
-          - type: history-graph
-            title: Grill & Probe Temps
-            hours_to_show: 4
-            entities:
-              - entity: climate.backyard_traeger_682719a447b6_climate
-                name: Grill Temp
-              - entity: climate.682719a447b6_probe_p0
-                name: Probe P0 Temp
-              - entity: sensor.backyard_traeger_682719a447b6_ambient_temperature
-                name: Outside Temp
