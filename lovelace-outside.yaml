@@ -627,7 +627,7 @@ views:
                   red: 0
               - type: gauge
                 entity: sensor.joeker_probe_p0_temperature
-                name: Probe P0
+                name: Probe
                 min: 80
                 max: 215
                 needle: true
@@ -672,26 +672,3 @@ views:
                 name: Probe P0 State
               - entity: sensor.backyard_traeger_682719a447b6_ambient_temperature
                 name: Outside Temp
-
-      # ---------------- Pellets & Timer ----------------
-      - type: grid
-        cards:
-          - type: heading
-            heading: Pellets & Timer
-            heading_style: title
-          - type: gauge
-            entity: sensor.backyard_traeger_682719a447b6_pellet_level
-            name: Pellet Level
-            needle: true
-            severity:
-              green: 50
-              yellow: 20
-              red: 0
-          - type: entities
-            entities:
-              - entity: number.backyard_traeger_682719a447b6_cook_timer
-                name: Cook Timer
-              - entity: sensor.backyard_traeger_682719a447b6_cook_timer_start
-                name: Timer Start
-              - entity: sensor.backyard_traeger_682719a447b6_cook_timer_end
-                name: Timer End
