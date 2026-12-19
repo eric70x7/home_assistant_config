@@ -640,11 +640,11 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Cooking History (4h)
+            heading: Cooking History (2h)
             heading_style: title
           - type: history-graph
             title: Grill & Probe Temps
-            hours_to_show: 4
+            hours_to_show: 2
             entities:
               - entity: climate.backyard_traeger_682719a447b6_climate
                 name: Grill Temp
