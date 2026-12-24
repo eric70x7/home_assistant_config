@@ -82,7 +82,7 @@ family_room_tv_volume_knob:
 boost_minutes:
   name: Boost Duration
   unit_of_measurement: 'min'
-  min: 1
-  max: 60
-  step: 1
+  min: 5
+  max: 20
+  step: 5
   initial: 15
