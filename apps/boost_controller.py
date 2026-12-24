@@ -73,6 +73,7 @@ class BoostController(hass.Hass):
 
         # Dashboard-facing app entity listening for tile taps
         self.listen_event(self._tile_event, "boost_controller_tap")
+        self._publish_combined()
 
         # Also expose cancel/extend as a proper HA service for scripts
         self.register_service(
@@ -177,9 +178,27 @@ class BoostController(hass.Hass):
             lambda kw: self._tick(zone), self.datetime(), 60)
 
         self._persist(zone)
+        self._publish_combined()
         self.log(f"{zone}: boost started for {minutes} min "
                  f"(was setpoint={z['state']['temperature']}, "
                  f"mode={z['state']['hvac_mode']})")
+
+    def _publish_combined(self):
+        """Single display entity: longest-running active zone countdown."""
+        active_secs = [self._seconds_left(z) for z in self.zones
+                       if self.zones[z]["state"]]
+        if not active_secs:
+            self.set_state("app.boost_remaining", state="idle",
+                           attributes={"active": False})
+            return
+        secs = max(active_secs)
+        mins = int(round(secs / 60))
+        self.set_state(
+            "app.boost_remaining",
+            state=f"{mins}",
+            attributes={"active": True,
+                        "seconds_left": int(secs),
+                        "unit_of_measurement": "min"})
 
     def _tick(self, zone):
         """Per-minute countdown publisher for the dashboard display."""
@@ -194,6 +213,7 @@ class BoostController(hass.Hass):
             attributes={"active": True,
                         "seconds_left": int(secs),
                         "expires": self.zones[zone]["state"].get("expires")})
+        self._publish_combined()
 
     def _finish_boost(self, zone, cancelled=False):
         z = self.zones[zone]
@@ -246,6 +266,7 @@ class BoostController(hass.Hass):
         z["state"] = None
         self._clear_persisted(zone)
         self._publish_idle(zone)
+        self._publish_combined()
 
     def _schedule_restore(self, zone, seconds):
         z = self.zones[zone]

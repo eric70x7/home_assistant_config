@@ -724,13 +724,31 @@ views:
             cards:
               - type: custom:button-card
                 name: >-
-                  [[[
-                    const rem = states['app.boost_upstairs_remaining'];
-                    const idle = !rem || rem.state === 'idle' || rem.state === 'unknown' || rem.state === 'unavailable';
-                    return idle
-                      ? 'Boost ' + (states['input_number.boost_minutes']?.state || '?') + 'm'
-                      : rem.state;
-                  ]]]
+                  [[[ return states['app.boost_remaining']
+                       ? String(states['app.boost_remaining'].state) : ''; ]]]
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 8px
+                    - background: transparent !important;
+                    - box-shadow: none;
+                  name:
+                    - font-family: Comfortaa
+                    - font-size: 20px
+                    - font-weight: bold
+                    - color: white
+                    - justify-self: center
+                    - align-self: center
+                tap_action:
+                  action: none
+                state:
+                  - operator: default
+                    styles:
+                      name:
+                        - color: tomato
+              - type: custom:button-card
+                name: >-
+                  [[[ return 'Boost ' + (states['input_number.boost_minutes']?.state || '?') + 'm' ]]]
                 icon: mdi:radiator
                 styles:
                   card:
