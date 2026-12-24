@@ -70,3 +70,17 @@ fire_tv_decoder_audio_handshake_reset:
     enabled: false
   mode: single
   icon: mdi:undo
+
+boost_upstairs:
+  alias: Boost Upstairs Heat
+  sequence:
+  - service: app_daemon_boost/start_boost
+    data:
+      zone: upstairs
+
+boost_downstairs:
+  alias: Boost Downstairs Heat
+  sequence:
+  - service: app_daemon_boost/start_boost
+    data:
+      zone: downstairs

@@ -722,6 +722,72 @@ views:
                   navigation_path: /jones-home/control#downstairs_thermostat
           - type: horizontal-stack
             cards:
+              - type: custom:button-card
+                entity: app.boost_upstairs
+                name: Boost Upstairs
+                icon: mdi:radiator
+                tap_action:
+                  action: call-service
+                  service: script.boost_upstairs
+                hold_action:
+                  action: call-service
+                  service: app_daemon_boost/start_boost
+                  data:
+                    zone: upstairs
+                    action: cancel
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 8px
+                    - background: rgba(255, 255, 255, 0.2) !important;
+                    - backdrop-filter: blur(10px);
+                    - box-shadow: var(--ha-card-box-shadow);
+                  name:
+                    - font-family: Comfortaa
+                    - font-size: 12px
+                    - color: white
+                state:
+                  - value: idle
+                    icon: mdi:fire-off
+                  - operator: default
+                    icon: mdi:fire
+                    styles:
+                      icon:
+                        - color: tomato
+              - type: custom:button-card
+                entity: app.boost_downstairs
+                name: Boost Downstairs
+                icon: mdi:radiator
+                tap_action:
+                  action: call-service
+                  service: script.boost_downstairs
+                hold_action:
+                  action: call-service
+                  service: app_daemon_boost/start_boost
+                  data:
+                    zone: downstairs
+                    action: cancel
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 8px
+                    - background: rgba(255, 255, 255, 0.2) !important;
+                    - backdrop-filter: blur(10px);
+                    - box-shadow: var(--ha-card-box-shadow);
+                  name:
+                    - font-family: Comfortaa
+                    - font-size: 12px
+                    - color: white
+                state:
+                  - value: idle
+                    icon: mdi:fire-off
+                  - operator: default
+                    icon: mdi:fire
+                    styles:
+                      icon:
+                        - color: tomato
+          - type: horizontal-stack
+            cards:
               - type: custom:bubble-card
                 card_type: pop-up
                 hash: '#upstairs_thermostat'
