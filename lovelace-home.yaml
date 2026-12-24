@@ -930,8 +930,7 @@ views:
             title: Upstairs
             hours_to_show: 24
             entities:
-              - entity: climate.upstairs_trane_thermostat
-                attribute: current_temperature
+              - entity: sensor.trane_upstairs_indicated_temp
                 name: Trane sensor
               - entity: sensor.ambient_temp_1
                 name: GW3000B
@@ -939,8 +938,7 @@ views:
             title: Downstairs
             hours_to_show: 24
             entities:
-              - entity: climate.downstairs_trane_thermostat
-                attribute: current_temperature
+              - entity: sensor.trane_downstairs_indicated_temp
                 name: Trane sensor
               - entity: sensor.ambient_temp_2
                 name: GW3000B

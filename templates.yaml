@@ -252,3 +252,21 @@
     turn_on: []
     turn_off: []
     set_level: []
+
+  # Raw thermostat sensor indications, for Trane-vs-GW3000B comparison
+  # graphs (history-graph renders climate setpoints too; these expose
+  # only current_temperature)
+  - name: Trane Upstairs Indicated Temp
+    unique_id: trane_upstairs_indicated_temp
+    unit_of_measurement: '°F'
+    device_class: temperature
+    state_class: measurement
+    state: >-
+      {{ state_attr('climate.upstairs_trane_thermostat', 'current_temperature') }}
+  - name: Trane Downstairs Indicated Temp
+    unique_id: trane_downstairs_indicated_temp
+    unit_of_measurement: '°F'
+    device_class: temperature
+    state_class: measurement
+    state: >-
+      {{ state_attr('climate.downstairs_trane_thermostat', 'current_temperature') }}
