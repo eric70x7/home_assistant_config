@@ -72,6 +72,15 @@ class BoostController(hass.Hass):
 
         # Dashboard-facing app entity listening for tile taps
         self.listen_event(self._tile_event, "boost_controller_tap")
+
+        # Also expose cancel/extend as a proper HA service for scripts
+        self.register_service("boost_controller", "start", {
+            "zone": "string",
+            "minutes": "int?"
+        })
+        self.register_service("boost_controller", "cancel", {
+            "zone": "string"
+        })
         self.log("BoostController initialized: "
                  + ", ".join(f"{z}={v['default_minutes']}m"
                              for z, v in self.zones.items()))
@@ -81,11 +90,18 @@ class BoostController(hass.Hass):
     # ------------------------------------------------------------------
 
     def start_boost(self, zone=None, minutes=None, **kwargs):
-        """Service entry point: app_daemon_boost/start_boost."""
+        """Native service entry point: boost_controller/start."""
         if zone not in self.zones:
             self.log(f"start_boost: unknown zone {zone!r}", level="WARNING")
             return
         self._begin_boost(zone, minutes)
+
+    def cancel_boost(self, zone=None, **kwargs):
+        """Native service entry point: boost_controller/cancel."""
+        if zone not in self.zones:
+            self.log(f"cancel_boost: unknown zone {zone!r}", level="WARNING")
+            return
+        self._finish_boost(zone, cancelled=True)
 
     def _tile_event(self, event_name, data, kwargs):
         zone = data.get("zone")

@@ -731,7 +731,7 @@ views:
                   service: script.boost_upstairs
                 hold_action:
                   action: call-service
-                  service: script.boost_cancel
+                  service: boost_controller.cancel
                   data:
                     zone: upstairs
                 styles:
@@ -762,7 +762,7 @@ views:
                   service: script.boost_downstairs
                 hold_action:
                   action: call-service
-                  service: script.boost_cancel
+                  service: boost_controller.cancel
                   data:
                     zone: downstairs
                 styles:
