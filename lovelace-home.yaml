@@ -726,14 +726,6 @@ views:
                 entity: app.boost_upstairs
                 name: Boost Upstairs
                 icon: mdi:radiator
-                tap_action:
-                  action: call-service
-                  service: script.boost_upstairs
-                hold_action:
-                  action: call-service
-                  service: boost_controller.cancel
-                  data:
-                    zone: upstairs
                 styles:
                   card:
                     - height: 60px
@@ -745,6 +737,16 @@ views:
                     - font-family: Comfortaa
                     - font-size: 12px
                     - color: white
+                  icon:
+                    - color: amber
+                tap_action:
+                  action: call-service
+                  service: script.boost_upstairs
+                hold_action:
+                  action: call-service
+                  service: boost_controller.cancel
+                  data:
+                    zone: upstairs
                 state:
                   - value: idle
                     icon: mdi:fire-off
@@ -757,14 +759,6 @@ views:
                 entity: app.boost_downstairs
                 name: Boost Downstairs
                 icon: mdi:radiator
-                tap_action:
-                  action: call-service
-                  service: script.boost_downstairs
-                hold_action:
-                  action: call-service
-                  service: boost_controller.cancel
-                  data:
-                    zone: downstairs
                 styles:
                   card:
                     - height: 60px
@@ -776,6 +770,16 @@ views:
                     - font-family: Comfortaa
                     - font-size: 12px
                     - color: white
+                  icon:
+                    - color: amber
+                tap_action:
+                  action: call-service
+                  service: script.boost_downstairs
+                hold_action:
+                  action: call-service
+                  service: boost_controller.cancel
+                  data:
+                    zone: downstairs
                 state:
                   - value: idle
                     icon: mdi:fire-off
