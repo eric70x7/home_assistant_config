@@ -568,11 +568,11 @@
         minutes: 5
 
 - id: hvac_boost_backstop_sync
-  alias: "HVAC: boost backstop sync (upstairs)"
+  alias: "HVAC: boost backstop sync"
   description: >-
-    Keeps the upstairs Trane heat setpoint parked 2 degF below the boost
-    setpoint. The thermostat acts purely as the fail-safe backstop for
-    the low-temp boost automation: its own loop only engages if the
+    Keeps BOTH Trane heat setpoints parked 2 degF below the boost
+    setpoint. The thermostats act purely as the fail-safe backstop for
+    the low-temp boost automation: their own loops only engage if the
     boost controller or app stops keeping the room above the skim
     target. Runs on slider change and on HA start (covers first deploy).
   mode: restart
@@ -588,6 +588,8 @@
   action:
     - service: climate.set_temperature
       target:
-        entity_id: climate.upstairs_trane_thermostat
+        entity_id:
+          - climate.upstairs_trane_thermostat
+          - climate.downstairs_trane_thermostat
       data:
         temperature: "{{ states('input_number.boost_setpoint') | float(66) - 2 }}"
