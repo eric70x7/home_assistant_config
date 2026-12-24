@@ -918,6 +918,8 @@ views:
                 name: Precool Temp
               - entity: input_number.boost_minutes
                 name: Heat Boost Duration
+              - entity: input_number.boost_setpoint
+                name: Boost Setpoint
 
 
   - type: sections
