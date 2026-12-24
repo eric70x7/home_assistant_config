@@ -74,13 +74,15 @@ fire_tv_decoder_audio_handshake_reset:
 boost_upstairs:
   alias: Boost Upstairs Heat
   sequence:
-  - service: app_daemon_boost/start_boost
-    data:
+  - event: boost_controller_tap
+    event_data:
       zone: upstairs
+      action: toggle
 
 boost_downstairs:
   alias: Boost Downstairs Heat
   sequence:
-  - service: app_daemon_boost/start_boost
-    data:
+  - event: boost_controller_tap
+    event_data:
       zone: downstairs
+      action: toggle
