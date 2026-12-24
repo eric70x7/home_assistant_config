@@ -222,7 +222,6 @@ views:
                 name: Victoria
               - entity: sensor.ambient_temp_7
                 name: Neil
-              - entity: sensor.upstairs_cool_setpoint
           - type: history-graph
             title: Downstairs
             hours_to_show: 24
@@ -233,7 +232,6 @@ views:
               - entity: sensor.downstairs_state
               - entity: sensor.ambient_temp_3
                 name: Hair Room
-              - entity: sensor.downstairs_cool_setpoint
 
       # ---------------- More ----------------
       - type: grid
