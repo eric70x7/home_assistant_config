@@ -722,16 +722,6 @@ views:
                   navigation_path: /jones-home/control#downstairs_thermostat
           - type: horizontal-stack
             cards:
-              - type: input-number
-                entity: input_number.boost_minutes
-                styles:
-                  ha-card:
-                    - height: 60px
-                    - padding: 8px
-                    - background: rgba(255, 255, 255, 0.2) !important;
-                    - backdrop-filter: blur(10px);
-                    - box-shadow: var(--ha-card-box-shadow);
-                theme: no-theme
               - type: custom:button-card
                 name: Boost Heat
                 icon: mdi:radiator
