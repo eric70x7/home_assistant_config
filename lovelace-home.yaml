@@ -731,10 +731,9 @@ views:
                   service: script.boost_upstairs
                 hold_action:
                   action: call-service
-                  service: python_script.boost_cancel
+                  service: script.boost_cancel
                   data:
                     zone: upstairs
-                    action: cancel
                 styles:
                   card:
                     - height: 60px
@@ -763,10 +762,9 @@ views:
                   service: script.boost_downstairs
                 hold_action:
                   action: call-service
-                  service: python_script.boost_cancel
+                  service: script.boost_cancel
                   data:
                     zone: downstairs
-                    action: cancel
                 styles:
                   card:
                     - height: 60px

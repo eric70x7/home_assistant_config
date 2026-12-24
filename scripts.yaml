@@ -86,3 +86,15 @@ boost_downstairs:
     event_data:
       zone: downstairs
       action: toggle
+
+boost_cancel:
+  alias: Cancel Heat Boost
+  fields:
+    zone:
+      description: Zone whose boost to cancel (upstairs or downstairs)
+      example: upstairs
+  sequence:
+  - event: boost_controller_tap
+    event_data:
+      zone: "{{ zone }}"
+      action: cancel
