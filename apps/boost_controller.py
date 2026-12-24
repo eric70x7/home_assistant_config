@@ -175,7 +175,7 @@ class BoostController(hass.Hass):
             self.cancel_timer(z["tick_timer"])
         self._publish_running(zone, minutes)
         z["tick_timer"] = self.run_every(
-            lambda kw: self._tick(zone), self.datetime(), 60)
+            lambda kw: self._tick(zone), self.datetime(), 1)
 
         self._persist(zone)
         self._publish_combined()
@@ -191,27 +191,25 @@ class BoostController(hass.Hass):
             self.set_state("app.boost_remaining", state="idle",
                            attributes={"active": False})
             return
-        secs = max(active_secs)
-        mins = int(round(secs / 60))
+        secs = int(max(active_secs))
         self.set_state(
             "app.boost_remaining",
-            state=f"{mins}",
+            state=f"{secs // 60}:{secs % 60:02d}",
             attributes={"active": True,
-                        "seconds_left": int(secs),
-                        "unit_of_measurement": "min"})
+                        "seconds_left": secs,
+                        "unit_of_measurement": None})
 
     def _tick(self, zone):
-        """Per-minute countdown publisher for the dashboard display."""
-        secs = self._seconds_left(zone)
+        """Per-second countdown publisher for the dashboard display."""
+        secs = int(self._seconds_left(zone))
         if secs <= 0:
             self._publish_idle(zone)
             return
-        mins = int(round(secs / 60))
         self.set_state(
             f"app.boost_{zone}_remaining",
-            state=f"{mins}m left",
+            state=f"{secs // 60}:{secs % 60:02d}",
             attributes={"active": True,
-                        "seconds_left": int(secs),
+                        "seconds_left": secs,
                         "expires": self.zones[zone]["state"].get("expires")})
         self._publish_combined()
 
