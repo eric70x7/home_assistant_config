@@ -456,3 +456,219 @@ views:
           - type: picture-entity
             entity: camera.front_door_main
             camera_image: camera.front_door_main
+
+  - type: sections
+    title: Cooking
+    max_columns: 4
+    icon: mdi:grill
+    path: cooking
+    sections:
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Joeker Grill
+            heading_style: title
+            icon: mdi:grill
+          - type: horizontal-stack
+            grid_options:
+              columns: full
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '🏠'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-home/home
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '🌳'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-outside/outside
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '⚡'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-energy/energy-data
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '▶️'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-media/media
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+
+      # ---------------- Current Temps ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Current Temps
+            heading_style: title
+          - type: horizontal-stack
+            cards:
+              - type: gauge
+                entity: sensor.joeker_grill_temperature
+                name: Grill Temp
+                min: 165
+                max: 500
+                needle: true
+                severity:
+                  green: 60
+                  yellow: 30
+                  red: 0
+              - type: gauge
+                entity: sensor.joeker_probe_p0_temperature
+                name: Probe
+                min: 80
+                max: 215
+                needle: true
+                severity:
+                  green: 60
+                  yellow: 30
+                  red: 0
+
+      # ---------------- History ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Cooking History (2h)
+            heading_style: title
+          - type: history-graph
+            title: Grill & Probe Temps
+            hours_to_show: 2
+            entities:
+              - entity: climate.backyard_traeger_682719a447b6_climate
+                name: Grill Temp
+              - entity: climate.682719a447b6_probe_p0
+                name: Probe P0 Temp
+              - entity: sensor.backyard_traeger_682719a447b6_ambient_temperature
+                name: Outside Temp
+
+      # ---------------- Grill Status ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Grill Status
+            heading_style: title
+          - type: thermostat
+            entity: climate.backyard_traeger_682719a447b6_climate
+            name: Grill Temperature
+
+      # ---------------- Probe Target ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Probe Target Temp
+            heading_style: title
+          - type: thermostat
+            entity: climate.682719a447b6_probe_p0
+            name: Probe P0 Target
