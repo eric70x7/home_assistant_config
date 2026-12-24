@@ -562,10 +562,11 @@
            now() - state_attr('automation.hvac_low_temp_boost_upstairs',
            'last_triggered') > timedelta(minutes=15) }}
   action:
-    - service: boost_controller.start
-      data:
+    - event: boost_controller_tap
+      event_data:
         zone: upstairs
         minutes: 5
+        action: start
 
 - id: hvac_boost_backstop_sync
   alias: "HVAC: boost backstop sync"
