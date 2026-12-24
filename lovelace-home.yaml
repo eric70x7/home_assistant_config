@@ -722,6 +722,73 @@ views:
                   navigation_path: /jones-home/control#downstairs_thermostat
           - type: horizontal-stack
             cards:
+              - type: custom:button-card
+                name: >-
+                  [[[
+                    const rem = states['app.boost_remaining'];
+                    if (rem && rem.attributes && rem.attributes.active) {
+                      return String(rem.state);
+                    }
+                    const cfg = states['input_number.boost_minutes'];
+                    if (!cfg) return '';
+                    const mins = Math.round(parseFloat(cfg.state));
+                    return mins + ':' + String(Math.round((parseFloat(cfg.state) - mins) * 60)).padStart(2, '0');
+                  ]]]
+                styles:
+                  card:
+                    - height: 60px
+                    - width: 180px
+                    - padding: 8px
+                    - background: transparent !important;
+                    - box-shadow: none;
+                  name:
+                    - font-family: JetBrains Mono
+                    - font-size: 24px
+                    - font-weight: bold
+                    - color: white
+                    - justify-self: center
+                    - align-self: center
+                tap_action:
+                  action: none
+                state:
+                  - operator: default
+                    styles:
+                      name:
+                        - color: tomato
+              - type: custom:button-card
+                name: '🚀'
+                show_icon: false
+                styles:
+                  card:
+                    - height: 60px
+                    - width: 180px
+                    - padding: 8px
+                    - background: rgba(255, 255, 255, 0.2) !important;
+                    - backdrop-filter: blur(10px);
+                    - box-shadow: var(--ha-card-box-shadow);
+                  name:
+                    - font-size: 42px
+                    - line-height: 1
+                    - color: white
+                tap_action:
+                  action: call-service
+                  service: script.boost_cycle_duration
+                double_tap_action:
+                  action: call-service
+                  service: script.boost_heat
+                hold_action:
+                  action: call-service
+                  service: script.boost_cancel
+                state:
+                  - value: idle
+                    icon: mdi:fire-off
+                  - operator: default
+                    icon: mdi:fire
+                    styles:
+                      icon:
+                        - color: tomato
+          - type: horizontal-stack
+            cards:
               - type: custom:bubble-card
                 card_type: pop-up
                 hash: '#upstairs_thermostat'
@@ -849,6 +916,8 @@ views:
                 name: Sleep Temp
               - entity: input_number.precool_temp
                 name: Precool Temp
+              - entity: input_number.boost_minutes
+                name: Heat Boost Duration
 
 
   - type: sections

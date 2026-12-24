@@ -70,3 +70,40 @@ fire_tv_decoder_audio_handshake_reset:
     enabled: false
   mode: single
   icon: mdi:undo
+
+boost_heat:
+  alias: Boost Heat
+  sequence:
+  - event: boost_controller_tap
+    event_data:
+      zone: upstairs
+      action: toggle
+      minutes: "{{ states('input_number.boost_minutes') | int }}"
+  - event: boost_controller_tap
+    event_data:
+      zone: downstairs
+      action: toggle
+      minutes: "{{ states('input_number.boost_minutes') | int }}"
+
+boost_cancel:
+  alias: Cancel Heat Boost
+  sequence:
+  - event: boost_controller_tap
+    event_data:
+      zone: upstairs
+      action: cancel
+  - event: boost_controller_tap
+    event_data:
+      zone: downstairs
+      action: cancel
+
+boost_cycle_duration:
+  alias: Cycle Boost Duration
+  sequence:
+  - service: input_number.set_value
+    target:
+      entity_id: input_number.boost_minutes
+    data:
+      value: >
+        {% set cur = states('input_number.boost_minutes') | int(default=15) %}
+        {{ {5: 10, 10: 15, 15: 20, 20: 5}.get(cur, 15) }}

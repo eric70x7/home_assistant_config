@@ -44,3 +44,9 @@ kitchen_log_light:
 cooling_logger:
   module: cooling_logger
   class: CoolingLogger
+
+hvac_boost:
+  module: boost_controller
+  class: BoostController
+  upstairs_monitor: sensor.ambient_temp_1
+  downstairs_monitor: sensor.ambient_temp_2
