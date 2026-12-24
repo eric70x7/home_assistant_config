@@ -724,8 +724,14 @@ views:
             cards:
               - type: custom:button-card
                 name: >-
-                  [[[ return states['app.boost_remaining']
-                       ? String(states['app.boost_remaining'].state) : ''; ]]]
+                  [[[
+                    const rem = states['app.boost_remaining'];
+                    if (rem && rem.attributes && rem.attributes.active) {
+                      return String(rem.state);
+                    }
+                    const cfg = states['input_number.boost_minutes'];
+                    return cfg ? cfg.state + 'm' : '';
+                  ]]]
                 styles:
                   card:
                     - height: 60px
