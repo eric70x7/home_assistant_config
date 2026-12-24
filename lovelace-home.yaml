@@ -736,7 +736,8 @@ views:
                   ]]]
                 styles:
                   card:
-                    - height: 60px
+                    - height: 110px
+                    - width: 180px
                     - padding: 8px
                     - background: transparent !important;
                     - box-shadow: none;
@@ -759,7 +760,8 @@ views:
                 show_icon: false
                 styles:
                   card:
-                    - height: 60px
+                    - height: 110px
+                    - width: 180px
                     - padding: 8px
                     - background: rgba(255, 255, 255, 0.2) !important;
                     - backdrop-filter: blur(10px);
