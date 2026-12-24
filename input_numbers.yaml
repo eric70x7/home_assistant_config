@@ -82,7 +82,14 @@ family_room_tv_volume_knob:
 boost_minutes:
   name: Boost Duration
   unit_of_measurement: 'min'
-  min: 5
+  min: 3
   max: 20
-  step: 5
+  step: 1
   initial: 15
+
+boost_setpoint:
+  name: Boost Setpoint
+  unit_of_measurement: '°F'
+  min: 62
+  max: 67
+  step: 1

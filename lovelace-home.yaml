@@ -900,7 +900,6 @@ views:
                   action: toggle
 
       # ---------------- Setpoints ----------------
-      # ---------------- Setpoints ----------------
       - type: grid
         cards:
           - type: heading
@@ -918,6 +917,31 @@ views:
                 name: Precool Temp
               - entity: input_number.boost_minutes
                 name: Heat Boost Duration
+              - entity: input_number.boost_setpoint
+                name: Boost Setpoint
+
+      # ---------------- Sensor comparison ----------------
+      - type: grid
+        cards:
+          - type: heading
+            heading: Thermostat vs GW3000B (24h)
+            heading_style: title
+          - type: history-graph
+            title: Upstairs
+            hours_to_show: 24
+            entities:
+              - entity: sensor.trane_upstairs_indicated_temp
+                name: Trane sensor
+              - entity: sensor.ambient_temp_1
+                name: GW3000B
+          - type: history-graph
+            title: Downstairs
+            hours_to_show: 24
+            entities:
+              - entity: sensor.trane_downstairs_indicated_temp
+                name: Trane sensor
+              - entity: sensor.ambient_temp_2
+                name: GW3000B
 
 
   - type: sections
