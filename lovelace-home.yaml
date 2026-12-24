@@ -741,8 +741,8 @@ views:
                     - background: transparent !important;
                     - box-shadow: none;
                   name:
-                    - font-family: Comfortaa
-                    - font-size: 20px
+                    - font-family: JetBrains Mono
+                    - font-size: 24px
                     - font-weight: bold
                     - color: white
                     - justify-self: center
