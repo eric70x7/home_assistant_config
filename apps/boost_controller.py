@@ -74,8 +74,10 @@ class BoostController(hass.Hass):
         self.listen_event(self._tile_event, "boost_controller_tap")
 
         # Also expose cancel/extend as a proper HA service for scripts
-        self.register_service("boost_controller", "start")
-        self.register_service("boost_controller", "cancel")
+        self.register_service(
+            "boost_controller/start", self.start_boost)
+        self.register_service(
+            "boost_controller/cancel", self.cancel_boost)
         self.log("BoostController initialized: "
                  + ", ".join(f"{z}={v['default_minutes']}m"
                              for z, v in self.zones.items()))
