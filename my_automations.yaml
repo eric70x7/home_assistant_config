@@ -536,7 +536,7 @@
   max: 2
 
 - id: hvac_low_temp_boost
-  alias: "HVAC: low-temp boost (upstairs)"
+  alias: "HVAC: low-temp boost"
   description: >-
     Pulse-modulated heating for BOTH zones, triggered by the upstairs
     room sensor (ambient_temp_1). Keeps the true room temperature
