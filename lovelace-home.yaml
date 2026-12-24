@@ -723,8 +723,7 @@ views:
           - type: horizontal-stack
             cards:
               - type: custom:button-card
-                entity: app.boost_upstairs
-                name: Boost Upstairs
+                name: Boost Heat
                 icon: mdi:radiator
                 styles:
                   card:
@@ -741,45 +740,7 @@ views:
                     - color: amber
                 tap_action:
                   action: call-service
-                  service: script.boost_upstairs
-                hold_action:
-                  action: call-service
-                  service: boost_controller.cancel
-                  data:
-                    zone: upstairs
-                state:
-                  - value: idle
-                    icon: mdi:fire-off
-                  - operator: default
-                    icon: mdi:fire
-                    styles:
-                      icon:
-                        - color: tomato
-              - type: custom:button-card
-                entity: app.boost_downstairs
-                name: Boost Downstairs
-                icon: mdi:radiator
-                styles:
-                  card:
-                    - height: 60px
-                    - padding: 8px
-                    - background: rgba(255, 255, 255, 0.2) !important;
-                    - backdrop-filter: blur(10px);
-                    - box-shadow: var(--ha-card-box-shadow);
-                  name:
-                    - font-family: Comfortaa
-                    - font-size: 12px
-                    - color: white
-                  icon:
-                    - color: amber
-                tap_action:
-                  action: call-service
-                  service: script.boost_downstairs
-                hold_action:
-                  action: call-service
-                  service: boost_controller.cancel
-                  data:
-                    zone: downstairs
+                  service: script.boost_heat
                 state:
                   - value: idle
                     icon: mdi:fire-off

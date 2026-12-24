@@ -71,32 +71,28 @@ fire_tv_decoder_audio_handshake_reset:
   mode: single
   icon: mdi:undo
 
-boost_upstairs:
-  alias: Boost Upstairs Heat
+boost_heat:
+  alias: Boost Heat
   sequence:
   - event: boost_controller_tap
     event_data:
       zone: upstairs
       action: toggle
-      minutes: "{{ states('input_number.boost_upstairs_minutes') | int }}"
-
-boost_downstairs:
-  alias: Boost Downstairs Heat
-  sequence:
+      minutes: "{{ states('input_number.boost_minutes') | int }}"
   - event: boost_controller_tap
     event_data:
       zone: downstairs
       action: toggle
-      minutes: "{{ states('input_number.boost_downstairs_minutes') | int }}"
+      minutes: "{{ states('input_number.boost_minutes') | int }}"
 
 boost_cancel:
   alias: Cancel Heat Boost
-  fields:
-    zone:
-      description: Zone whose boost to cancel (upstairs or downstairs)
-      example: upstairs
   sequence:
   - event: boost_controller_tap
     event_data:
-      zone: "{{ zone }}"
+      zone: upstairs
+      action: cancel
+  - event: boost_controller_tap
+    event_data:
+      zone: downstairs
       action: cancel
