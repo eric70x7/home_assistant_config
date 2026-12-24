@@ -85,6 +85,17 @@
   - name: Center Volume
     state: >
       {{ state_attr('media_player.xantech_dax88_center', 'volume_level') | float(0) | round(2) }}
+  # Traeger Joeker grill
+  - name: Joeker Grill Temperature
+    unit_of_measurement: '°F'
+    state_class: measurement
+    state: >-
+      {{ state_attr('climate.backyard_traeger_682719a447b6_climate', 'current_temperature') }}
+  - name: Joeker Probe P0 Temperature
+    unit_of_measurement: '°F'
+    state_class: measurement
+    state: >-
+      {{ state_attr('climate.682719a447b6_probe_p0', 'current_temperature') }}
   - name: Front Volume
     state: >
       {{ state_attr('media_player.xantech_dax88_front', 'volume_level') | float(0) | round(2) }}
