@@ -96,3 +96,14 @@ boost_cancel:
     event_data:
       zone: downstairs
       action: cancel
+
+boost_cycle_duration:
+  alias: Cycle Boost Duration
+  sequence:
+  - service: input_number.set_value
+    target:
+      entity_id: input_number.boost_minutes
+    data:
+      value: >
+        {% set cur = states('input_number.boost_minutes') | int(default=15) %}
+        {{ {10: 15, 15: 20, 20: 30, 30: 45, 45: 10}.get(cur, 15) }}

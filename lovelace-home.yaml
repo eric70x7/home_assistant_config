@@ -723,7 +723,8 @@ views:
           - type: horizontal-stack
             cards:
               - type: custom:button-card
-                name: Boost Heat
+                name: >-
+                  [[[ return 'Boost ' + (states['input_number.boost_minutes']?.state || '?') + 'm' ]]]
                 icon: mdi:radiator
                 styles:
                   card:
@@ -739,6 +740,9 @@ views:
                   icon:
                     - color: amber
                 tap_action:
+                  action: call-service
+                  service: script.boost_cycle_duration
+                double_tap_action:
                   action: call-service
                   service: script.boost_heat
                 hold_action:
