@@ -168,7 +168,11 @@ class BoostController(hass.Hass):
 
         # Fresh timer for every begin/extend
         if z["timer"]:
-            self.cancel_timer(z["timer"])
+            try:
+                if self.timer_running(z["timer"]):
+                    self.cancel_timer(z["timer"])
+            except Exception:
+                pass
         z["timer"] = self.run_in(
             lambda kw: self._finish_boost(zone), minutes * 60)
         if z["tick_timer"]:
@@ -223,7 +227,8 @@ class BoostController(hass.Hass):
         for key in ("timer", "tick_timer"):
             if z[key]:
                 try:
-                    self.cancel_timer(z[key])
+                    if self.timer_running(z[key]):
+                        self.cancel_timer(z[key])
                 except Exception:
                     pass
                 z[key] = None
@@ -269,7 +274,11 @@ class BoostController(hass.Hass):
     def _schedule_restore(self, zone, seconds):
         z = self.zones[zone]
         if z["timer"]:
-            self.cancel_timer(z["timer"])
+            try:
+                if self.timer_running(z["timer"]):
+                    self.cancel_timer(z["timer"])
+            except Exception:
+                pass
         z["timer"] = self.run_in(lambda kw: self._finish_boost(zone), seconds)
 
     # ------------------------------------------------------------------
