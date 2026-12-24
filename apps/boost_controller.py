@@ -113,10 +113,6 @@ class BoostController(hass.Hass):
             self._finish_boost(zone, cancelled=True)
         elif action == "extend":
             self._begin_boost(zone, minutes, extend=True)
-        elif action == "start":
-            if self.zones[zone]["state"]:
-                self._finish_boost(zone, cancelled=True)
-            self._begin_boost(zone, minutes)
         else:  # toggle
             if self.zones[zone]["state"]:
                 self._finish_boost(zone, cancelled=True)
