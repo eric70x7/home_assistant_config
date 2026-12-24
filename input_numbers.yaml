@@ -86,3 +86,10 @@ boost_minutes:
   max: 20
   step: 5
   initial: 15
+
+boost_setpoint:
+  name: Boost Setpoint
+  unit_of_measurement: '°F'
+  min: 62
+  max: 67
+  step: 1

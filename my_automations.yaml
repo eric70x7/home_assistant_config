@@ -534,3 +534,35 @@
         entity_id: script.music_up_next_display
   mode: queued
   max: 2
+
+- id: hvac_low_temp_boost
+  alias: "HVAC: low-temp boost (upstairs)"
+  description: >-
+    Pulse-modulated heating for the upstairs zone. Keeps the true room
+    temperature (ambient_temp_1) skimming above the boost setpoint using
+    short boost pulses. The upstairs Trane thermostat's heat setpoint is
+    parked 2 degF below this as a backstop: if the app or automation
+    stops working, the thermostat's own loop takes over.
+  mode: single
+  max_exceeded: silent
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.ambient_temp_1
+      below: input_number.boost_setpoint
+      for:
+        minutes: 3
+  condition:
+    - condition: state
+      entity_id: climate.upstairs_trane_thermostat
+      state: 'heat'
+    - condition: template
+      value_template: >
+        {{ state_attr('automation.hvac_low_temp_boost', 'last_triggered')
+           is none or
+           now() - state_attr('automation.hvac_low_temp_boost',
+           'last_triggered') > timedelta(minutes=15) }}
+  action:
+    - service: boost_controller.start
+      data:
+        zone: upstairs
+        minutes: 5
