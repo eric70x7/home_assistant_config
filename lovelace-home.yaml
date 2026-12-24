@@ -724,7 +724,13 @@ views:
             cards:
               - type: custom:button-card
                 name: >-
-                  [[[ return 'Boost ' + (states['input_number.boost_minutes']?.state || '?') + 'm' ]]]
+                  [[[
+                    const rem = states['app.boost_upstairs_remaining'];
+                    const idle = !rem || rem.state === 'idle' || rem.state === 'unknown' || rem.state === 'unavailable';
+                    return idle
+                      ? 'Boost ' + (states['input_number.boost_minutes']?.state || '?') + 'm'
+                      : rem.state;
+                  ]]]
                 icon: mdi:radiator
                 styles:
                   card:

@@ -53,6 +53,7 @@ class BoostController(hass.Hass):
                 "default_minutes": default_minutes,
                 "monitor": monitor,
                 "timer": None,       # appdaemon callback handle
+                "tick_timer": None,  # per-minute countdown publisher
                 "state": None,       # dict: original setpoint/mode + meta
             }
 
@@ -169,12 +170,30 @@ class BoostController(hass.Hass):
             self.cancel_timer(z["timer"])
         z["timer"] = self.run_in(
             lambda kw: self._finish_boost(zone), minutes * 60)
+        if z["tick_timer"]:
+            self.cancel_timer(z["tick_timer"])
+        self._publish_running(zone, minutes)
+        z["tick_timer"] = self.run_every(
+            lambda kw: self._tick(zone), self.datetime(), 60)
 
         self._persist(zone)
-        self._publish_running(zone, minutes)
         self.log(f"{zone}: boost started for {minutes} min "
                  f"(was setpoint={z['state']['temperature']}, "
                  f"mode={z['state']['hvac_mode']})")
+
+    def _tick(self, zone):
+        """Per-minute countdown publisher for the dashboard display."""
+        secs = self._seconds_left(zone)
+        if secs <= 0:
+            self._publish_idle(zone)
+            return
+        mins = int(round(secs / 60))
+        self.set_state(
+            f"app.boost_{zone}_remaining",
+            state=f"{mins}m left",
+            attributes={"active": True,
+                        "seconds_left": int(secs),
+                        "expires": self.zones[zone]["state"].get("expires")})
 
     def _finish_boost(self, zone, cancelled=False):
         z = self.zones[zone]
@@ -183,12 +202,13 @@ class BoostController(hass.Hass):
             self._publish_idle(zone)
             return
 
-        if z["timer"]:
-            try:
-                self.cancel_timer(z["timer"])
-            except Exception:
-                pass
-            z["timer"] = None
+        for key in ("timer", "tick_timer"):
+            if z[key]:
+                try:
+                    self.cancel_timer(z[key])
+                except Exception:
+                    pass
+                z[key] = None
 
         climate = z["climate"]
         mode = state["hvac_mode"]
