@@ -754,45 +754,29 @@ views:
                     styles:
                       name:
                         - color: tomato
-              - type: custom:bubble-card
-                card_type: button
-                button_type: name
+              - type: custom:button-card
                 name: '🚀'
                 show_icon: false
-                show_name: true
-                button_action:
-                  tap_action:
-                    action: call-service
-                    service: script.boost_cycle_duration
-                  double_tap_action:
-                    action: call-service
-                    service: script.boost_heat
-                  hold_action:
-                    action: call-service
-                    service: script.boost_cancel
-                styles: |-
-                  .bubble-icon-container, .bubble-state-container {
-                    display: none;
-                  }
-                  .bubble-name-container {
-                    position: absolute;
-                    left: 0 !important;
-                    right: 0 !important;
-                    top: 0 !important;
-                    bottom: 0 !important;
-                    width: 100% !important;
-                    transform: none !important;
-                    margin: 0 !important;
-                    display: flex !important;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 42px !important;
-                  }
-                  .bubble-name-container, .bubble-name-container * {
-                    font-size: 42px !important;
-                    line-height: 1;
-                    pointer-events: none;
-                  }
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 8px
+                    - background: rgba(255, 255, 255, 0.2) !important;
+                    - backdrop-filter: blur(10px);
+                    - box-shadow: var(--ha-card-box-shadow);
+                  name:
+                    - font-size: 42px
+                    - line-height: 1
+                    - color: white
+                tap_action:
+                  action: call-service
+                  service: script.boost_cycle_duration
+                double_tap_action:
+                  action: call-service
+                  service: script.boost_heat
+                hold_action:
+                  action: call-service
+                  service: script.boost_cancel
                 state:
                   - value: idle
                     icon: mdi:fire-off
