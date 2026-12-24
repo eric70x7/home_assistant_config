@@ -730,7 +730,9 @@ views:
                       return String(rem.state);
                     }
                     const cfg = states['input_number.boost_minutes'];
-                    return cfg ? cfg.state + 'm' : '';
+                    if (!cfg) return '';
+                    const mins = Math.round(parseFloat(cfg.state));
+                    return mins + ':' + String(Math.round((parseFloat(cfg.state) - mins) * 60)).padStart(2, '0');
                   ]]]
                 styles:
                   card:
@@ -753,8 +755,7 @@ views:
                       name:
                         - color: tomato
               - type: custom:button-card
-                name: >-
-                  [[[ return 'Boost ' + (states['input_number.boost_minutes']?.state || '?') + 'm' ]]]
+                name: Boost
                 icon: mdi:radiator
                 styles:
                   card:
