@@ -557,9 +557,9 @@
       state: 'heat'
     - condition: template
       value_template: >
-        {{ state_attr('automation.hvac_low_temp_boost', 'last_triggered')
+        {{ state_attr('automation.hvac_low_temp_boost_upstairs', 'last_triggered')
            is none or
-           now() - state_attr('automation.hvac_low_temp_boost',
+           now() - state_attr('automation.hvac_low_temp_boost_upstairs',
            'last_triggered') > timedelta(minutes=15) }}
   action:
     - service: boost_controller.start
