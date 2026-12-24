@@ -253,6 +253,7 @@
     turn_off: []
     set_level: []
 
+- sensor:
   # Raw thermostat sensor indications, for Trane-vs-GW3000B comparison
   # graphs (history-graph renders climate setpoints too; these expose
   # only current_temperature)
