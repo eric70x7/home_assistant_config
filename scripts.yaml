@@ -106,4 +106,4 @@ boost_cycle_duration:
     data:
       value: >
         {% set cur = states('input_number.boost_minutes') | int(default=15) %}
-        {{ {10: 15, 15: 20, 20: 30, 30: 45, 45: 10}.get(cur, 15) }}
+        {{ {5: 10, 10: 15, 15: 20, 20: 5}.get(cur, 15) }}
