@@ -538,11 +538,12 @@
 - id: hvac_low_temp_boost
   alias: "HVAC: low-temp boost (upstairs)"
   description: >-
-    Pulse-modulated heating for the upstairs zone. Keeps the true room
-    temperature (ambient_temp_1) skimming above the boost setpoint using
-    short boost pulses. The upstairs Trane thermostat's heat setpoint is
-    parked 2 degF below this as a backstop: if the app or automation
-    stops working, the thermostat's own loop takes over.
+    Pulse-modulated heating for BOTH zones, triggered by the upstairs
+    room sensor (ambient_temp_1). Keeps the true room temperature
+    skimming above the boost setpoint using short boost pulses. Both
+    Trane heat setpoints are parked 2 degF below as backstops: if the
+    app or automation stops working, the thermostats' own loops take
+    over.
   mode: single
   max_exceeded: silent
   trigger:
@@ -565,6 +566,11 @@
     - event: boost_controller_tap
       event_data:
         zone: upstairs
+        minutes: 5
+        action: start
+    - event: boost_controller_tap
+      event_data:
+        zone: downstairs
         minutes: 5
         action: start
 
