@@ -757,7 +757,7 @@ views:
               - type: custom:bubble-card
                 card_type: button
                 button_type: name
-                name: '🔥'
+                name: '🚀'
                 show_icon: false
                 show_name: true
                 button_action:
