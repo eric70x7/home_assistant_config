@@ -811,6 +811,13 @@ views:
                 show_controls: true
                 control:
                   slider: true
+                card_mod:
+                  style: |
+                    ha-card {
+                      width: 180px;
+                      background: transparent !important;
+                      box-shadow: none;
+                    }
               - type: custom:mushroom-number-card
                 entity: input_number.boost_setpoint_downstairs
                 name: Downstairs
@@ -819,6 +826,13 @@ views:
                 show_controls: true
                 control:
                   slider: true
+                card_mod:
+                  style: |
+                    ha-card {
+                      width: 180px;
+                      background: transparent !important;
+                      box-shadow: none;
+                    }
           - type: horizontal-stack
             cards:
               - type: custom:bubble-card
