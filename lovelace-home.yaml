@@ -721,6 +721,13 @@ views:
                   action: navigate
                   navigation_path: /jones-home/control#downstairs_thermostat
           - type: horizontal-stack
+            visibility:
+              - condition: state
+                entity_id: climate.upstairs_trane_thermostat
+                state: heat
+              - condition: state
+                entity_id: climate.downstairs_trane_thermostat
+                state: heat
             cards:
               - type: custom:button-card
                 name: >-
@@ -787,6 +794,45 @@ views:
                     styles:
                       icon:
                         - color: tomato
+          - type: horizontal-stack
+            visibility:
+              - condition: state
+                entity_id: climate.upstairs_trane_thermostat
+                state: heat
+              - condition: state
+                entity_id: climate.downstairs_trane_thermostat
+                state: heat
+            cards:
+              - type: custom:mushroom-number-card
+                entity: input_number.boost_setpoint
+                name: Upstairs
+                layout: vertical
+                show_name: true
+                show_controls: true
+                control:
+                  slider: true
+                card_mod:
+                  style: |
+                    ha-card {
+                      width: 180px;
+                      background: transparent !important;
+                      box-shadow: none;
+                    }
+              - type: custom:mushroom-number-card
+                entity: input_number.boost_setpoint_downstairs
+                name: Downstairs
+                layout: vertical
+                show_name: true
+                show_controls: true
+                control:
+                  slider: true
+                card_mod:
+                  style: |
+                    ha-card {
+                      width: 180px;
+                      background: transparent !important;
+                      box-shadow: none;
+                    }
           - type: horizontal-stack
             cards:
               - type: custom:bubble-card
@@ -917,8 +963,6 @@ views:
                 name: Precool Temp
               - entity: input_number.boost_minutes
                 name: Heat Boost Duration
-              - entity: input_number.boost_setpoint
-                name: Boost Setpoint
 
       # ---------------- Sensor comparison ----------------
       - type: grid

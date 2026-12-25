@@ -88,7 +88,14 @@ boost_minutes:
   initial: 15
 
 boost_setpoint:
-  name: Boost Setpoint
+  name: Boost Setpoint Upstairs
+  unit_of_measurement: '°F'
+  min: 62
+  max: 67
+  step: 1
+
+boost_setpoint_downstairs:
+  name: Boost Setpoint Downstairs
   unit_of_measurement: '°F'
   min: 62
   max: 67
