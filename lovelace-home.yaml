@@ -789,6 +789,24 @@ views:
                         - color: tomato
           - type: horizontal-stack
             cards:
+              - type: custom:mushroom-number-card
+                entity: input_number.boost_setpoint
+                name: Upstairs
+                layout: vertical
+                show_name: true
+                show_controls: true
+                control:
+                  slider: true
+              - type: custom:mushroom-number-card
+                entity: input_number.boost_setpoint_downstairs
+                name: Downstairs
+                layout: vertical
+                show_name: true
+                show_controls: true
+                control:
+                  slider: true
+          - type: horizontal-stack
+            cards:
               - type: custom:bubble-card
                 card_type: pop-up
                 hash: '#upstairs_thermostat'
@@ -917,8 +935,6 @@ views:
                 name: Precool Temp
               - entity: input_number.boost_minutes
                 name: Heat Boost Duration
-              - entity: input_number.boost_setpoint
-                name: Boost Setpoint
 
       # ---------------- Sensor comparison ----------------
       - type: grid
