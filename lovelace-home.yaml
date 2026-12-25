@@ -721,6 +721,13 @@ views:
                   action: navigate
                   navigation_path: /jones-home/control#downstairs_thermostat
           - type: horizontal-stack
+            visibility:
+              - condition: state
+                entity_id: climate.upstairs_trane_thermostat
+                state: heat
+              - condition: state
+                entity_id: climate.downstairs_trane_thermostat
+                state: heat
             cards:
               - type: custom:button-card
                 name: >-
@@ -788,6 +795,13 @@ views:
                       icon:
                         - color: tomato
           - type: horizontal-stack
+            visibility:
+              - condition: state
+                entity_id: climate.upstairs_trane_thermostat
+                state: heat
+              - condition: state
+                entity_id: climate.downstairs_trane_thermostat
+                state: heat
             cards:
               - type: custom:mushroom-number-card
                 entity: input_number.boost_setpoint
