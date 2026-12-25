@@ -263,11 +263,13 @@
     device_class: temperature
     state_class: measurement
     state: >-
-      {{ state_attr('climate.upstairs_trane_thermostat', 'current_temperature') }}
+      {% set t = state_attr('climate.upstairs_trane_thermostat', 'current_temperature') %}
+      {{ t if t not in [none, '', 0] else none }}
   - name: Trane Downstairs Indicated Temp
     unique_id: trane_downstairs_indicated_temp
     unit_of_measurement: '°F'
     device_class: temperature
     state_class: measurement
     state: >-
-      {{ state_attr('climate.downstairs_trane_thermostat', 'current_temperature') }}
+      {% set t = state_attr('climate.downstairs_trane_thermostat', 'current_temperature') %}
+      {{ t if t not in [none, '', 0] else none }}
