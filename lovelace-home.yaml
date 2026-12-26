@@ -803,47 +803,23 @@ views:
                 entity_id: climate.downstairs_trane_thermostat
                 state: heat
             cards:
-              - type: custom:mushroom-number-card
+              - type: entity
                 entity: input_number.boost_setpoint
                 name: Upstairs
-                layout: vertical
-                show_name: true
-                show_controls: true
-                control:
-                  buttons: true
                 tap_action:
                   action: navigate
                   navigation_path: '#boost_upstairs'
                   haptic: light
-                card_mod:
-                  style: |
-                    ha-card {
-                      width: 180px;
-                      background: transparent !important;
-                      box-shadow: none;
-                    }
-              - type: custom:mushroom-number-card
+              - type: entity
                 entity: input_number.boost_setpoint_downstairs
                 name: Downstairs
-                layout: vertical
-                show_name: true
-                show_controls: true
-                control:
-                  buttons: true
                 tap_action:
                   action: navigate
                   navigation_path: '#boost_downstairs'
                   haptic: light
-                card_mod:
-                  style: |
-                    ha-card {
-                      width: 180px;
-                      background: transparent !important;
-                      box-shadow: none;
-                    }
-          # Boost setpoint pop-ups: large sliders for coarse adjustments.
-          # Opened by tapping the +/- cards above (more-info on a number
-          # entity with a linked bubble pop-up hash).
+          # Boost setpoint pop-ups: dimmer-style adjustment (drag anywhere
+          # on the slider row, like holding a dimmer switch). Opened by
+          # tapping the setpoint cards above.
           - type: custom:bubble-card
             card_type: pop-up
             hash: '#boost_upstairs'
@@ -852,27 +828,20 @@ views:
             icon: mdi:thermometer-plus
             show_close_button: true
             closing_tab_index: 3
-            styles: |
-              ha-card {
-                height: 520px;
-              }
             cards:
-              - type: custom:mushroom-number-card
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
                 entity: input_number.boost_setpoint
                 name: Upstairs Boost Setpoint
-                layout: vertical
-                show_name: true
-                show_controls: true
-                control:
-                  slider: true
-                card_mod:
-                  style: |
-                    ha-card {
-                      width: 100%;
-                      max-width: 400px;
-                      margin: 0 auto;
-                      --mush-control-height: 56px;
-                    }
+                icon: mdi:thermometer-plus
+                show_icon: true
+                show_state: true
+                state_content: state
+                use_accent_color: false
+                sub_button: []
+                grid_options:
+                  columns: full
           - type: custom:bubble-card
             card_type: pop-up
             hash: '#boost_downstairs'
@@ -881,27 +850,20 @@ views:
             icon: mdi:thermometer-plus
             show_close_button: true
             closing_tab_index: 3
-            styles: |
-              ha-card {
-                height: 520px;
-              }
             cards:
-              - type: custom:mushroom-number-card
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
                 entity: input_number.boost_setpoint_downstairs
                 name: Downstairs Boost Setpoint
-                layout: vertical
-                show_name: true
-                show_controls: true
-                control:
-                  slider: true
-                card_mod:
-                  style: |
-                    ha-card {
-                      width: 100%;
-                      max-width: 400px;
-                      margin: 0 auto;
-                      --mush-control-height: 56px;
-                    }
+                icon: mdi:thermometer-plus
+                show_icon: true
+                show_state: true
+                state_content: state
+                use_accent_color: false
+                sub_button: []
+                grid_options:
+                  columns: full
           - type: horizontal-stack
             cards:
               - type: custom:bubble-card
