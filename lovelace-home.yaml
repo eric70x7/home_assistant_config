@@ -800,18 +800,18 @@ views:
                 entity_id: climate.downstairs_trane_thermostat
                 state: heat
             cards:
-              - type: entity
+              - type: custom:mushroom-entity-card
                 entity: input_number.boost_setpoint
                 name: Upstairs Setpoint
-                show_icon: false
+                icon_type: none
                 tap_action:
                   action: navigate
                   navigation_path: '#boost_upstairs'
                   haptic: light
-              - type: entity
+              - type: custom:mushroom-entity-card
                 entity: input_number.boost_setpoint_downstairs
                 name: Downstairs Setpoint
-                show_icon: false
+                icon_type: none
                 tap_action:
                   action: navigate
                   navigation_path: '#boost_downstairs'
