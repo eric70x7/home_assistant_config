@@ -721,6 +721,100 @@ views:
                   action: navigate
                   navigation_path: /jones-home/control#downstairs_thermostat
           - type: horizontal-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#upstairs_thermostat'
+                button_type: name
+                name: Upstairs Thermostat
+                icon: mdi:thermostat
+                sub_button:
+                  main:
+                    - entity: climate.upstairs_trane_thermostat
+                      show_attribute: false
+                      show_icon: false
+                      show_background: false
+                      show_state: true
+                  bottom: []
+                cards:
+                  - type: thermostat
+                    entity: climate.upstairs_trane_thermostat
+                    show_current_as_primary: true
+                    features:
+                      - style: icons
+                        type: climate-hvac-modes
+                      - style: dropdown
+                        type: climate-fan-modes
+                    grid_options:
+                      columns: 12
+                      rows: auto
+                  - type: custom:weather-card
+                    entity: weather.pirateweather
+                    current: true
+                    hourly_forecast: true
+                    grid_options:
+                      columns: 12
+                      rows: auto
+              - type: custom:bubble-card
+                card_type: pop-up
+                hash: '#downstairs_thermostat'
+                button_type: name
+                name: Downstairs Thermostat
+                icon: mdi:thermostat
+                sub_button:
+                  main:
+                    - entity: climate.downstairs_trane_thermostat
+                      show_attribute: false
+                      show_icon: false
+                      show_background: false
+                      show_state: true
+                  bottom: []
+                cards:
+                  - type: thermostat
+                    entity: climate.downstairs_trane_thermostat
+                    show_current_as_primary: true
+                    features:
+                      - style: icons
+                        type: climate-hvac-modes
+                      - style: dropdown
+                        type: climate-fan-modes
+                    grid_options:
+                      columns: 12
+                      rows: auto
+                  - type: custom:weather-card
+                    entity: weather.pirateweather
+                    current: true
+                    hourly_forecast: true
+                    grid_options:
+                      columns: 12
+                      rows: auto
+          - type: heading
+            heading: Boost
+            heading_style: title
+          - type: horizontal-stack
+            visibility:
+              - condition: state
+                entity_id: climate.upstairs_trane_thermostat
+                state: heat
+              - condition: state
+                entity_id: climate.downstairs_trane_thermostat
+                state: heat
+            cards:
+              - type: entity
+                entity: input_number.boost_setpoint
+                name: Upstairs Setpoint
+                tap_action:
+                  action: navigate
+                  navigation_path: '#boost_upstairs'
+                  haptic: light
+              - type: entity
+                entity: input_number.boost_setpoint_downstairs
+                name: Downstairs Setpoint
+                tap_action:
+                  action: navigate
+                  navigation_path: '#boost_downstairs'
+                  haptic: light
+          - type: horizontal-stack
             visibility:
               - condition: state
                 entity_id: climate.upstairs_trane_thermostat
@@ -794,29 +888,6 @@ views:
                     styles:
                       icon:
                         - color: tomato
-          - type: horizontal-stack
-            visibility:
-              - condition: state
-                entity_id: climate.upstairs_trane_thermostat
-                state: heat
-              - condition: state
-                entity_id: climate.downstairs_trane_thermostat
-                state: heat
-            cards:
-              - type: entity
-                entity: input_number.boost_setpoint
-                name: Upstairs Setpoint
-                tap_action:
-                  action: navigate
-                  navigation_path: '#boost_upstairs'
-                  haptic: light
-              - type: entity
-                entity: input_number.boost_setpoint_downstairs
-                name: Downstairs Setpoint
-                tap_action:
-                  action: navigate
-                  navigation_path: '#boost_downstairs'
-                  haptic: light
           # Boost setpoint pop-ups: dimmer-style adjustment (drag anywhere
           # on the slider row, like holding a dimmer switch). Opened by
           # tapping the setpoint cards above.
@@ -860,74 +931,6 @@ views:
                 sub_button: []
                 grid_options:
                   columns: full
-          - type: horizontal-stack
-            cards:
-              - type: custom:bubble-card
-                card_type: pop-up
-                hash: '#upstairs_thermostat'
-                button_type: name
-                name: Upstairs Thermostat
-                icon: mdi:thermostat
-                sub_button:
-                  main:
-                    - entity: climate.upstairs_trane_thermostat
-                      show_attribute: false
-                      show_icon: false
-                      show_background: false
-                      show_state: true
-                  bottom: []
-                cards:
-                  - type: thermostat
-                    entity: climate.upstairs_trane_thermostat
-                    show_current_as_primary: true
-                    features:
-                      - style: icons
-                        type: climate-hvac-modes
-                      - style: dropdown
-                        type: climate-fan-modes
-                    grid_options:
-                      columns: 12
-                      rows: auto
-                  - type: custom:weather-card
-                    entity: weather.pirateweather
-                    current: true
-                    hourly_forecast: true
-                    grid_options:
-                      columns: 12
-                      rows: auto
-              - type: custom:bubble-card
-                card_type: pop-up
-                hash: '#downstairs_thermostat'
-                button_type: name
-                name: Downstairs Thermostat
-                icon: mdi:thermostat
-                sub_button:
-                  main:
-                    - entity: climate.downstairs_trane_thermostat
-                      show_attribute: false
-                      show_icon: false
-                      show_background: false
-                      show_state: true
-                  bottom: []
-                cards:
-                  - type: thermostat
-                    entity: climate.downstairs_trane_thermostat
-                    show_current_as_primary: true
-                    features:
-                      - style: icons
-                        type: climate-hvac-modes
-                      - style: dropdown
-                        type: climate-fan-modes
-                    grid_options:
-                      columns: 12
-                      rows: auto
-                  - type: custom:weather-card
-                    entity: weather.pirateweather
-                    current: true
-                    hourly_forecast: true
-                    grid_options:
-                      columns: 12
-                      rows: auto
           - type: heading
             heading: Fans
             heading_style: title
