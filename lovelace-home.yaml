@@ -789,7 +789,7 @@ views:
                       columns: 12
                       rows: auto
           - type: heading
-            heading: Boost
+            heading: Heat Boost
             heading_style: title
           - type: horizontal-stack
             visibility:
@@ -803,6 +803,7 @@ views:
               - type: entity
                 entity: input_number.boost_setpoint
                 name: Upstairs Setpoint
+                show_icon: false
                 tap_action:
                   action: navigate
                   navigation_path: '#boost_upstairs'
@@ -810,6 +811,7 @@ views:
               - type: entity
                 entity: input_number.boost_setpoint_downstairs
                 name: Downstairs Setpoint
+                show_icon: false
                 tap_action:
                   action: navigate
                   navigation_path: '#boost_downstairs'
