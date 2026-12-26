@@ -75,6 +75,15 @@ class BoostController(hass.Hass):
         self.listen_event(self._tile_event, "boost_controller_tap")
         self._publish_combined()
 
+        # End a boost as soon as its thermostat stops calling for heat,
+        # whatever caused it (threshold lowered, external automation, ...).
+        # The per-minute countdown should never outlive the call it tracks.
+        for zone, z in self.zones.items():
+            self.listen_state(
+                self._hvac_action_change,
+                z["climate"], attribute="hvac_action",
+                zone=zone)
+
         # Also expose cancel/extend as a proper HA service for scripts
         self.register_service(
             "boost_controller/start", self.start_boost)
@@ -206,6 +215,16 @@ class BoostController(hass.Hass):
             attributes={"active": True,
                         "seconds_left": secs,
                         "unit_of_measurement": None})
+
+    def _hvac_action_change(self, entity, attribute, old, new, kwargs):
+        """End the boost if the thermostat stops actively heating."""
+        zone = kwargs["zone"]
+        if new in ("idle", "off", "cooling", None, "unknown", "unavailable"):
+            z = self.zones[zone]
+            if z["state"]:
+                self.log(f"{zone}: hvac_action {old} -> {new}; "
+                         "ending boost early")
+                self._finish_boost(zone)
 
     def _tick(self, zone):
         """Per-second countdown publisher for the dashboard display."""
