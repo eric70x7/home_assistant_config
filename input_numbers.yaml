@@ -83,20 +83,20 @@ boost_minutes:
   name: Boost Duration
   unit_of_measurement: 'min'
   min: 3
-  max: 20
+  max: 10
   step: 1
-  initial: 15
+  initial: 5
 
 boost_setpoint:
   name: Boost Setpoint Upstairs
   unit_of_measurement: '°F'
-  min: 62
-  max: 67
+  min: 60
+  max: 70
   step: 1
 
 boost_setpoint_downstairs:
   name: Boost Setpoint Downstairs
   unit_of_measurement: '°F'
-  min: 62
-  max: 67
+  min: 60
+  max: 70
   step: 1
