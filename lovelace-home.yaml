@@ -805,14 +805,14 @@ views:
             cards:
               - type: entity
                 entity: input_number.boost_setpoint
-                name: Upstairs
+                name: Upstairs Setpoint
                 tap_action:
                   action: navigate
                   navigation_path: '#boost_upstairs'
                   haptic: light
               - type: entity
                 entity: input_number.boost_setpoint_downstairs
-                name: Downstairs
+                name: Downstairs Setpoint
                 tap_action:
                   action: navigate
                   navigation_path: '#boost_downstairs'
@@ -825,7 +825,6 @@ views:
             hash: '#boost_upstairs'
             button_type: name
             name: Upstairs Boost Setpoint
-            icon: mdi:thermometer-plus
             show_close_button: true
             closing_tab_index: 3
             cards:
@@ -834,8 +833,7 @@ views:
                 button_type: slider
                 entity: input_number.boost_setpoint
                 name: Upstairs Boost Setpoint
-                icon: mdi:thermometer-plus
-                show_icon: true
+                show_icon: false
                 show_state: true
                 state_content: state
                 use_accent_color: false
@@ -847,7 +845,6 @@ views:
             hash: '#boost_downstairs'
             button_type: name
             name: Downstairs Boost Setpoint
-            icon: mdi:thermometer-plus
             show_close_button: true
             closing_tab_index: 3
             cards:
@@ -856,8 +853,7 @@ views:
                 button_type: slider
                 entity: input_number.boost_setpoint_downstairs
                 name: Downstairs Boost Setpoint
-                icon: mdi:thermometer-plus
-                show_icon: true
+                show_icon: false
                 show_state: true
                 state_content: state
                 use_accent_color: false
