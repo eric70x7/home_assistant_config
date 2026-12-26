@@ -547,17 +547,28 @@
   max_exceeded: silent
   trigger:
     - platform: numeric_state
+      id: temp_below
       entity_id: sensor.ambient_temp_1
       below: input_number.boost_setpoint
       for:
         minutes: 3
+    - platform: state
+      id: setpoint_raised
+      entity_id: input_number.boost_setpoint
   condition:
     - condition: state
       entity_id: climate.upstairs_trane_thermostat
       state: 'heat'
     - condition: template
       value_template: >
-        {{ this.attributes.last_triggered is none or
+        {{ states('sensor.ambient_temp_1') | float(none) is not none and
+           states('input_number.boost_setpoint') | float(none) is not none and
+           (states('sensor.ambient_temp_1') | float) <
+           (states('input_number.boost_setpoint') | float) }}
+    - condition: template
+      value_template: >
+        {{ trigger.id == 'setpoint_raised' or
+           this.attributes.last_triggered is none or
            now() - this.attributes.last_triggered > timedelta(minutes=15) }}
   action:
     - event: boost_controller_tap
@@ -581,10 +592,14 @@
   max_exceeded: silent
   trigger:
     - platform: numeric_state
+      id: temp_below
       entity_id: sensor.ambient_temp_2
       below: input_number.boost_setpoint_downstairs
       for:
         minutes: 3
+    - platform: state
+      id: setpoint_raised
+      entity_id: input_number.boost_setpoint_downstairs
   condition:
     - condition: state
       entity_id: climate.downstairs_trane_thermostat
@@ -597,7 +612,8 @@
            (states('input_number.boost_setpoint_downstairs') | float) + 1 }}
     - condition: template
       value_template: >
-        {{ this.attributes.last_triggered is none or
+        {{ trigger.id == 'setpoint_raised' or
+           this.attributes.last_triggered is none or
            now() - this.attributes.last_triggered > timedelta(minutes=15) }}
   action:
     - event: boost_controller_tap
