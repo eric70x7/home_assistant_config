@@ -1,9 +1,11 @@
 # ============================================================================
 # lovelace-home.yaml — Jones Home dashboard (YAML mode)
 #
-# Three views:
+# Five views:
 #   1. Home            - everyday control (matches Eric's default page)
-#   2. Climate Control - thermostat tiles w/ pop-ups, ceiling fans, setpoints
+#   2. Climate Control - thermostat tiles w/ pop-ups, heat boost
+#   3. Fan Control    - ceiling fan sliders
+#   4. Setpoints      - temperature / boost duration inputs
 #   3. Climate Data    - weather, room temperatures, 24h history, humidity
 #
 # Registered via the `lovelace: dashboards: jones-home:` block in
@@ -933,70 +935,6 @@ views:
                 sub_button: []
                 grid_options:
                   columns: full
-          - type: heading
-            heading: Fans
-            heading_style: title
-          - square: false
-            type: grid
-            columns: 1
-            cards:
-              - type: custom:bubble-card
-                card_type: button
-                button_type: slider
-                sub_button:
-                  main: []
-                  bottom: []
-                entity: fan.my_room_tv_room_ceiling_fan
-                tap_action:
-                  action: toggle
-              - type: custom:bubble-card
-                card_type: button
-                button_type: slider
-                sub_button:
-                  main: []
-                  bottom: []
-                entity: fan.my_room_master_ceiling_fan
-                tap_action:
-                  action: toggle
-              - type: custom:bubble-card
-                card_type: button
-                button_type: slider
-                sub_button:
-                  main: []
-                  bottom: []
-                entity: fan.my_room_neils_room_ceiling_fan
-                tap_action:
-                  action: toggle
-              - type: custom:bubble-card
-                card_type: button
-                button_type: slider
-                sub_button:
-                  main: []
-                  bottom: []
-                entity: fan.my_room_beccas_room_ceiling_fan
-                tap_action:
-                  action: toggle
-
-      # ---------------- Setpoints ----------------
-      - type: grid
-        cards:
-          - type: heading
-            heading: Setpoints
-            heading_style: title
-          - type: entities
-            entities:
-              - entity: input_number.target_temp
-                name: House Target Temp
-              - entity: input_number.wake_temp
-                name: Wake Temp
-              - entity: input_number.sleep_temp
-                name: Sleep Temp
-              - entity: input_number.precool_temp
-                name: Precool Temp
-              - entity: input_number.boost_minutes
-                name: Heat Boost Duration Upstairs
-              - entity: input_number.boost_minutes_downstairs
-                name: Heat Boost Duration Downstairs
 
       # ---------------- Sensor comparison ----------------
       - type: grid
@@ -1251,3 +1189,353 @@ views:
                 name: Downstairs
               - entity: sensor.ambient_humidity
                 name: Backyard
+
+  - type: sections
+    title: Fan Control
+    max_columns: 4
+    icon: mdi:fan
+    path: fans
+    sections:
+      - type: grid
+        cards:
+          - type: horizontal-stack
+            grid_options:
+              columns: full
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '🏠'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-home/home
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '🌳'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-outside/outside
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '⚡'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-energy/energy-data
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '▶️'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-media/media
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+          - type: heading
+            heading: Fans
+            heading_style: title
+          - square: false
+            type: grid
+            columns: 1
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                sub_button:
+                  main: []
+                  bottom: []
+                entity: fan.my_room_tv_room_ceiling_fan
+                tap_action:
+                  action: toggle
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                sub_button:
+                  main: []
+                  bottom: []
+                entity: fan.my_room_master_ceiling_fan
+                tap_action:
+                  action: toggle
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                sub_button:
+                  main: []
+                  bottom: []
+                entity: fan.my_room_neils_room_ceiling_fan
+                tap_action:
+                  action: toggle
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                sub_button:
+                  main: []
+                  bottom: []
+                entity: fan.my_room_beccas_room_ceiling_fan
+                tap_action:
+                  action: toggle
+
+  - type: sections
+    title: Setpoints
+    max_columns: 4
+    icon: mdi:tune-vertical
+    path: setpoints
+    sections:
+      - type: grid
+        cards:
+          - type: horizontal-stack
+            grid_options:
+              columns: full
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '🏠'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-home/home
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '🌳'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-outside/outside
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '⚡'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-energy/energy-data
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+              - type: custom:bubble-card
+                card_type: button
+                button_type: name
+                name: '▶️'
+                show_icon: false
+                show_name: true
+                button_action:
+                  tap_action:
+                    action: navigate
+                    navigation_path: /jones-media/media
+                styles: |-
+                  .bubble-icon-container, .bubble-state-container {
+                    display: none;
+                  }
+                  .bubble-name-container {
+                    position: absolute;
+                    left: 0 !important;
+                    right: 0 !important;
+                    top: 0 !important;
+                    bottom: 0 !important;
+                    width: 100% !important;
+                    transform: none !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 42px !important;
+                  }
+                  .bubble-name-container, .bubble-name-container * {
+                    font-size: 42px !important;
+                    line-height: 1;
+                    pointer-events: none;
+                  }
+          - type: heading
+            heading: Setpoints
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: input_number.target_temp
+                name: House Target Temp
+              - entity: input_number.wake_temp
+                name: Wake Temp
+              - entity: input_number.sleep_temp
+                name: Sleep Temp
+              - entity: input_number.precool_temp
+                name: Precool Temp
+              - entity: input_number.boost_minutes
+                name: Heat Boost Duration Upstairs
+              - entity: input_number.boost_minutes_downstairs
+                name: Heat Boost Duration Downstairs
