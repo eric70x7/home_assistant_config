@@ -50,3 +50,5 @@ hvac_boost:
   class: BoostController
   upstairs_monitor: sensor.ambient_temp_1
   downstairs_monitor: sensor.ambient_temp_2
+  upstairs_minutes: 5
+  downstairs_minutes: 3

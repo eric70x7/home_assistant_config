@@ -83,7 +83,7 @@ boost_heat:
     event_data:
       zone: downstairs
       action: toggle
-      minutes: "{{ states('input_number.boost_minutes') | int }}"
+      minutes: "{{ states('input_number.boost_minutes_downstairs') | int }}"
 
 boost_cancel:
   alias: Cancel Heat Boost

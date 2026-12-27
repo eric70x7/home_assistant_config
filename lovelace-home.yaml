@@ -994,7 +994,9 @@ views:
               - entity: input_number.precool_temp
                 name: Precool Temp
               - entity: input_number.boost_minutes
-                name: Heat Boost Duration
+                name: Heat Boost Duration Upstairs
+              - entity: input_number.boost_minutes_downstairs
+                name: Heat Boost Duration Downstairs
 
       # ---------------- Sensor comparison ----------------
       - type: grid

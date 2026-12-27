@@ -80,12 +80,20 @@ family_room_tv_volume_knob:
   step: 0.05263157894736842
 
 boost_minutes:
-  name: Boost Duration
+  name: Boost Duration Upstairs
   unit_of_measurement: 'min'
   min: 3
   max: 10
   step: 1
   initial: 5
+
+boost_minutes_downstairs:
+  name: Boost Duration Downstairs
+  unit_of_measurement: 'min'
+  min: 3
+  max: 10
+  step: 1
+  initial: 3
 
 boost_setpoint:
   name: Boost Setpoint Upstairs

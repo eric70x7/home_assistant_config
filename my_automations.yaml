@@ -639,7 +639,7 @@
     - event: boost_controller_tap
       event_data:
         zone: downstairs
-        minutes: 5
+        minutes: 3
         action: start
 
 - id: hvac_boost_backstop_sync
