@@ -956,10 +956,12 @@ views:
                 name: Upstairs
                 show_icon: false
                 show_state: true
-                slider_settings:
-                  orientation: vertical
+                slider:
+                  direction: bottom-top
+                  background: gradient
                   show_track: true
-                  show_thumb: true
+                action_button:
+                  show: false
                 grid_options:
                   columns: 6
           - type: custom:bubble-card
@@ -975,10 +977,12 @@ views:
                 name: Downstairs
                 show_icon: false
                 show_state: true
-                slider_settings:
-                  orientation: vertical
+                slider:
+                  direction: bottom-top
+                  background: gradient
                   show_track: true
-                  show_thumb: true
+                action_button:
+                  show: false
                 grid_options:
                   columns: 6
 
