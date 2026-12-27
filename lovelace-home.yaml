@@ -722,73 +722,6 @@ views:
                   navigation_path: /jones-home/control#downstairs_thermostat
           - type: horizontal-stack
             cards:
-              - type: custom:button-card
-                name: >-
-                  [[[
-                    const rem = states['app.boost_remaining'];
-                    if (rem && rem.attributes && rem.attributes.active) {
-                      return String(rem.state);
-                    }
-                    const cfg = states['input_number.boost_minutes'];
-                    if (!cfg) return '';
-                    const mins = Math.round(parseFloat(cfg.state));
-                    return mins + ':' + String(Math.round((parseFloat(cfg.state) - mins) * 60)).padStart(2, '0');
-                  ]]]
-                styles:
-                  card:
-                    - height: 60px
-                    - width: 180px
-                    - padding: 8px
-                    - background: transparent !important;
-                    - box-shadow: none;
-                  name:
-                    - font-family: JetBrains Mono
-                    - font-size: 24px
-                    - font-weight: bold
-                    - color: white
-                    - justify-self: center
-                    - align-self: center
-                tap_action:
-                  action: none
-                state:
-                  - operator: default
-                    styles:
-                      name:
-                        - color: tomato
-              - type: custom:button-card
-                name: '🚀'
-                show_icon: false
-                styles:
-                  card:
-                    - height: 60px
-                    - width: 180px
-                    - padding: 8px
-                    - background: rgba(255, 255, 255, 0.2) !important;
-                    - backdrop-filter: blur(10px);
-                    - box-shadow: var(--ha-card-box-shadow);
-                  name:
-                    - font-size: 42px
-                    - line-height: 1
-                    - color: white
-                tap_action:
-                  action: call-service
-                  service: script.boost_cycle_duration
-                double_tap_action:
-                  action: call-service
-                  service: script.boost_heat
-                hold_action:
-                  action: call-service
-                  service: script.boost_cancel
-                state:
-                  - value: idle
-                    icon: mdi:fire-off
-                  - operator: default
-                    icon: mdi:fire
-                    styles:
-                      icon:
-                        - color: tomato
-          - type: horizontal-stack
-            cards:
               - type: custom:bubble-card
                 card_type: pop-up
                 hash: '#upstairs_thermostat'
@@ -856,6 +789,151 @@ views:
                       columns: 12
                       rows: auto
           - type: heading
+            heading: Heat Boost
+            heading_style: title
+          - type: horizontal-stack
+            visibility:
+              - condition: state
+                entity_id: climate.upstairs_trane_thermostat
+                state: heat
+              - condition: state
+                entity_id: climate.downstairs_trane_thermostat
+                state: heat
+            cards:
+              - type: custom:mushroom-entity-card
+                entity: input_number.boost_setpoint
+                name: Upstairs Setpoint
+                icon_type: none
+                tap_action:
+                  action: navigate
+                  navigation_path: '#boost_upstairs'
+                  haptic: light
+              - type: custom:mushroom-entity-card
+                entity: input_number.boost_setpoint_downstairs
+                name: Downstairs Setpoint
+                icon_type: none
+                tap_action:
+                  action: navigate
+                  navigation_path: '#boost_downstairs'
+                  haptic: light
+          - type: horizontal-stack
+            visibility:
+              - condition: state
+                entity_id: climate.upstairs_trane_thermostat
+                state: heat
+              - condition: state
+                entity_id: climate.downstairs_trane_thermostat
+                state: heat
+            cards:
+              - type: custom:button-card
+                name: >-
+                  [[[
+                    const rem = states['app.boost_remaining'];
+                    if (rem && rem.attributes && rem.attributes.active) {
+                      return String(rem.state);
+                    }
+                    const cfg = states['input_number.boost_minutes'];
+                    if (!cfg) return '';
+                    const mins = Math.round(parseFloat(cfg.state));
+                    return mins + ':' + String(Math.round((parseFloat(cfg.state) - mins) * 60)).padStart(2, '0');
+                  ]]]
+                styles:
+                  card:
+                    - height: 60px
+                    - width: 180px
+                    - padding: 8px
+                    - background: transparent !important;
+                    - box-shadow: none;
+                  name:
+                    - font-family: JetBrains Mono
+                    - font-size: 24px
+                    - font-weight: bold
+                    - color: white
+                    - justify-self: center
+                    - align-self: center
+                tap_action:
+                  action: none
+                state:
+                  - operator: default
+                    styles:
+                      name:
+                        - color: tomato
+              - type: custom:button-card
+                name: '🚀'
+                show_icon: false
+                styles:
+                  card:
+                    - height: 60px
+                    - width: 180px
+                    - padding: 8px
+                    - background: rgba(255, 255, 255, 0.2) !important;
+                    - backdrop-filter: blur(10px);
+                    - box-shadow: var(--ha-card-box-shadow);
+                  name:
+                    - font-size: 42px
+                    - line-height: 1
+                    - color: white
+                tap_action:
+                  action: call-service
+                  service: script.boost_cycle_duration
+                double_tap_action:
+                  action: call-service
+                  service: script.boost_heat
+                hold_action:
+                  action: call-service
+                  service: script.boost_cancel
+                state:
+                  - value: idle
+                    icon: mdi:fire-off
+                  - operator: default
+                    icon: mdi:fire
+                    styles:
+                      icon:
+                        - color: tomato
+          # Boost setpoint pop-ups: dimmer-style adjustment (drag anywhere
+          # on the slider row, like holding a dimmer switch). Opened by
+          # tapping the setpoint cards above.
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#boost_upstairs'
+            button_type: name
+            name: Upstairs Boost Setpoint
+            show_close_button: true
+            closing_tab_index: 3
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: input_number.boost_setpoint
+                name: Upstairs Boost Setpoint
+                show_icon: false
+                show_state: true
+                state_content: state
+                use_accent_color: false
+                sub_button: []
+                grid_options:
+                  columns: full
+          - type: custom:bubble-card
+            card_type: pop-up
+            hash: '#boost_downstairs'
+            button_type: name
+            name: Downstairs Boost Setpoint
+            show_close_button: true
+            closing_tab_index: 3
+            cards:
+              - type: custom:bubble-card
+                card_type: button
+                button_type: slider
+                entity: input_number.boost_setpoint_downstairs
+                name: Downstairs Boost Setpoint
+                show_icon: false
+                show_state: true
+                state_content: state
+                use_accent_color: false
+                sub_button: []
+                grid_options:
+                  columns: full
+          - type: heading
             heading: Fans
             heading_style: title
           - square: false
@@ -916,9 +994,9 @@ views:
               - entity: input_number.precool_temp
                 name: Precool Temp
               - entity: input_number.boost_minutes
-                name: Heat Boost Duration
-              - entity: input_number.boost_setpoint
-                name: Boost Setpoint
+                name: Heat Boost Duration Upstairs
+              - entity: input_number.boost_minutes_downstairs
+                name: Heat Boost Duration Downstairs
 
       # ---------------- Sensor comparison ----------------
       - type: grid
