@@ -802,70 +802,72 @@ views:
                 entity_id: climate.downstairs_trane_thermostat
                 state: heat
             cards:
-              - type: custom:button-card
+              - type: custom:numberbox-card
                 entity: input_number.boost_setpoint
                 name: Upstairs
-                show_state: true
-                styles:
-                  card:
-                    - height: 60px
-                    - width: 180px
-                    - padding: 8px
-                    - background: rgba(255, 255, 255, 0.2) !important;
-                    - backdrop-filter: blur(10px);
-                    - box-shadow: var(--ha-card-box-shadow);
-                    - display: flex
-                    - flex-direction: column
-                    - justify-content: center
-                    - align-items: center
-                  name:
-                    - font-family: Comfortaa
-                    - font-size: 14px
-                    - color: white
-                    - justify-self: center
-                    - align-self: center
-                  state:
-                    - font-family: Comfortaa
-                    - font-size: 28px
-                    - font-weight: bold
-                    - color: white
-                    - justify-self: center
-                    - align-self: center
-                tap_action:
-                  action: navigate
-                  navigation_path: '#boost_upstairs'
-              - type: custom:button-card
+                icon: mdi:fire
+                border: true
+                speed: 300
+                card_mod:
+                  style: |
+                    ha-card {
+                      width: 180px !important;
+                      height: 60px !important;
+                      background: rgba(255, 255, 255, 0.2) !important;
+                      backdrop-filter: blur(10px);
+                      box-shadow: var(--ha-card-box-shadow);
+                    }
+                    .cur-num {
+                      font-size: 28px !important;
+                      font-weight: bold !important;
+                      font-family: Comfortaa !important;
+                      color: white !important;
+                    }
+                    .cur-unit {
+                      font-size: 100% !important;
+                      color: white !important;
+                    }
+                    .name {
+                      font-size: 14px !important;
+                      font-family: Comfortaa !important;
+                      color: white !important;
+                    }
+                    .grid-left, .grid-right {
+                      color: white !important;
+                    }
+              - type: custom:numberbox-card
                 entity: input_number.boost_setpoint_downstairs
                 name: Downstairs
-                show_state: true
-                styles:
-                  card:
-                    - height: 60px
-                    - width: 180px
-                    - padding: 8px
-                    - background: rgba(255, 255, 255, 0.2) !important;
-                    - backdrop-filter: blur(10px);
-                    - box-shadow: var(--ha-card-box-shadow);
-                    - display: flex
-                    - flex-direction: column
-                    - justify-content: center
-                    - align-items: center
-                  name:
-                    - font-family: Comfortaa
-                    - font-size: 14px
-                    - color: white
-                    - justify-self: center
-                    - align-self: center
-                  state:
-                    - font-family: Comfortaa
-                    - font-size: 28px
-                    - font-weight: bold
-                    - color: white
-                    - justify-self: center
-                    - align-self: center
-                tap_action:
-                  action: navigate
-                  navigation_path: '#boost_downstairs'
+                icon: mdi:fire
+                border: true
+                speed: 300
+                card_mod:
+                  style: |
+                    ha-card {
+                      width: 180px !important;
+                      height: 60px !important;
+                      background: rgba(255, 255, 255, 0.2) !important;
+                      backdrop-filter: blur(10px);
+                      box-shadow: var(--ha-card-box-shadow);
+                    }
+                    .cur-num {
+                      font-size: 28px !important;
+                      font-weight: bold !important;
+                      font-family: Comfortaa !important;
+                      color: white !important;
+                    }
+                    .cur-unit {
+                      font-size: 100% !important;
+                      color: white !important;
+                    }
+                    .name {
+                      font-size: 14px !important;
+                      font-family: Comfortaa !important;
+                      color: white !important;
+                    }
+                    .grid-left, .grid-right {
+                      color: white !important;
+                    }
           - type: horizontal-stack
             visibility:
               - condition: state
@@ -940,82 +942,6 @@ views:
                     styles:
                       icon:
                         - color: tomato
-          # Boost setpoint pop-ups: dimmer-style adjustment (drag anywhere
-          # on the slider row, like holding a dimmer switch). Opened by
-          # tapping the setpoint cards above.
-          - type: custom:bubble-card
-            card_type: pop-up
-            hash: '#boost_upstairs'
-            button_type: name
-            name: Upstairs Boost Setpoint
-            show_close_button: true
-            closing_tab_index: 3
-            cards:
-              - type: custom:numberbox-card
-                entity: input_number.boost_setpoint
-                name: Upstairs
-                icon: mdi:fire
-                border: true
-                speed: 300
-                card_mod:
-                  style: |
-                    .cur-num {
-                      font-size: 42px !important;
-                      font-weight: bold !important;
-                      color: white !important;
-                      text-shadow: 0 0 6px rgba(0,0,0,0.9);
-                    }
-                    .cur-unit {
-                      font-size: 100% !important;
-                      color: white !important;
-                    }
-                    .name {
-                      font-size: 20px !important;
-                      color: white !important;
-                    }
-                    .grid-left, .grid-right {
-                      color: white !important;
-                    }
-                    .grid-left ha-icon, .grid-right ha-icon {
-                      transform: scale(2.2);
-                    }
-          - type: custom:bubble-card
-            card_type: pop-up
-            hash: '#boost_downstairs'
-            button_type: name
-            name: Downstairs Boost Setpoint
-            show_close_button: true
-            closing_tab_index: 3
-            cards:
-              - type: custom:numberbox-card
-                entity: input_number.boost_setpoint_downstairs
-                name: Downstairs
-                icon: mdi:fire
-                border: true
-                speed: 300
-                card_mod:
-                  style: |
-                    .cur-num {
-                      font-size: 42px !important;
-                      font-weight: bold !important;
-                      color: white !important;
-                      text-shadow: 0 0 6px rgba(0,0,0,0.9);
-                    }
-                    .cur-unit {
-                      font-size: 100% !important;
-                      color: white !important;
-                    }
-                    .name {
-                      font-size: 20px !important;
-                      color: white !important;
-                    }
-                    .grid-left, .grid-right {
-                      color: white !important;
-                    }
-                    .grid-left ha-icon, .grid-right ha-icon {
-                      transform: scale(2.2);
-                    }
-
       # ---------------- Sensor comparison ----------------
       - type: grid
         cards:
@@ -1038,7 +964,6 @@ views:
                 name: Trane sensor
               - entity: sensor.ambient_temp_2
                 name: GW3000B
-
 
   - type: sections
     title: Climate Data
