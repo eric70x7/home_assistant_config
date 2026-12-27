@@ -802,22 +802,60 @@ views:
                 entity_id: climate.downstairs_trane_thermostat
                 state: heat
             cards:
-              - type: custom:mushroom-entity-card
+              - type: custom:button-card
                 entity: input_number.boost_setpoint
-                name: Upstairs Setpoint
-                icon_type: none
+                name: Upstairs
+                show_state: true
+                styles:
+                  card:
+                    - height: 60px
+                    - width: 180px
+                    - padding: 8px
+                    - background: rgba(255, 255, 255, 0.2) !important;
+                    - backdrop-filter: blur(10px);
+                    - box-shadow: var(--ha-card-box-shadow);
+                  name:
+                    - font-family: Comfortaa
+                    - font-size: 14px
+                    - color: white
+                    - justify-self: center
+                    - padding-bottom: 4px
+                  state:
+                    - font-family: Comfortaa
+                    - font-size: 28px
+                    - font-weight: bold
+                    - color: white
+                    - justify-self: center
                 tap_action:
                   action: navigate
                   navigation_path: '#boost_upstairs'
-                  haptic: light
-              - type: custom:mushroom-entity-card
+              - type: custom:button-card
                 entity: input_number.boost_setpoint_downstairs
-                name: Downstairs Setpoint
-                icon_type: none
+                name: Downstairs
+                show_state: true
+                styles:
+                  card:
+                    - height: 60px
+                    - width: 180px
+                    - padding: 8px
+                    - background: rgba(255, 255, 255, 0.2) !important;
+                    - backdrop-filter: blur(10px);
+                    - box-shadow: var(--ha-card-box-shadow);
+                  name:
+                    - font-family: Comfortaa
+                    - font-size: 14px
+                    - color: white
+                    - justify-self: center
+                    - padding-bottom: 4px
+                  state:
+                    - font-family: Comfortaa
+                    - font-size: 28px
+                    - font-weight: bold
+                    - color: white
+                    - justify-self: center
                 tap_action:
                   action: navigate
                   navigation_path: '#boost_downstairs'
-                  haptic: light
           - type: horizontal-stack
             visibility:
               - condition: state
