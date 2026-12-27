@@ -376,7 +376,7 @@ views:
   - type: sections
     title: Climate Control
     max_columns: 4
-    icon: mdi:thermometer
+    icon: mdi:thermostat
     path: control
     sections:
       - type: grid
