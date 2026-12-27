@@ -804,8 +804,7 @@ views:
             cards:
               - type: custom:numberbox-card
                 entity: input_number.boost_setpoint
-                name: Upstairs
-                icon: mdi:fire
+                name: ""
                 border: true
                 speed: 300
                 card_mod:
@@ -825,11 +824,6 @@ views:
                     }
                     .cur-unit {
                       font-size: 100% !important;
-                      color: white !important;
-                    }
-                    .name {
-                      font-size: 14px !important;
-                      font-family: Comfortaa !important;
                       color: white !important;
                     }
                     .grid-left, .grid-right {
@@ -837,8 +831,7 @@ views:
                     }
               - type: custom:numberbox-card
                 entity: input_number.boost_setpoint_downstairs
-                name: Downstairs
-                icon: mdi:fire
+                name: ""
                 border: true
                 speed: 300
                 card_mod:
@@ -858,11 +851,6 @@ views:
                     }
                     .cur-unit {
                       font-size: 100% !important;
-                      color: white !important;
-                    }
-                    .name {
-                      font-size: 14px !important;
-                      font-family: Comfortaa !important;
                       color: white !important;
                     }
                     .grid-left, .grid-right {
