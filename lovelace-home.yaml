@@ -962,6 +962,22 @@ views:
                   show_track: true
                 action_button:
                   show: false
+                card_mod:
+                  style: |
+                    ha-card {
+                      height: 280px !important;
+                    }
+                    .state {
+                      font-size: 40px !important;
+                      font-weight: bold !important;
+                      color: white !important;
+                      text-shadow: 0 0 6px rgba(0,0,0,0.9);
+                    }
+                    .name {
+                      font-size: 20px !important;
+                      color: white !important;
+                      text-shadow: 0 0 6px rgba(0,0,0,0.9);
+                    }
                 grid_options:
                   columns: 6
           - type: custom:bubble-card
@@ -983,6 +999,22 @@ views:
                   show_track: true
                 action_button:
                   show: false
+                card_mod:
+                  style: |
+                    ha-card {
+                      height: 280px !important;
+                    }
+                    .state {
+                      font-size: 40px !important;
+                      font-weight: bold !important;
+                      color: white !important;
+                      text-shadow: 0 0 6px rgba(0,0,0,0.9);
+                    }
+                    .name {
+                      font-size: 20px !important;
+                      color: white !important;
+                      text-shadow: 0 0 6px rgba(0,0,0,0.9);
+                    }
                 grid_options:
                   columns: 6
 
