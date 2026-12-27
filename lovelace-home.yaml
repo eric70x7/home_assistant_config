@@ -951,35 +951,34 @@ views:
             show_close_button: true
             closing_tab_index: 3
             cards:
-              - type: custom:slider-button-card
+              - type: custom:numberbox-card
                 entity: input_number.boost_setpoint
                 name: Upstairs
-                show_icon: false
-                show_state: true
-                slider:
-                  direction: bottom-top
-                  background: gradient
-                  show_track: true
-                action_button:
-                  show: false
+                icon: mdi:fire
+                border: true
+                speed: 300
                 card_mod:
                   style: |
-                    ha-card {
-                      height: 280px !important;
-                    }
-                    .state {
-                      font-size: 40px !important;
+                    .cur-num {
+                      font-size: 42px !important;
                       font-weight: bold !important;
                       color: white !important;
                       text-shadow: 0 0 6px rgba(0,0,0,0.9);
                     }
+                    .cur-unit {
+                      font-size: 100% !important;
+                      color: white !important;
+                    }
                     .name {
                       font-size: 20px !important;
                       color: white !important;
-                      text-shadow: 0 0 6px rgba(0,0,0,0.9);
                     }
-                grid_options:
-                  columns: 6
+                    .grid-left, .grid-right {
+                      color: white !important;
+                    }
+                    .grid-left ha-icon, .grid-right ha-icon {
+                      transform: scale(2.2);
+                    }
           - type: custom:bubble-card
             card_type: pop-up
             hash: '#boost_downstairs'
@@ -988,35 +987,34 @@ views:
             show_close_button: true
             closing_tab_index: 3
             cards:
-              - type: custom:slider-button-card
+              - type: custom:numberbox-card
                 entity: input_number.boost_setpoint_downstairs
                 name: Downstairs
-                show_icon: false
-                show_state: true
-                slider:
-                  direction: bottom-top
-                  background: gradient
-                  show_track: true
-                action_button:
-                  show: false
+                icon: mdi:fire
+                border: true
+                speed: 300
                 card_mod:
                   style: |
-                    ha-card {
-                      height: 280px !important;
-                    }
-                    .state {
-                      font-size: 40px !important;
+                    .cur-num {
+                      font-size: 42px !important;
                       font-weight: bold !important;
                       color: white !important;
                       text-shadow: 0 0 6px rgba(0,0,0,0.9);
                     }
+                    .cur-unit {
+                      font-size: 100% !important;
+                      color: white !important;
+                    }
                     .name {
                       font-size: 20px !important;
                       color: white !important;
-                      text-shadow: 0 0 6px rgba(0,0,0,0.9);
                     }
-                grid_options:
-                  columns: 6
+                    .grid-left, .grid-right {
+                      color: white !important;
+                    }
+                    .grid-left ha-icon, .grid-right ha-icon {
+                      transform: scale(2.2);
+                    }
 
       # ---------------- Sensor comparison ----------------
       - type: grid
