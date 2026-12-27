@@ -809,11 +809,19 @@ views:
                 speed: 300
                 card_mod:
                   style: |
-                    ha-card {
+                    :host {
                       box-sizing: border-box !important;
                       width: 180px !important;
+                      flex: 0 0 180px !important;
+                      margin: 0 !important;
+                      border: 2px solid magenta !important; /* DEBUG */
+                    }
+                    ha-card {
+                      box-sizing: border-box !important;
+                      width: 100% !important;
                       height: 60px !important;
                       margin: 0 !important;
+                      border: 1px dashed lime !important; /* DEBUG */
                       background: rgba(255, 255, 255, 0.2) !important;
                       backdrop-filter: blur(10px);
                       box-shadow: var(--ha-card-box-shadow);
@@ -838,11 +846,19 @@ views:
                 speed: 300
                 card_mod:
                   style: |
-                    ha-card {
+                    :host {
                       box-sizing: border-box !important;
                       width: 180px !important;
+                      flex: 0 0 180px !important;
+                      margin: 0 !important;
+                      border: 2px solid magenta !important; /* DEBUG */
+                    }
+                    ha-card {
+                      box-sizing: border-box !important;
+                      width: 100% !important;
                       height: 60px !important;
                       margin: 0 !important;
+                      border: 1px dashed lime !important; /* DEBUG */
                       background: rgba(255, 255, 255, 0.2) !important;
                       backdrop-filter: blur(10px);
                       box-shadow: var(--ha-card-box-shadow);
