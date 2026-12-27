@@ -810,8 +810,10 @@ views:
                 card_mod:
                   style: |
                     ha-card {
+                      box-sizing: border-box !important;
                       width: 180px !important;
                       height: 60px !important;
+                      margin: 0 !important;
                       background: rgba(255, 255, 255, 0.2) !important;
                       backdrop-filter: blur(10px);
                       box-shadow: var(--ha-card-box-shadow);
@@ -837,8 +839,10 @@ views:
                 card_mod:
                   style: |
                     ha-card {
+                      box-sizing: border-box !important;
                       width: 180px !important;
                       height: 60px !important;
+                      margin: 0 !important;
                       background: rgba(255, 255, 255, 0.2) !important;
                       backdrop-filter: blur(10px);
                       box-shadow: var(--ha-card-box-shadow);
