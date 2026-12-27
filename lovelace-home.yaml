@@ -951,18 +951,17 @@ views:
             show_close_button: true
             closing_tab_index: 3
             cards:
-              - type: custom:bubble-card
-                card_type: button
-                button_type: slider
+              - type: custom:slider-button-card
                 entity: input_number.boost_setpoint
-                name: Upstairs Boost Setpoint
+                name: Upstairs
                 show_icon: false
                 show_state: true
-                state_content: state
-                use_accent_color: false
-                sub_button: []
+                slider_settings:
+                  orientation: vertical
+                  show_track: true
+                  show_thumb: true
                 grid_options:
-                  columns: full
+                  columns: 6
           - type: custom:bubble-card
             card_type: pop-up
             hash: '#boost_downstairs'
@@ -971,18 +970,17 @@ views:
             show_close_button: true
             closing_tab_index: 3
             cards:
-              - type: custom:bubble-card
-                card_type: button
-                button_type: slider
+              - type: custom:slider-button-card
                 entity: input_number.boost_setpoint_downstairs
-                name: Downstairs Boost Setpoint
+                name: Downstairs
                 show_icon: false
                 show_state: true
-                state_content: state
-                use_accent_color: false
-                sub_button: []
+                slider_settings:
+                  orientation: vertical
+                  show_track: true
+                  show_thumb: true
                 grid_options:
-                  columns: full
+                  columns: 6
 
       # ---------------- Sensor comparison ----------------
       - type: grid
