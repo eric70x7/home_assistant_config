@@ -52,3 +52,13 @@ hvac_boost:
   downstairs_monitor: sensor.ambient_temp_2
   upstairs_minutes: 5
   downstairs_minutes: 3
+
+front_door_events:
+  module: front_door_events
+  class: FrontDoorEvents
+  human_sensor: binary_sensor.front_door_smart_motion_human
+  snapshot_entity: camera.front_door_main
+  notify_target: notify.mobile_app_jonesey
+  media_dir: /media/front_door/human
+  light_entity: switch.front_lights
+  light_on_seconds: 300

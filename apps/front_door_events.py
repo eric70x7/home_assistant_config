@@ -1,0 +1,117 @@
+"""Front-door human alerts.
+
+When the doorbell's smart-motion human detection fires:
+
+  - saves a timestamped snapshot of the camera to
+    /media/front_door/human/person_<timestamp>.jpg,
+  - notifies the configured phone with that image attached,
+  - turns on the front lights for a configurable interval (restoring the
+    prior state afterwards, so the sunset schedule is not cut short).
+
+Clips and snapshots themselves stay on the doorbell's SD card, which loops;
+nothing is fetched over the CGI download endpoints, which are known to hang
+this doorbell family (AD110).
+"""
+import appdaemon.plugins.hass.hassapi as hass
+
+
+class FrontDoorEvents(hass.Hass):
+    def initialize(self):
+        self.human_sensor = self.args.get(
+            "human_sensor", "binary_sensor.front_door_smart_motion_human"
+        )
+        self.snapshot_entity = self.args.get(
+            "snapshot_entity", "camera.front_door_main"
+        )
+        self.notify_target = self.args.get(
+            "notify_target", "notify.mobile_app_jonesey"
+        )
+        self.media_dir = self.args.get(
+            "media_dir", "/media/front_door/human"
+        )
+        self.light_entity = self.args.get("light_entity", "switch.front_lights")
+        self.light_seconds = int(self.args.get("light_on_seconds", 300))
+
+        self._light_timer = None
+        self._lights_were_on = None
+
+        self.listen_state(self._on_human, self.human_sensor, new="on")
+
+        self.log(
+            f"FrontDoorEvents ready (human={self.human_sensor}, "
+            f"light={self.light_entity} for {self.light_seconds}s)"
+        )
+
+    # ------------------------------------------------------------------
+    # Human detected
+
+    def _on_human(self, entity, attribute, old, new, kwargs):
+        # The camera takes its snapshot a second or two behind the sensor
+        # flip; a short delay keeps the frame from being a closing door.
+        self.run_in(self._handle_human, 3)
+
+    def _handle_human(self, kwargs):
+        snapshot = self._save_snapshot()
+        self._notify(snapshot)
+        self._lights_on()
+
+    # ------------------------------------------------------------------
+    # Snapshot
+
+    def _save_snapshot(self):
+        """Save a timestamped front-door snapshot; returns the file name."""
+        ts = self.datetime().strftime("%Y%m%d_%H%M%S")
+        name = f"person_{ts}.jpg"
+        path = f"{self.media_dir}/{name}"
+        try:
+            self.call_service(
+                "camera/snapshot",
+                entity_id=self.snapshot_entity,
+                filename=path,
+            )
+            self.log(f"Snapshot saved to {path}")
+            return name
+        except Exception as e:  # noqa: BLE001
+            self.log(f"Snapshot failed: {e}", level="WARNING")
+            return None
+
+    # ------------------------------------------------------------------
+    # Notification
+
+    def _notify(self, snapshot_name):
+        msg = "Person at the front door."
+        data = {}
+        if snapshot_name:
+            data = {"image": f"/media/local/front_door/human/{snapshot_name}"}
+        try:
+            self.call_service(
+                self.notify_target, title="Front door", message=msg, data=data
+            )
+        except Exception as e:  # noqa: BLE001
+            self.log(f"Notify failed: {e}", level="WARNING")
+
+    # ------------------------------------------------------------------
+    # Lights
+
+    def _lights_on(self):
+        if self._light_timer:
+            return  # already in a pending on-cycle
+        domain = self.light_entity.split(".")[0]
+        try:
+            was_on = self.get_state(self.light_entity) == "on"
+        except Exception:  # noqa: BLE001
+            was_on = False
+        if was_on:
+            return  # schedule owns the light; leave it alone
+        self._lights_were_on = was_on
+        self.call_service(f"{domain}/turn_on", entity_id=self.light_entity)
+        self._light_timer = self.run_in(self._lights_off, self.light_seconds)
+        self.log(f"Front lights on for {self.light_seconds}s")
+
+    def _lights_off(self, kwargs):
+        self._light_timer = None
+        if self._lights_were_on:
+            return  # should not happen (guarded at turn-on), but stay safe
+        domain = self.light_entity.split(".")[0]
+        self.call_service(f"{domain}/turn_off", entity_id=self.light_entity)
+        self.log("Front lights off")
