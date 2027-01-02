@@ -1,6 +1,7 @@
 """Front-door human alerts.
 
-When the doorbell's smart-motion human detection fires:
+When the doorbell's PIR motion alarm fires (the AD110's practical
+person-presence signal; its SMD/human entities never fire on this firmware):
 
   - saves a timestamped snapshot of the camera to
     /media/front_door/human/person_<timestamp>.jpg,
@@ -18,7 +19,7 @@ import appdaemon.plugins.hass.hassapi as hass
 class FrontDoorEvents(hass.Hass):
     def initialize(self):
         self.human_sensor = self.args.get(
-            "human_sensor", "binary_sensor.front_door_smart_motion_human"
+            "human_sensor", "binary_sensor.front_door_alarm_local"
         )
         self.snapshot_entity = self.args.get(
             "snapshot_entity", "camera.front_door_main"

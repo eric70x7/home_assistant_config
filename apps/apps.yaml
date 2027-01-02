@@ -56,7 +56,7 @@ hvac_boost:
 front_door_events:
   module: front_door_events
   class: FrontDoorEvents
-  human_sensor: binary_sensor.front_door_smart_motion_human
+  human_sensor: binary_sensor.front_door_alarm_local
   snapshot_entity: camera.front_door_main
   notify_target: notify.mobile_app_jonesey
   media_dir: /media/front_door/human
