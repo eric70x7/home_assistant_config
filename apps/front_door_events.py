@@ -15,6 +15,7 @@ nothing is fetched over the CGI download endpoints, which are known to hang
 this doorbell family (AD110).
 """
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -119,7 +120,7 @@ class FrontDoorEvents(hass.Hass):
                 )
             data = None
             if attempt < 2:
-                self.sleep(3)
+                time.sleep(3)
         if not data:
             return None
         try:
