@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 # Delete human-event snapshots older than 90 days (2159 hours + slack).
-find /media/front_door/human -maxdepth 1 -type f -name 'person_*.jpg' \
+find /config/www/front_door/human -maxdepth 1 -type f -name 'person_*.jpg' \
   -mmin +131000 -delete

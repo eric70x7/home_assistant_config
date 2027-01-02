@@ -4,7 +4,8 @@ When the doorbell's PIR motion alarm fires (the AD110's practical
 person-presence signal; its SMD/human entities never fire on this firmware):
 
   - saves a timestamped snapshot of the camera to
-    /media/front_door/human/person_<timestamp>.jpg,
+    /config/www/front_door/human/person_<timestamp>.jpg
+    (browsable in the HA media browser and via the config file share),
   - notifies the configured phone with that image attached,
   - turns on the front lights for a configurable interval (restoring the
     prior state afterwards, so the sunset schedule is not cut short).
@@ -28,7 +29,7 @@ class FrontDoorEvents(hass.Hass):
             "notify_target", "notify.mobile_app_jonesey"
         )
         self.media_dir = self.args.get(
-            "media_dir", "/media/front_door/human"
+            "media_dir", "/config/www/front_door/human"
         )
         self.light_entity = self.args.get("light_entity", "switch.front_lights")
         self.light_seconds = int(self.args.get("light_on_seconds", 300))
@@ -83,7 +84,9 @@ class FrontDoorEvents(hass.Hass):
         msg = "Person at the front door."
         data = {}
         if snapshot_name:
-            data = {"image": f"/media/local/front_door/human/{snapshot_name}"}
+            # URL path of the saved file, served by HA's web server
+            # (config/www maps to /local/...). HTTPS-padlock-friendly.
+            data = {"image": f"/local/front_door/human/{snapshot_name}"}
         try:
             # AppDaemon wants "domain/service" (slash), not HA's dot form.
             domain, service = self.notify_target.split(".", 1)
