@@ -14,6 +14,9 @@ Clips and snapshots themselves stay on the doorbell's SD card, which loops;
 nothing is fetched over the CGI download endpoints, which are known to hang
 this doorbell family (AD110).
 """
+import os
+import urllib.request
+
 import appdaemon.plugins.hass.hassapi as hass
 
 
