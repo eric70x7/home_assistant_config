@@ -14,11 +14,6 @@ Clips and snapshots themselves stay on the doorbell's SD card, which loops;
 nothing is fetched over the CGI download endpoints, which are known to hang
 this doorbell family (AD110).
 """
-import hashlib
-import re
-import urllib.error
-import urllib.request
-
 import appdaemon.plugins.hass.hassapi as hass
 
 
@@ -38,11 +33,6 @@ class FrontDoorEvents(hass.Hass):
         )
         self.light_entity = self.args.get("light_entity", "switch.front_lights")
         self.light_seconds = int(self.args.get("light_on_seconds", 300))
-        self.camera_user = self.args.get("camera_user", "admin")
-        self.camera_password = self.args.get("camera_password", "")
-        self.camera_snapshot_url = self.args.get(
-            "camera_snapshot_url", "http://192.168.0.22/cgi-bin/snapshot.cgi"
-        )
 
         self._light_timer = None
         self._lights_were_on = None
@@ -71,77 +61,20 @@ class FrontDoorEvents(hass.Hass):
     # Snapshot
 
     def _save_snapshot(self):
-        """Fetch a snapshot straight from the camera and write it locally.
-
-        camera.snapshot was unreliable for this setup (the service call
-        succeeded in HA but no file appeared), so we pull the JPEG from
-        the camera's own snapshot.cgi over digest auth -- proven to work
-        on this AD110 firmware -- and write the bytes ourselves.
-        """
+        """Save a timestamped front-door snapshot; returns the file name."""
         ts = self.datetime().strftime("%Y%m%d_%H%M%S")
         name = f"person_{ts}.jpg"
         path = f"{self.media_dir}/{name}"
-        data = self._camera_get(self.camera_snapshot_url)
-        if not data or not data.startswith(b"\xff\xd8"):
-            self.log(
-                f"Camera snapshot fetch failed ({len(data or b'')} bytes)",
-                level="WARNING",
+        try:
+            self.call_service(
+                "camera/snapshot",
+                entity_id=self.snapshot_entity,
+                filename=path,
             )
-            return None
-        try:
-            with open(path, "wb") as f:
-                f.write(data)
-            self.log(f"Snapshot saved to {path} ({len(data)} bytes)")
+            self.log(f"Snapshot saved to {path}")
             return name
-        except OSError as e:
-            self.log(f"Cannot write {path}: {e}", level="WARNING")
-            return None
-
-    def _camera_get(self, url):
-        """GET a URL from the camera with digest auth; returns raw bytes."""
-        # First request without auth to collect the digest challenge.
-        try:
-            resp = urllib.request.urlopen(url, timeout=10)
-            return resp.read()
-        except urllib.error.HTTPError as e:
-            if e.code != 401:
-                self.log(f"Camera GET {e.code}", level="WARNING")
-                return None
-            auth = e.headers.get("WWW-Authenticate", "")
         except Exception as e:  # noqa: BLE001
-            self.log(f"Camera GET failed: {e}", level="WARNING")
-            return None
-
-        def grab(key):
-            m = re.search(key + '=([^,"\s]+)', auth)
-            return m.group(1) if m else ""
-
-        realm, nonce, opaque = grab("realm"), grab("nonce"), grab("opaque")
-        if not nonce:
-            self.log("Camera digest challenge unparsable", level="WARNING")
-            return None
-        path = "/" + url.split("/", 3)[-1] if url.count("/") > 2 else "/"
-        ha1 = hashlib.md5(
-            f"{self.camera_user}:{realm}:{self.camera_password}".encode()
-        ).hexdigest()
-        ha2 = hashlib.md5(f"GET:{path}".encode()).hexdigest()
-        cnonce = "frontdoor"
-        response = hashlib.md5(
-            f"{ha1}:{nonce}:00000001:{cnonce}:auth:{ha2}".encode()
-        ).hexdigest()
-        value = (
-            f'Digest username="{self.camera_user}", realm="{realm}", '
-            f'nonce="{nonce}", uri="{path}", cnonce="{cnonce}", nc=00000001, '
-            f'qop=auth, response="{response}"'
-        )
-        if opaque:
-            value += f', opaque="{opaque}"'
-        req = urllib.request.Request(url, headers={"Authorization": value})
-        try:
-            resp = urllib.request.urlopen(req, timeout=10)
-            return resp.read()
-        except Exception as e:  # noqa: BLE001
-            self.log(f"Camera GET (auth) failed: {e}", level="WARNING")
+            self.log(f"Snapshot failed: {e}", level="WARNING")
             return None
 
     # ------------------------------------------------------------------

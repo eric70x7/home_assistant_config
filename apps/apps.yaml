@@ -62,6 +62,3 @@ front_door_events:
   media_dir: /config/www/front_door/human
   light_entity: switch.front_lights
   light_on_seconds: 300
-  camera_user: admin
-  camera_password: !secret dahua_password
-  camera_snapshot_url: http://192.168.0.22/cgi-bin/snapshot.cgi
