@@ -59,6 +59,6 @@ front_door_events:
   human_sensor: binary_sensor.front_door_alarm_local
   snapshot_entity: camera.front_door_main
   notify_target: notify.mobile_app_jonesey
-  media_dir: /config/www/front_door/human
+  media_dir: /homeassistant/www/front_door/human
   light_entity: switch.front_lights
   light_on_seconds: 300
