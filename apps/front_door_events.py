@@ -38,6 +38,9 @@ class FrontDoorEvents(hass.Hass):
         )
         self.light_entity = self.args.get("light_entity", "switch.front_lights")
         self.light_seconds = int(self.args.get("light_on_seconds", 300))
+        # Base URL that can serve /local/... files to the phone (needed
+        # for notification images; relative paths are unreliable in push).
+        self.external_url = self.args.get("external_url", "").rstrip("/")
 
         self._light_timer = None
         self._lights_were_on = None
@@ -138,16 +141,20 @@ class FrontDoorEvents(hass.Hass):
     def _notify(self, snapshot_name):
         msg = "Person at the front door."
         data = {}
-        if snapshot_name:
-            # URL path of the saved file, served by HA's web server
-            # (config/www maps to /local/...). HTTPS-padlock-friendly.
-            data = {"image": f"/local/front_door/human/{snapshot_name}"}
+        if snapshot_name and self.external_url:
+            data = {
+                "image": (
+                    f"{self.external_url}/local/front_door/human/"
+                    f"{snapshot_name}"
+                )
+            }
         try:
             # AppDaemon wants "domain/service" (slash), not HA's dot form.
             domain, service = self.notify_target.split(".", 1)
             self.call_service(
                 f"{domain}/{service}", title="Front door", message=msg, data=data
             )
+            self.log(f"Notified via {self.notify_target} (data={data})")
         except Exception as e:  # noqa: BLE001
             self.log(f"Notify failed: {e}", level="WARNING")
 

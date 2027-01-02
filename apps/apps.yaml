@@ -62,3 +62,4 @@ front_door_events:
   media_dir: /homeassistant/www/front_door/human
   light_entity: switch.front_lights
   light_on_seconds: 300
+  external_url: https://eric70x7.duckdns.org
