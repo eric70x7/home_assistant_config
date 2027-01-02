@@ -683,3 +683,19 @@
             entity_id: climate.downstairs_trane_thermostat
           data:
             temperature: "{{ states('input_number.boost_setpoint_downstairs') | float(66) - 2 }}"
+
+#######################################################################
+# Front door housekeeping
+#
+- id: front_door_snapshot_cleanup
+  alias: "Front door: weekly snapshot cleanup"
+  trigger:
+    - platform: time
+      at: '04:30:00'
+  condition:
+    - condition: time
+      weekday:
+        - sun
+  action:
+    - service: shell_command.front_door_snapshot_cleanup
+  mode: single
