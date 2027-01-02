@@ -85,8 +85,10 @@ class FrontDoorEvents(hass.Hass):
         if snapshot_name:
             data = {"image": f"/media/local/front_door/human/{snapshot_name}"}
         try:
+            # AppDaemon wants "domain/service" (slash), not HA's dot form.
+            domain, service = self.notify_target.split(".", 1)
             self.call_service(
-                self.notify_target, title="Front door", message=msg, data=data
+                domain, service=service, title="Front door", message=msg, data=data
             )
         except Exception as e:  # noqa: BLE001
             self.log(f"Notify failed: {e}", level="WARNING")
