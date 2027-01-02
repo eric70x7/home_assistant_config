@@ -88,7 +88,7 @@ class FrontDoorEvents(hass.Hass):
             # AppDaemon wants "domain/service" (slash), not HA's dot form.
             domain, service = self.notify_target.split(".", 1)
             self.call_service(
-                domain, service=service, title="Front door", message=msg, data=data
+                f"{domain}/{service}", title="Front door", message=msg, data=data
             )
         except Exception as e:  # noqa: BLE001
             self.log(f"Notify failed: {e}", level="WARNING")
