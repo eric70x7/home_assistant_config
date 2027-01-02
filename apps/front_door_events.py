@@ -15,6 +15,7 @@ nothing is fetched over the CGI download endpoints, which are known to hang
 this doorbell family (AD110).
 """
 import os
+import urllib.error
 import urllib.request
 
 import appdaemon.plugins.hass.hassapi as hass
@@ -84,20 +85,42 @@ class FrontDoorEvents(hass.Hass):
             f"http://supervisor/core/api/camera_proxy/{self.snapshot_entity}"
             f"?time={ts}"
         )
-        req = urllib.request.Request(
-            url, headers={"Authorization": f"Bearer {token}"}
-        )
-        try:
-            resp = urllib.request.urlopen(req, timeout=15)
-            data = resp.read()
-        except Exception as e:  # noqa: BLE001
-            self.log(f"Camera proxy fetch failed: {e}", level="WARNING")
-            return None
-        if not data.startswith(b"\xff\xd8"):
-            self.log(
-                f"Camera proxy returned non-JPEG ({len(data)} bytes)",
-                level="WARNING",
+        data = None
+        # camera_proxy can 500 while the stream wakes up; retry briefly.
+        for attempt in range(3):
+            req = urllib.request.Request(
+                url, headers={"Authorization": f"Bearer {token}"}
             )
+            try:
+                resp = urllib.request.urlopen(req, timeout=15)
+                data = resp.read()
+                if data and data.startswith(b"\xff\xd8"):
+                    break
+                self.log(
+                    f"camera_proxy attempt {attempt + 1}: non-JPEG "
+                    f"({len(data)} bytes)",
+                    level="WARNING",
+                )
+            except urllib.error.HTTPError as e:
+                body = b""
+                try:
+                    body = e.read()[:200]
+                except Exception:  # noqa: BLE001
+                    pass
+                self.log(
+                    f"camera_proxy attempt {attempt + 1}: HTTP {e.code} "
+                    f"{body.decode(errors='replace')}",
+                    level="WARNING",
+                )
+            except Exception as e:  # noqa: BLE001
+                self.log(
+                    f"camera_proxy attempt {attempt + 1}: {e}",
+                    level="WARNING",
+                )
+            data = None
+            if attempt < 2:
+                self.sleep(3)
+        if not data:
             return None
         try:
             with open(path, "wb") as f:
