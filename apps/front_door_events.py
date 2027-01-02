@@ -61,20 +61,48 @@ class FrontDoorEvents(hass.Hass):
     # Snapshot
 
     def _save_snapshot(self):
-        """Save a timestamped front-door snapshot; returns the file name."""
+        """Fetch the camera image via HA's REST API and write it locally.
+
+        camera.snapshot service calls reported success but the file never
+        appeared (verified for both AppDaemon-invoked and one interactive
+        call with the same entity). Fetching /api/camera_proxy/<entity>
+        as bytes with the Supervisor token and writing the file ourselves
+        removes the unobservable step.
+        """
         ts = self.datetime().strftime("%Y%m%d_%H%M%S")
         name = f"person_{ts}.jpg"
         path = f"{self.media_dir}/{name}"
+        token = os.environ.get("SUPERVISOR_TOKEN")
+        if not token:
+            self.log("SUPERVISOR_TOKEN not set; cannot fetch snapshot",
+                     level="WARNING")
+            return None
+        url = (
+            f"http://supervisor/core/api/camera_proxy/{self.snapshot_entity}"
+            f"?time={ts}"
+        )
+        req = urllib.request.Request(
+            url, headers={"Authorization": f"Bearer {token}"}
+        )
         try:
-            self.call_service(
-                "camera/snapshot",
-                entity_id=self.snapshot_entity,
-                filename=path,
-            )
-            self.log(f"Snapshot saved to {path}")
-            return name
+            resp = urllib.request.urlopen(req, timeout=15)
+            data = resp.read()
         except Exception as e:  # noqa: BLE001
-            self.log(f"Snapshot failed: {e}", level="WARNING")
+            self.log(f"Camera proxy fetch failed: {e}", level="WARNING")
+            return None
+        if not data.startswith(b"\xff\xd8"):
+            self.log(
+                f"Camera proxy returned non-JPEG ({len(data)} bytes)",
+                level="WARNING",
+            )
+            return None
+        try:
+            with open(path, "wb") as f:
+                f.write(data)
+            self.log(f"Snapshot saved to {path} ({len(data)} bytes)")
+            return name
+        except OSError as e:
+            self.log(f"Cannot write {path}: {e}", level="WARNING")
             return None
 
     # ------------------------------------------------------------------
